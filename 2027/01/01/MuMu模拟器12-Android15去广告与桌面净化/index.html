@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    
+    <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport" />
+    <meta name="description" content="MuMu 模拟器 12（Android 15）无损去广告与桌面净化实战" />
+    <meta name="hexo-theme-A4" content="v2.0.0" />
+    <link rel="alternate icon" type="image/webp" href="https://5096b28.webp.li/favicon.jpeg">
+    <title>宥谦 | 欢迎来到我的博客，希望你在这里能有收获</title>
+
+    
+        
+<link rel="stylesheet" href="/css/highlight/style1.css">
+
+        
+<link rel="stylesheet" href="/css/reset.css">
+
+        
+<link rel="stylesheet" href="/css/markdown.css">
+
+        
+<link rel="stylesheet" href="/css/fonts.css">
+ 
+         <!--注意：首页既不是post也不是page-->
+        
+            
+<link rel="stylesheet" href="/css/waline.css">
+
+        
+        
+        
+<link rel="stylesheet" href="/css/ui.css">
+ 
+        
+<link rel="stylesheet" href="/css/style.css">
+
+
+        
+            <!--返回顶部css-->
+            
+<link rel="stylesheet" href="/css/returnToTop.css">
+
+            
+<link rel="stylesheet" href="/css/unicons.css">
+
+        
+        
+            <!--目录-->
+            
+<link rel="stylesheet" href="/css/toc.css">
+
+        
+    
+
+    
+        
+<link rel="stylesheet" href="/css/returnToLastPage.css">
+
+    
+    
+   
+<link rel="stylesheet" href="/css/lightgallery-bundle.min.css">
+
+
+   
+        
+<link rel="stylesheet" href="/css/custom.css">
+
+    
+
+<meta name="generator" content="Hexo 8.1.1">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/atom.xml" title="宥谦" type="application/atom+xml">
+</head>
+    
+    
+        <style>
+            .index-main{
+                max-width:  1200px;
+            }
+        </style>
+
+    
+    
+
+
+
+    
+        <style>
+            .paper-main{
+                max-width:  1200px;
+            }
+        </style>
+
+    
+    
+
+
+
+
+    <style>
+        .archive-main a:hover {
+            text-decoration: none; 
+        }
+    </style>
+
+    
+    
+    <style>
+        body {
+            background-image: url(https://5096b28.webp.li/未来城市1.png);
+            background-attachment: fixed;  /* 背景固定，不随页面滚动 */
+            background-repeat: no-repeat;  /* 防止背景图片重复 */
+            background-size: cover;       /* 背景自适应大小，覆盖整个背景 */
+            background-position: center;   /* 背景居中显示 */
+        }
+        .paper {
+            background-image: url(https://5096b28.webp.li/未来城市1.png);
+            background-attachment: fixed;  /* 背景固定，不随页面滚动 */
+            background-repeat: no-repeat;  /* 防止背景图片重复 */
+            background-size: cover;       /* 背景自适应大小，覆盖整个背景 */
+            background-position: center;   /* 背景居中显示 */
+        }  
+    </style>
+
+
+    
+    <body>
+        <script src="/js/darkmode-js.min.js"></script>
+        
+        <script>
+            const options = {
+                bottom: '40px', // default: '32px'
+                right: 'unset', // default: '32px'
+                left: '42px', // default: 'unset'
+                time: '0.3s', // default: '0.3s'
+                mixColor: '#fff', // default: '#fff'
+                backgroundColor: ' #e4e4e4 ',  // default: '#fff'
+                buttonColorDark: '#100f2c',  // default: '#100f2c'
+                buttonColorLight: '#fff', // default: '#fff'
+                saveInCookies: true, // default: true,
+                label: '🌓', // default: ''
+                autoMatchOsTheme: true // default: true
+            }
+            const darkmode = new Darkmode(options);
+            darkmode.showWidget();
+        </script>
+        
+        
+            <div class="left-toc-container">
+                <nav id="toc" class="bs-docs-sidebar"></nav>
+            </div>
+        
+        <div class="paper">
+            
+            
+            
+            
+                <div class="shadow-drop-2-bottom paper-main">
+                    
+
+
+<div class="header">
+    <div class="header-container">
+        <style>
+            .header-img {
+                width: 56px;
+                height: auto;
+                object-fit: cover; /* 保持图片比例 */
+                transition: transform 0.3s ease-in-out; 
+                border-radius: 0; 
+            }
+            
+        </style>
+        <img 
+            alt="^-^" 
+            cache-control="max-age=86400" 
+            class="header-img" 
+            src="https://5096b28.webp.li/favicon.jpeg" 
+        />
+        <div class="header-content">
+            <a class="logo" href="/">宥谦</a> 
+            <span class="description">记录数据库运维、Linux、家庭网络与开发实战的个人技术博客</span> 
+        </div>
+    </div>
+    
+   
+    <ul class="nav">
+        
+            
+                <li><a href="/">⛅首页</a></li>
+            
+        
+            
+                <li><a href="/list/">📃文章</a></li>
+            
+        
+            
+                <li><a href="/about/">ℹ️关于</a></li>
+            
+        
+            
+                <li><a href="/tags/">📌标签</a></li>
+            
+        
+            
+                <li><a href="/categories/">🔖分类</a></li>
+            
+        
+            
+                <li><a href="/note/">📔笔记</a></li>
+            
+        
+            
+                <li><a href="/navigation/">🗺导航</a></li>
+            
+        
+    </ul>
+</div> 
+        
+                    
+                    
+
+                    
+                    
+                    
+                    <!--说明是文章post页面-->
+                    
+                        <div class="post-main">
+    
+
+    
+        
+            
+                <div class="post-main-title" style="text-align: center;">
+                    MuMu 模拟器 12（Android 15）无损去广告与桌面净化实战
+                </div>
+            
+        
+      
+    
+
+    
+
+        
+            <div class="post-head-meta-center">
+        
+                
+                    <span>最近更新：2027-01-01</span> 
+                
+                
+                    
+                        &nbsp; | &nbsp;
+                    
+                     <span>字数总计：1.2k</span>
+                
+                
+                    
+                        &nbsp; | &nbsp;
+                    
+                    <span>阅读估时：5分钟</span>
+                
+                
+                    
+                        &nbsp; | &nbsp;
+                    
+                    <span id="busuanzi_container_page_pv">
+                        阅读量：<span id="busuanzi_value_page_pv"></span>次
+                    </span>
+                
+            </div>
+    
+
+    <div class="post-md">
+        
+            
+                <ol class="post-toc"><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E7%8E%AF%E5%A2%83"><span class="post-toc-text">环境</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E5%B9%BF%E5%91%8A%E5%88%86%E5%B8%83"><span class="post-toc-text">广告分布</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E6%96%B9%E6%A1%88"><span class="post-toc-text">方案</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E6%93%8D%E4%BD%9C%E6%AD%A5%E9%AA%A4"><span class="post-toc-text">操作步骤</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#1-%E8%BF%9E%E6%8E%A5-ADB"><span class="post-toc-text">1. 连接 ADB</span></a></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#2-%E5%BB%B6%E6%9C%9F%E5%8D%B8%E8%BD%BD%E5%95%86%E5%BA%97%EF%BC%88%E4%BC%9A%E8%AF%9D%E5%86%85%E5%8D%B3%E6%97%B6%E7%94%9F%E6%95%88%EF%BC%89"><span class="post-toc-text">2. 延期卸载商店（会话内即时生效）</span></a></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#3-%E6%8E%A2%E6%9F%A5-Root-%E7%8E%AF%E5%A2%83"><span class="post-toc-text">3. 探查 Root 环境</span></a></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#4-%E5%86%99%E5%85%A5-KernelSU-%E5%BC%80%E6%9C%BA%E8%84%9A%E6%9C%AC"><span class="post-toc-text">4. 写入 KernelSU 开机脚本</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-4"><a class="post-toc-link" href="#%E6%97%A9%E6%9C%9F%E8%84%9A%E6%9C%AC%EF%BC%9Apost-fs-data-d-99-mumu-noads-sh"><span class="post-toc-text">早期脚本：post-fs-data.d&#x2F;99-mumu-noads.sh</span></a></li><li class="post-toc-item post-toc-level-4"><a class="post-toc-link" href="#%E5%BB%B6%E8%BF%9F%E8%84%9A%E6%9C%AC%EF%BC%9Aservice-d-99-mumu-noads-late-sh"><span class="post-toc-text">延迟脚本：service.d&#x2F;99-mumu-noads-late.sh</span></a></li><li class="post-toc-item post-toc-level-4"><a class="post-toc-link" href="#%E6%8E%A8%E9%80%81%E5%88%B0%E8%AE%BE%E5%A4%87"><span class="post-toc-text">推送到设备</span></a></li></ol></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#5-%E6%B8%85%E7%90%86%E5%B0%8F%E5%B7%A5%E5%85%B7%E6%8E%A8%E5%B9%BF%E5%8D%A0%E4%BD%8D%E7%AC%A6"><span class="post-toc-text">5. 清理小工具推广占位符</span></a></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#6-%E9%87%8D%E5%90%AF%E9%AA%8C%E8%AF%81"><span class="post-toc-text">6. 重启验证</span></a></li></ol></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E6%95%88%E6%9E%9C"><span class="post-toc-text">效果</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E8%BF%98%E5%8E%9F%E6%96%B9%E6%B3%95"><span class="post-toc-text">还原方法</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99"><span class="post-toc-text">参考资料</span></a></li></ol>
+            
+        
+        <div class=".article-gallery"><h2 id="环境"><a href="#环境" class="headerlink" title="环境"></a>环境</h2><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>MuMu 版本</td>
+<td>6.8.25.0（MuMu 6.0 体系）</td>
+</tr>
+<tr>
+<td>Android</td>
+<td>15（SDK 35）</td>
+</tr>
+<tr>
+<td>安装路径</td>
+<td><code>D:\Software\MuMu</code></td>
+</tr>
+<tr>
+<td>实例</td>
+<td><code>MuMuPlayer-15.0-0</code>（索引 0）</td>
+</tr>
+<tr>
+<td>ADB 端口</td>
+<td>127.0.0.1:16384</td>
+</tr>
+<tr>
+<td>Root 方案</td>
+<td>系统自带 root + KernelSU 3.2.5</td>
+</tr>
+</tbody></table>
+<h2 id="广告分布"><a href="#广告分布" class="headerlink" title="广告分布"></a>广告分布</h2><p>MuMu 桌面的推广内容分布在 3 个位置，只删图标不彻底：</p>
+<table>
+<thead>
+<tr>
+<th>位置</th>
+<th>负责组件</th>
+<th>表现</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>游戏中心 + 大图广告卡 + 每日新发现</td>
+<td><code>com.mumu.store</code>（系统应用）</td>
+<td>桌面图标、左侧活动大卡片、右侧推荐面板、后台常驻服务</td>
+</tr>
+<tr>
+<td>顶部搜索栏</td>
+<td><code>app.lawnchair</code>（MuMu 定制桌面）</td>
+<td>搜索栏内嵌热词轮播，读取 <code>nemud.player_engine</code> 系统属性控制</td>
+</tr>
+<tr>
+<td>小工具推广占位符</td>
+<td>桌面数据库 <code>launcher_*.db</code></td>
+<td>RE 文件管理器、谷歌安装器实为 <code>mumu_item_type=1000</code> 云端占位符</td>
+</tr>
+</tbody></table>
+<p><strong>注意</strong>：不要直接卸载或禁用 <code>app.lawnchair</code>——Android 15 的手势导航与多任务（Quickstep）绑定在该桌面上，禁用会导致上滑回桌面和多任务失效。</p>
+<h2 id="方案"><a href="#方案" class="headerlink" title="方案"></a>方案</h2><p>采用 <a target="_blank" rel="noopener" href="https://linux.do/t/topic/3241699">linux.do 帖子</a> 和 <a target="_blank" rel="noopener" href="https://github.com/bdhxy123/mumu-ad-free">bdhxy123/mumu-ad-free</a> 的思路，分两步：</p>
+<ul>
+<li><strong>A 档（免 root）</strong>：<code>pm uninstall --user 0 com.mumu.store</code>，对当前用户卸载商店。游戏中心图标、大图广告卡、每日新发现立刻消失。<strong>但重启模拟器后 MuMu 会自动还原商店包</strong>。</li>
+<li><strong>B 档（root + KernelSU 开机脚本）</strong>：在 A 档基础上，通过 KernelSU 的 <code>post-fs-data.d</code> 和 <code>service.d</code> 开机脚本固化去广告效果，解决重启还原问题。</li>
+</ul>
+<h2 id="操作步骤"><a href="#操作步骤" class="headerlink" title="操作步骤"></a>操作步骤</h2><h3 id="1-连接-ADB"><a href="#1-连接-ADB" class="headerlink" title="1. 连接 ADB"></a>1. 连接 ADB</h3><figure class="highlight bash"><table><tbody><tr><td class="code"><pre><span class="line">ADB=<span class="string">"D:\Software\MuMu\nx_main\adb.exe"</span></span><br><span class="line"><span class="variable">$ADB</span> connect 127.0.0.1:16384</span><br><span class="line"><span class="variable">$ADB</span> shell <span class="built_in">id</span>          <span class="comment"># 确认连接成功</span></span><br></pre></td></tr></tbody></table></figure>
+
+<h3 id="2-延期卸载商店（会话内即时生效）"><a href="#2-延期卸载商店（会话内即时生效）" class="headerlink" title="2. 延期卸载商店（会话内即时生效）"></a>2. 延期卸载商店（会话内即时生效）</h3><figure class="highlight bash"><table><tbody><tr><td class="code"><pre><span class="line"><span class="variable">$ADB</span> shell pm uninstall --user 0 com.mumu.store</span><br></pre></td></tr></tbody></table></figure>
+
+<p>执行后桌面上的游戏中心图标、大图广告卡、「每日新发现」面板全部消失。</p>
+<p><strong>还原命令</strong>：<code>$ADB shell cmd package install-existing com.mumu.store</code></p>
+<h3 id="3-探查-Root-环境"><a href="#3-探查-Root-环境" class="headerlink" title="3. 探查 Root 环境"></a>3. 探查 Root 环境</h3><figure class="highlight bash"><table><tbody><tr><td class="code"><pre><span class="line"><span class="variable">$ADB</span> root</span><br><span class="line"><span class="variable">$ADB</span> shell <span class="built_in">id</span>                    <span class="comment"># uid=0(root)</span></span><br><span class="line"><span class="variable">$ADB</span> shell <span class="built_in">ls</span> /data/adb/ksu      <span class="comment"># KernelSU 已安装</span></span><br><span class="line"><span class="variable">$ADB</span> shell /data/adb/ksu/bin/resetprop ro.build.version.overseas <span class="literal">true</span></span><br><span class="line"><span class="variable">$ADB</span> shell getprop ro.build.version.overseas  <span class="comment"># 验证返回 true</span></span><br></pre></td></tr></tbody></table></figure>
+
+<h3 id="4-写入-KernelSU-开机脚本"><a href="#4-写入-KernelSU-开机脚本" class="headerlink" title="4. 写入 KernelSU 开机脚本"></a>4. 写入 KernelSU 开机脚本</h3><h4 id="早期脚本：post-fs-data-d-99-mumu-noads-sh"><a href="#早期脚本：post-fs-data-d-99-mumu-noads-sh" class="headerlink" title="早期脚本：post-fs-data.d/99-mumu-noads.sh"></a>早期脚本：<code>post-fs-data.d/99-mumu-noads.sh</code></h4><p>在系统属性初始化阶段写入海外版标记，桌面第一次绘制即为无广告：</p>
+<figure class="highlight bash"><table><tbody><tr><td class="code"><pre><span class="line"><span class="meta">#!/system/bin/sh</span></span><br><span class="line">RP=/data/adb/ksu/bin/resetprop</span><br><span class="line">[ -x <span class="string">"<span class="variable">$RP</span>"</span> ] || RP=resetprop</span><br><span class="line"><span class="string">"<span class="variable">$RP</span>"</span> ro.build.version.overseas <span class="literal">true</span></span><br><span class="line"><span class="string">"<span class="variable">$RP</span>"</span> nemud.player_engine WOAPRO</span><br><span class="line"><span class="string">"<span class="variable">$RP</span>"</span> nemud.player_fchannel yx1999</span><br></pre></td></tr></tbody></table></figure>
+
+<p>三个属性的作用：</p>
+<ul>
+<li><code>ro.build.version.overseas=true</code>：Lawnchair 读取后跳过搜索栏、开屏弹窗和国内推广逻辑</li>
+<li><code>nemud.player_engine=WOAPRO</code>：阻止桌面大图弹窗自动复活</li>
+<li><code>nemud.player_fchannel=yx1999</code>：覆盖出厂渠道号，防止 MuMu 进程重写属性</li>
+</ul>
+<h4 id="延迟脚本：service-d-99-mumu-noads-late-sh"><a href="#延迟脚本：service-d-99-mumu-noads-late-sh" class="headerlink" title="延迟脚本：service.d/99-mumu-noads-late.sh"></a>延迟脚本：<code>service.d/99-mumu-noads-late.sh</code></h4><p>开机完成后（<code>pm</code> 命令可用），6 轮重试卸载商店，对抗 MuMu 的自动还原：</p>
+<figure class="highlight bash"><table><tbody><tr><td class="code"><pre><span class="line"><span class="meta">#!/system/bin/sh</span></span><br><span class="line"><span class="built_in">sleep</span> 8</span><br><span class="line"><span class="keyword">for</span> i <span class="keyword">in</span> 1 2 3 4 5 6; <span class="keyword">do</span></span><br><span class="line">  <span class="keyword">if</span> pm list packages 2&gt;/dev/null | grep -q <span class="string">"^package:com.mumu.store$"</span>; <span class="keyword">then</span></span><br><span class="line">    pm uninstall --user 0 com.mumu.store</span><br><span class="line">  <span class="keyword">fi</span></span><br><span class="line">  <span class="built_in">sleep</span> 5</span><br><span class="line"><span class="keyword">done</span></span><br><span class="line">am force-stop app.lawnchair</span><br></pre></td></tr></tbody></table></figure>
+
+<h4 id="推送到设备"><a href="#推送到设备" class="headerlink" title="推送到设备"></a>推送到设备</h4><figure class="highlight bash"><table><tbody><tr><td class="code"><pre><span class="line"><span class="variable">$ADB</span> shell <span class="built_in">mkdir</span> -p /data/adb/post-fs-data.d /data/adb/service.d</span><br><span class="line"><span class="variable">$ADB</span> push 99-mumu-noads.sh /data/adb/post-fs-data.d/</span><br><span class="line"><span class="variable">$ADB</span> push 99-mumu-noads-late.sh /data/adb/service.d/</span><br><span class="line"><span class="variable">$ADB</span> shell <span class="built_in">chmod</span> 755 /data/adb/post-fs-data.d/99-mumu-noads.sh \</span><br><span class="line">                     /data/adb/service.d/99-mumu-noads-late.sh</span><br></pre></td></tr></tbody></table></figure>
+
+<h3 id="5-清理小工具推广占位符"><a href="#5-清理小工具推广占位符" class="headerlink" title="5. 清理小工具推广占位符"></a>5. 清理小工具推广占位符</h3><p>桌面的「RE 文件管理器」和「谷歌安装器」并非已安装应用，而是 <code>mumu_item_type=1000</code> 的云端推广占位符。直接从桌面数据库删除：</p>
+<figure class="highlight bash"><table><tbody><tr><td class="code"><pre><span class="line">DB=/data/data/app.lawnchair/databases/launcher_4_7_6_1.db</span><br><span class="line"><span class="comment"># 先备份</span></span><br><span class="line"><span class="variable">$ADB</span> pull <span class="variable">$DB</span> launcher_backup.db</span><br><span class="line"></span><br><span class="line"><span class="comment"># 删除占位符记录</span></span><br><span class="line"><span class="variable">$ADB</span> shell <span class="string">"sqlite3 <span class="variable">$DB</span> 'delete from favorites where intent like \"%mumu_item_type=1000%\";'"</span></span><br></pre></td></tr></tbody></table></figure>
+
+<h3 id="6-重启验证"><a href="#6-重启验证" class="headerlink" title="6. 重启验证"></a>6. 重启验证</h3><figure class="highlight bash"><table><tbody><tr><td class="code"><pre><span class="line"><span class="comment"># 通过 MuMuManager 重启实例</span></span><br><span class="line"><span class="string">"D:\Software\MuMu\nx_main\MuMuManager.exe"</span> control -v 0 restart</span><br><span class="line"></span><br><span class="line"><span class="comment"># 等待启动完成后验证</span></span><br><span class="line"><span class="variable">$ADB</span> shell getprop ro.build.version.overseas   <span class="comment"># true</span></span><br><span class="line"><span class="variable">$ADB</span> shell getprop nemud.player_engine          <span class="comment"># WOAPRO</span></span><br><span class="line"><span class="variable">$ADB</span> shell getprop nemud.player_fchannel        <span class="comment"># yx1999</span></span><br><span class="line"><span class="variable">$ADB</span> shell pm list packages | grep mumu.store   <span class="comment"># 无输出 → 已卸载</span></span><br></pre></td></tr></tbody></table></figure>
+
+<h2 id="效果"><a href="#效果" class="headerlink" title="效果"></a>效果</h2><p>重启前 vs 重启后截图对比：</p>
+<ul>
+<li>游戏中心图标：✅ 消失</li>
+<li>大图广告卡（灵妖劫等）：✅ 消失</li>
+<li>每日新发现面板：✅ 消失</li>
+<li>顶部搜索栏热词：✅ 消失，退化为中性「搜索游戏和应用」</li>
+<li>小工具推广占位符：✅ 已从数据库移除</li>
+<li>抖音：✅ 保留</li>
+</ul>
+<h2 id="还原方法"><a href="#还原方法" class="headerlink" title="还原方法"></a>还原方法</h2><figure class="highlight bash"><table><tbody><tr><td class="code"><pre><span class="line"><span class="comment"># 删除开机脚本</span></span><br><span class="line"><span class="variable">$ADB</span> shell <span class="built_in">rm</span> /data/adb/post-fs-data.d/99-mumu-noads.sh \</span><br><span class="line">                   /data/adb/service.d/99-mumu-noads-late.sh</span><br><span class="line"></span><br><span class="line"><span class="comment"># 恢复商店</span></span><br><span class="line"><span class="variable">$ADB</span> shell cmd package install-existing com.mumu.store</span><br><span class="line"></span><br><span class="line"><span class="comment"># 如需恢复桌面数据库，推送备份文件</span></span><br><span class="line"><span class="variable">$ADB</span> push launcher_backup.db /data/local/tmp/</span><br><span class="line"><span class="variable">$ADB</span> shell <span class="string">"cp /data/local/tmp/launcher_backup.db \</span></span><br><span class="line"><span class="string">            /data/data/app.lawnchair/databases/launcher_4_7_6_1.db"</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 重启生效</span></span><br></pre></td></tr></tbody></table></figure>
+
+<h2 id="参考资料"><a href="#参考资料" class="headerlink" title="参考资料"></a>参考资料</h2><ul>
+<li><a target="_blank" rel="noopener" href="https://linux.do/t/topic/3241699">linux.do 原帖：MuMu 模拟器无损去广告与桌面净化教程</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/bdhxy123/mumu-ad-free">bdhxy123/mumu-ad-free：JS 版去广告脚本</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/Schrodingers-Neko/mumu-player-12-optimization">Schrodingers-Neko/mumu-player-12-optimization</a></li>
+</ul>
+</div>
+    </div>
+
+    <div class="post-meta">
+        <i>
+        
+            <span>2027-01-01</span>
+            
+                <span>该篇文章被 宥谦</span>
+            
+            
+                <span>打上标签:
+                    
+                    
+                        <a href='/tags/MuMu%E6%A8%A1%E6%8B%9F%E5%99%A8/'>
+                            MuMu模拟器
+                        </a>
+                    
+                        <a href='/tags/Android/'>
+                            Android
+                        </a>
+                    
+                        <a href='/tags/ADB/'>
+                            ADB
+                        </a>
+                    
+                        <a href='/tags/%E5%8E%BB%E5%B9%BF%E5%91%8A/'>
+                            去广告
+                        </a>
+                    
+                        <a href='/tags/KernelSU/'>
+                            KernelSU
+                        </a>
+                    
+                </span>
+             
+             
+                <span>归为分类:
+                    
+                    
+                        <a href='/categories/%E5%B7%A5%E5%85%B7/'>
+                            工具
+                        </a>
+                    
+                </span>
+            
+        
+        </i>
+    </div>
+    <br>
+    
+    
+        
+            
+    
+            <div class="post-footer-pre-next">
+                
+                    <span>上一篇：<a href='/2027/01/01/%E6%88%91%E7%9A%84%E5%8D%9A%E5%AE%A2%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%8F%91%E5%B8%83%E6%B5%81%E7%A8%8B%E6%A2%B3%E7%90%86/'>我的博客架构与发布流程梳理</a></span>
+                
+
+                
+                    <span class="post-footer-pre-next-last-span-right">下一篇：<a href="/2026/12/23/Windows%E5%86%85%E6%A0%B8%E6%B1%A0%E6%B3%84%E6%BC%8F%E6%8E%92%E6%9F%A5-%E8%81%94%E6%83%B3lrtp%E6%AE%8B%E7%95%99%E9%A9%B1%E5%8A%A8/">一次 Windows 内核池泄漏排查：真凶是联想电脑管家残留驱动 lrtp.sys</a>
+                    </span>
+                
+            </div>
+    
+        
+    
+
+    
+        
+    <div class="comments-container">
+    <div id="comment-anchor"></div>
+    <div class="comment-area-title">
+         
+    </div>
+    
+        
+
+    <div id="waline"></div>
+    <script type="module"  >
+        import { init } from 'https://npm.elemecdn.com/hexo-theme-a4@latest/source/js/waline.mjs'; 
+        function loadWaline() {
+            init({
+                el: '#waline',
+                serverURL: 'https://comment.919497.xyz/',
+                lang: 'zh-CN',
+                dark: 'body[class~="dark-mode"]',
+                requiredMeta: ['nick','mail'], // cannot customize by theme config, change it yourself
+                search: false, // 禁止表情包搜索
+                reaction: false, // 对文章打分
+                pageview: false, // 浏览量统计
+                comment: false, // 评论数统计
+
+                locale: {
+                    placeholder: '请指正。', 
+                    sofa: ''
+                },
+            });
+            
+        }
+        window.addEventListener('DOMContentLoaded', loadWaline);
+    </script>
+
+
+
+    
+    
+    
+    </div>
+
+
+     
+</div>
+
+
+
+                                      
+                    
+                    
+                    <div class="footer">
+    
+        <span> 
+            © 1949-2025 China 
+
+            
+                
+
+            
+                
+                    / <a href="/friends/"> 友链 </a>
+                
+
+            
+                
+                    / <a href="/contact/"> 联系 </a>
+                
+
+            
+        </span>
+       
+    
+</div>
+
+
+
+<!--这是指一条线往下的内容-->
+<div class="footer-last">
+    
+            <span>🧠欲望源于懒惰的失衡🧠</span>
+            
+                <span class="footer-last-span-right"><i>本站由<a target="_blank" rel="noopener" href="https://hexo.io/zh-cn/index.html">Hexo</a>驱动｜使用<a target="_blank" rel="noopener" href="https://github.com/HiNinoJay/hexo-theme-A4">Hexo-theme-A4</a>主题</i></span>
+            
+    
+</div>
+
+
+    
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.0/jquery.min.js"></script>
+
+    <!--目录-->
+    
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.7.2/jquery.min.js" type="text/javascript" ></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js" type="text/javascript" ></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.tocify/1.9.0/javascripts/jquery.tocify.min.js" type="text/javascript" ></script>
+        
+<script src="/js/toc.js"></script>
+
+    
+
+    
+<script src="/js/randomHeaderContent.js"></script>
+
+    <!--回到顶部按钮-->
+    
+        
+<script src="/js/returnToTop.js"></script>
+
+    
+
+    
+        
+<script src="/js/returnToLastPage.js"></script>
+
+    
+
+
+
+
+
+<script src="/js/lightgallery/lightgallery.umd.min.js"></script>
+
+
+
+<script src="/js/lightgallery/plugins/lg-thumbnail.umd.min.js"></script>
+
+
+
+<script src="/js/lightgallery/plugins/lg-fullscreen.umd.min.js"></script>
+
+
+<script src="/js/lightgallery/plugins/lg-autoplay.umd.min.js"></script>
+
+
+<script src="/js/lightgallery/plugins/lg-zoom.umd.min.js"></script>
+
+
+<script src="/js/lightgallery/plugins/lg-rotate.umd.min.js"></script>
+
+
+<script src="/js/lightgallery/plugins/lg-paper.umd.min.js"></script>
+
+
+
+
+<script type="text/javascript">
+     
+    if (typeof lightGallery !== "undefined") {
+        var options1 = {
+            selector: '.gallery-item',
+            plugins: [lgThumbnail, lgFullscreen, lgAutoplay, lgZoom, lgRotate, lgPager], // 启用插件
+            thumbnail: true,          // 显示缩略图
+            zoom: true,               // 启用缩放功
+            rotate: true,             // 启用旋转功能能
+            autoplay: true,        // 启用自动播放功能
+            fullScreen: true,      // 启用全屏功能
+            pager: false, //页码,
+            zoomFromOrigin: true,   // 从原始位置缩放
+            actualSize: true,       // 启用查看实际大小的功能
+            enableZoomAfter: 300,    // 延迟缩放，确保图片加载完成后可缩放
+        };
+        lightGallery(document.getElementsByClassName('.article-gallery')[0], options1); // 修复选择器
+    }
+    
+</script>
+
+
+    <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script> 
+
+                </div>
+            
+            
+                <!-- 回到顶部的按钮-->  
+                <div class="progress-wrap shadow-drop-2-bottom">
+                    <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+                        <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98"/>
+                    </svg>
+                </div>
+            
+            
+                <!-- 返回的按钮-->  
+                <div class="return-to-last-progress-wrap shadow-drop-2-bottom">
+                    <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+                        <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98"/>
+                    </svg>
+                </div>
+            
+    </body>
+</html>
+<script src="/js/emojiHandler.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    wrapEmojis('.paper');
+  });
+</script>

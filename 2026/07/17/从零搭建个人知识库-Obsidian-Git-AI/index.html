@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    
+    <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport" />
+    <meta name="description" content="从零搭建个人知识库：Obsidian + Git + AI 的一次完整折腾" />
+    <meta name="hexo-theme-A4" content="v2.0.0" />
+    <link rel="alternate icon" type="image/webp" href="https://5096b28.webp.li/favicon.jpeg">
+    <title>宥谦 | 欢迎来到我的博客，希望你在这里能有收获</title>
+
+    
+        
+<link rel="stylesheet" href="/css/highlight/style1.css">
+
+        
+<link rel="stylesheet" href="/css/reset.css">
+
+        
+<link rel="stylesheet" href="/css/markdown.css">
+
+        
+<link rel="stylesheet" href="/css/fonts.css">
+ 
+         <!--注意：首页既不是post也不是page-->
+        
+            
+<link rel="stylesheet" href="/css/waline.css">
+
+        
+        
+        
+<link rel="stylesheet" href="/css/ui.css">
+ 
+        
+<link rel="stylesheet" href="/css/style.css">
+
+
+        
+            <!--返回顶部css-->
+            
+<link rel="stylesheet" href="/css/returnToTop.css">
+
+            
+<link rel="stylesheet" href="/css/unicons.css">
+
+        
+        
+            <!--目录-->
+            
+<link rel="stylesheet" href="/css/toc.css">
+
+        
+    
+
+    
+        
+<link rel="stylesheet" href="/css/returnToLastPage.css">
+
+    
+    
+   
+<link rel="stylesheet" href="/css/lightgallery-bundle.min.css">
+
+
+   
+        
+<link rel="stylesheet" href="/css/custom.css">
+
+    
+
+<meta name="generator" content="Hexo 8.1.1">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/atom.xml" title="宥谦" type="application/atom+xml">
+</head>
+    
+    
+        <style>
+            .index-main{
+                max-width:  1200px;
+            }
+        </style>
+
+    
+    
+
+
+
+    
+        <style>
+            .paper-main{
+                max-width:  1200px;
+            }
+        </style>
+
+    
+    
+
+
+
+
+    <style>
+        .archive-main a:hover {
+            text-decoration: none; 
+        }
+    </style>
+
+    
+    
+    <style>
+        body {
+            background-image: url(https://5096b28.webp.li/未来城市1.png);
+            background-attachment: fixed;  /* 背景固定，不随页面滚动 */
+            background-repeat: no-repeat;  /* 防止背景图片重复 */
+            background-size: cover;       /* 背景自适应大小，覆盖整个背景 */
+            background-position: center;   /* 背景居中显示 */
+        }
+        .paper {
+            background-image: url(https://5096b28.webp.li/未来城市1.png);
+            background-attachment: fixed;  /* 背景固定，不随页面滚动 */
+            background-repeat: no-repeat;  /* 防止背景图片重复 */
+            background-size: cover;       /* 背景自适应大小，覆盖整个背景 */
+            background-position: center;   /* 背景居中显示 */
+        }  
+    </style>
+
+
+    
+    <body>
+        <script src="/js/darkmode-js.min.js"></script>
+        
+        <script>
+            const options = {
+                bottom: '40px', // default: '32px'
+                right: 'unset', // default: '32px'
+                left: '42px', // default: 'unset'
+                time: '0.3s', // default: '0.3s'
+                mixColor: '#fff', // default: '#fff'
+                backgroundColor: ' #e4e4e4 ',  // default: '#fff'
+                buttonColorDark: '#100f2c',  // default: '#100f2c'
+                buttonColorLight: '#fff', // default: '#fff'
+                saveInCookies: true, // default: true,
+                label: '🌓', // default: ''
+                autoMatchOsTheme: true // default: true
+            }
+            const darkmode = new Darkmode(options);
+            darkmode.showWidget();
+        </script>
+        
+        
+            <div class="left-toc-container">
+                <nav id="toc" class="bs-docs-sidebar"></nav>
+            </div>
+        
+        <div class="paper">
+            
+            
+            
+            
+                <div class="shadow-drop-2-bottom paper-main">
+                    
+
+
+<div class="header">
+    <div class="header-container">
+        <style>
+            .header-img {
+                width: 56px;
+                height: auto;
+                object-fit: cover; /* 保持图片比例 */
+                transition: transform 0.3s ease-in-out; 
+                border-radius: 0; 
+            }
+            
+        </style>
+        <img 
+            alt="^-^" 
+            cache-control="max-age=86400" 
+            class="header-img" 
+            src="https://5096b28.webp.li/favicon.jpeg" 
+        />
+        <div class="header-content">
+            <a class="logo" href="/">宥谦</a> 
+            <span class="description">记录数据库运维、Linux、家庭网络与开发实战的个人技术博客</span> 
+        </div>
+    </div>
+    
+   
+    <ul class="nav">
+        
+            
+                <li><a href="/">⛅首页</a></li>
+            
+        
+            
+                <li><a href="/list/">📃文章</a></li>
+            
+        
+            
+                <li><a href="/about/">ℹ️关于</a></li>
+            
+        
+            
+                <li><a href="/tags/">📌标签</a></li>
+            
+        
+            
+                <li><a href="/categories/">🔖分类</a></li>
+            
+        
+            
+                <li><a href="/note/">📔笔记</a></li>
+            
+        
+            
+                <li><a href="/navigation/">🗺导航</a></li>
+            
+        
+    </ul>
+</div> 
+        
+                    
+                    
+
+                    
+                    
+                    
+                    <!--说明是文章post页面-->
+                    
+                        <div class="post-main">
+    
+
+    
+        
+            
+                <div class="post-main-title" style="text-align: center;">
+                    从零搭建个人知识库：Obsidian + Git + AI 的一次完整折腾
+                </div>
+            
+        
+      
+    
+
+    
+
+        
+            <div class="post-head-meta-center">
+        
+                
+                    <span>最近更新：2026-07-17</span> 
+                
+                
+                    
+                        &nbsp; | &nbsp;
+                    
+                     <span>字数总计：2k</span>
+                
+                
+                    
+                        &nbsp; | &nbsp;
+                    
+                    <span>阅读估时：7分钟</span>
+                
+                
+                    
+                        &nbsp; | &nbsp;
+                    
+                    <span id="busuanzi_container_page_pv">
+                        阅读量：<span id="busuanzi_value_page_pv"></span>次
+                    </span>
+                
+            </div>
+    
+
+    <div class="post-md">
+        
+            
+                <ol class="post-toc"><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E5%89%8D%E8%A8%80"><span class="post-toc-text">前言</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E6%8A%80%E6%9C%AF%E9%80%89%E5%9E%8B"><span class="post-toc-text">技术选型</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E5%AE%89%E8%A3%85-Obsidian"><span class="post-toc-text">安装 Obsidian</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E9%85%8D%E7%BD%AE-Git-%E5%90%8C%E6%AD%A5%EF%BC%88%E8%B8%A9%E5%9D%91%E9%87%8D%E7%82%B9%EF%BC%89"><span class="post-toc-text">配置 Git 同步（踩坑重点）</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#%E5%9D%91%E4%B8%80%EF%BC%9A%E6%8F%92%E4%BB%B6%E5%B8%82%E5%9C%BA%E6%85%A2%EF%BC%8CGitHub-%E8%BF%9E%E4%B8%8D%E4%B8%8A"><span class="post-toc-text">坑一：插件市场慢，GitHub 连不上</span></a></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#%E5%9D%91%E4%BA%8C%EF%BC%9A%E8%BF%9C%E7%A8%8B%E4%BB%93%E5%BA%93%E9%80%89%E5%93%AA%E4%B8%AA"><span class="post-toc-text">坑二：远程仓库选哪个</span></a></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#%E6%95%8F%E6%84%9F%E4%BF%A1%E6%81%AF%E5%88%AB%E8%BF%9B%E4%BB%93%E5%BA%93"><span class="post-toc-text">敏感信息别进仓库</span></a></li></ol></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E6%8E%A5%E5%85%A5-AI-%E8%BE%85%E5%8A%A9"><span class="post-toc-text">接入 AI 辅助</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E7%AC%94%E8%AE%B0%E6%80%8E%E4%B9%88%E7%BB%84%E7%BB%87%EF%BC%9APARA-MOC"><span class="post-toc-text">笔记怎么组织：PARA + MOC</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E4%B8%80%E4%B8%AA%E5%AE%9E%E6%88%98%E5%B0%8F%E4%BE%8B%E5%AD%90"><span class="post-toc-text">一个实战小例子</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E6%80%BB%E7%BB%93"><span class="post-toc-text">总结</span></a></li></ol>
+            
+        
+        <div class=".article-gallery"><h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><p>一直想给自己搭一个像样的个人知识库。之前笔记散落在各种地方：微信收藏、浏览器书签、随手建的 txt、还有一堆下载下来就再也没打开过的文档。想找的时候永远找不到，属于典型的”收藏即吃灰”。</p>
+<p>趁着这两天有空，索性从零折腾一套：<strong>本地起步、方便迁移、能白嫖 AI、还能多设备同步</strong>。目标很朴素——以后想找的东西，得能找得到。</p>
+<p>这篇就把整个过程记录一下，方便自己以后回顾，也给有同样需求的朋友做个参考。</p>
+<h2 id="技术选型"><a href="#技术选型" class="headerlink" title="技术选型"></a>技术选型</h2><p>先说结论，最终方案是：</p>
+<blockquote>
+<p><strong>Obsidian（本地笔记） + Git（版本同步） + 国产大模型（AI 辅助整理）</strong></p>
+</blockquote>
+<p>选型的考虑：</p>
+<ul>
+<li><strong>Obsidian</strong>：纯本地 Markdown 文件，数据在自己手里，不绑定任何云服务，随时可迁移。双向链接和图谱是加分项。</li>
+<li><strong>Git 同步</strong>：不想为了同步单独付费买官方 Sync，正好自己会用 Git，用仓库托管既能版本管理又能多设备同步，一举两得。</li>
+<li><strong>AI 辅助</strong>：现在整理笔记如果全靠手动，太累了。接一个大模型进来，让它帮忙提炼摘要、打标签、做分类建议。</li>
+</ul>
+<p>对我来说，这套组合的最大好处是 <strong>零订阅成本 + 数据自主可控</strong>。</p>
+<h2 id="安装-Obsidian"><a href="#安装-Obsidian" class="headerlink" title="安装 Obsidian"></a>安装 Obsidian</h2><p>这步没什么好说的，官网下载安装包，装到自己指定的目录即可。装完新建一个 Vault（笔记库），我把它放在了一个专门的目录里，后面所有笔记都在这个文件夹下。</p>
+<h2 id="配置-Git-同步（踩坑重点）"><a href="#配置-Git-同步（踩坑重点）" class="headerlink" title="配置 Git 同步（踩坑重点）"></a>配置 Git 同步（踩坑重点）</h2><p>Obsidian 本身不带同步，社区有个很成熟的插件 <strong>Obsidian Git</strong>，可以做到定时自动 commit + push，非常省心。</p>
+<h3 id="坑一：插件市场慢，GitHub-连不上"><a href="#坑一：插件市场慢，GitHub-连不上" class="headerlink" title="坑一：插件市场慢，GitHub 连不上"></a>坑一：插件市场慢，GitHub 连不上</h3><p>第一个坑就来了。装插件的时候搜索半天转圈，而且很多资源走的是 GitHub，直连基本没戏（这个大家都懂）。</p>
+<p>解决办法两个：</p>
+<ol>
+<li><strong>插件手动安装</strong>：从仓库下载插件的三个文件（<code>main.js</code>、<code>manifest.json</code>、<code>styles.css</code>），直接丢进 Vault 的 <code>.obsidian/plugins/插件名/</code> 目录，重启 Obsidian 就能识别。</li>
+<li><strong>GitHub 资源走镜像</strong>：直连不行就用公共镜像加速（比如 <code>gh-proxy.com</code> 这类前缀代理），下载成功率高很多。</li>
+</ol>
+<blockquote>
+<p>小技巧：下载的时候记得看一下 HTTP 状态码和文件大小，别下了个几 KB 的错误页面还以为成功了。我就吃过这个亏——命令把错误输出吞掉了，结果下了个空文件还一脸懵。</p>
+</blockquote>
+<h3 id="坑二：远程仓库选哪个"><a href="#坑二：远程仓库选哪个" class="headerlink" title="坑二：远程仓库选哪个"></a>坑二：远程仓库选哪个</h3><p>既然 GitHub 直连不稳定，远程仓库我就直接选了<strong>国内的 Git 托管平台</strong>，建了个<strong>私有仓库</strong>专门存笔记。配好 SSH 公钥之后，<code>git push</code> 一路畅通，比折腾 GitHub 代理省心多了。</p>
+<p>配置流程大致是：</p>
+<figure class="highlight bash"><table><tbody><tr><td class="code"><pre><span class="line"><span class="comment"># 在 Vault 目录初始化</span></span><br><span class="line">git init</span><br><span class="line">git remote add origin &lt;你的私有仓库地址&gt;</span><br><span class="line"></span><br><span class="line"><span class="comment"># 配好换行符，避免 Windows 下一堆 CRLF 警告</span></span><br><span class="line">git config core.autocrlf <span class="literal">true</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 首次提交</span></span><br><span class="line">git add -A</span><br><span class="line">git commit -m <span class="string">"init: 知识库初始化"</span></span><br><span class="line">git push -u origin main</span><br></pre></td></tr></tbody></table></figure>
+
+<p>然后在 Obsidian Git 插件里打开自动备份，设置每隔几分钟自动 commit、拉取，之后就完全不用管了，写完笔记它自己同步。</p>
+<h3 id="敏感信息别进仓库"><a href="#敏感信息别进仓库" class="headerlink" title="敏感信息别进仓库"></a>敏感信息别进仓库</h3><p>这里有个容易忽略的点：<strong>插件的配置文件里可能存了 API Key 等敏感信息</strong>，千万别一股脑提交上去。我在 <code>.gitignore</code> 里排除了这些：</p>
+<figure class="highlight plaintext"><table><tbody><tr><td class="code"><pre><span class="line">.obsidian/workspace.json</span><br><span class="line">.obsidian/plugins/*/data.json</span><br><span class="line">.trash/</span><br></pre></td></tr></tbody></table></figure>
+
+<p>其中 <code>plugins/*/data.json</code> 就是关键——AI 插件的配置（含 Key）都在里面，排除掉就不会同步到远程仓库。</p>
+<h2 id="接入-AI-辅助"><a href="#接入-AI-辅助" class="headerlink" title="接入 AI 辅助"></a>接入 AI 辅助</h2><p>笔记工具接 AI，我用的是社区里口碑不错的 <strong>Copilot for Obsidian</strong> 插件。它支持自定义 OpenAI 兼容接口，所以可以接各种大模型。</p>
+<p>我直接接了一个<strong>国产大模型</strong>（就是平时对话在用的那个），填好接口地址和 Key、勾上支持工具调用/图片/推理这些选项，测试对话正常，搞定。</p>
+<p>接完之后的体验是：</p>
+<ul>
+<li>写完一篇笔记，选中正文让它<strong>生成摘要、补充标签</strong></li>
+<li>读书笔记让它帮忙<strong>提炼核心观点和行动项</strong></li>
+<li>一堆零散资料丢给它，让它<strong>建议归到哪个分类</strong></li>
+</ul>
+<p>不过这里也要泼盆冷水：<strong>Copilot for Obsidian 只能生成文本，不能直接操作文件系统</strong>（这是插件架构决定的）。也就是说，它给你整理好内容，你还得手动复制粘贴、手动建文件、手动归档。想要”AI 直接读写笔记文件”的全自动体验，得靠别的工具或脚本。</p>
+<h2 id="笔记怎么组织：PARA-MOC"><a href="#笔记怎么组织：PARA-MOC" class="headerlink" title="笔记怎么组织：PARA + MOC"></a>笔记怎么组织：PARA + MOC</h2><p>工具搭好只是第一步，<strong>怎么组织</strong>才是知识库能不能用起来的关键。我用的是目前比较主流的一套方法论组合：</p>
+<p><strong>PARA</strong> —— 按”可执行性”给笔记分四类：</p>
+<ul>
+<li><strong>Projects（项目）</strong>：有明确目标和截止时间的事</li>
+<li><strong>Areas（领域）</strong>：需要长期维护的责任领域</li>
+<li><strong>Resources（资源）</strong>：将来可能用到的参考资料</li>
+<li><strong>Archives（归档）</strong>：已完成/不活跃的内容</li>
+</ul>
+<p>在这个基础上我加了自己的文件夹（工作、生活），最终目录大致长这样：</p>
+<figure class="highlight plaintext"><table><tbody><tr><td class="code"><pre><span class="line">00-Inbox/        # 收件箱，来不及分类的先扔这</span><br><span class="line">01-Projects/     # 项目</span><br><span class="line">02-Work/         # 工作相关</span><br><span class="line">03-Life/         # 生活相关</span><br><span class="line">04-Resources/    # 参考资料</span><br><span class="line">05-Archives/     # 归档</span><br><span class="line">06-MOC/          # 索引笔记（Map of Content）</span><br><span class="line">99-Templates/    # 模板</span><br></pre></td></tr></tbody></table></figure>
+
+<p><strong>MOC（Map of Content，内容地图）</strong> —— 简单说就是”目录笔记”。不靠文件夹硬分类，而是建一篇索引笔记，用双向链接把相关笔记串起来。比如建一篇《求职复习》的 MOC，把所有面试、复习相关的笔记都链进去，查找的时候从这一篇入口就能进去。</p>
+<p>一个重要的认知纠正：<strong>Inbox 不会自动分类</strong>。它只是暂存区，需要你定期（比如每周）手动把里面的东西整理到对应文件夹。指望”扔进去就自动归位”是不现实的，除非上专门的自动化插件或脚本。</p>
+<h2 id="一个实战小例子"><a href="#一个实战小例子" class="headerlink" title="一个实战小例子"></a>一个实战小例子</h2><p>方法论说再多不如实操一次。我把本地一批零散的 Markdown 资料整理进了知识库，走了一套后来固定下来的模式：</p>
+<ol>
+<li><strong>原始文档归档</strong>：把原始文件复制进 Vault 的资源目录，跟着 Git 一起同步（不依赖外部路径，换电脑也不丢）</li>
+<li><strong>汇总笔记</strong>：把散落在多个文档里的相同内容，<strong>按主题重新归类去重</strong>，整合成一篇结构化的速查笔记</li>
+<li><strong>内部链接互引</strong>：汇总笔记里用 <code>[[双链]]</code> 指向原始文档，速查和溯源两不误</li>
+</ol>
+<p>这里踩了个小坑值得记一下：一开始我图省事，汇总笔记里用 <code>file:///</code> 外链指向 Vault 外的原始文件。看着能用，但<strong>这种外链依赖绝对路径，换台电脑或挪个位置就全失效了</strong>。后来老老实实把原始文档也复制进 Vault、改成内部双链，才算真正”归档”——数据都在一个库里，跟着 Git 走，迁移零负担。</p>
+<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>折腾一整天，最后沉淀下来的其实就几句话：</p>
+<ul>
+<li><strong>数据自主</strong>：纯本地 Markdown + 自己的 Git 私有仓库，不看任何云服务脸色</li>
+<li><strong>成本为零</strong>：同步靠 Git、AI 白嫖国产模型，一分钱订阅费没花</li>
+<li><strong>方法比工具重要</strong>：PARA 管分类、MOC 管索引、模板管格式，工具再好没方法也是一堆乱文件</li>
+<li><strong>AI 是助手不是保姆</strong>：它能帮你提炼、建议，但归档、整理的最终决策还得自己来</li>
+</ul>
+<p>知识库这东西，搭起来只是开始，能不能坚持用、坚持整理才是关键。先给自己立个 flag，每周清一次 Inbox。</p>
+<p>下次有新的折腾再来更新。</p>
+</div>
+    </div>
+
+    <div class="post-meta">
+        <i>
+        
+            <span>2026-07-17</span>
+            
+                <span>该篇文章被 宥谦</span>
+            
+            
+                <span>打上标签:
+                    
+                    
+                        <a href='/tags/Obsidian/'>
+                            Obsidian
+                        </a>
+                    
+                        <a href='/tags/%E7%9F%A5%E8%AF%86%E7%AE%A1%E7%90%86/'>
+                            知识管理
+                        </a>
+                    
+                        <a href='/tags/Git/'>
+                            Git
+                        </a>
+                    
+                        <a href='/tags/AI/'>
+                            AI
+                        </a>
+                    
+                </span>
+             
+             
+                <span>归为分类:
+                    
+                    
+                        <a href='/categories/%E5%AD%A6%E4%B9%A0%E8%BE%93%E5%87%BA/'>
+                            学习输出
+                        </a>
+                    
+                </span>
+            
+        
+        </i>
+    </div>
+    <br>
+    
+    
+        
+            
+    
+            <div class="post-footer-pre-next">
+                
+                    <span>上一篇：<a href='/2026/12/23/Windows%E5%86%85%E6%A0%B8%E6%B1%A0%E6%B3%84%E6%BC%8F%E6%8E%92%E6%9F%A5-%E8%81%94%E6%83%B3lrtp%E6%AE%8B%E7%95%99%E9%A9%B1%E5%8A%A8/'>一次 Windows 内核池泄漏排查：真凶是联想电脑管家残留驱动 lrtp.sys</a></span>
+                
+
+                
+                    <span class="post-footer-pre-next-last-span-right">下一篇：<a href="/2026/01/20/%E5%AD%A6%E4%B9%A0%E8%BE%93%E5%87%BA-%E4%B8%80%E6%AC%A1%E5%AE%8C%E6%95%B4%E7%9A%84vibecoding%E8%AE%B0%E5%BD%95/">学习输出：一次完整的 Vibe Coding 记录</a>
+                    </span>
+                
+            </div>
+    
+        
+    
+
+    
+        
+    <div class="comments-container">
+    <div id="comment-anchor"></div>
+    <div class="comment-area-title">
+         
+    </div>
+    
+        
+
+    <div id="waline"></div>
+    <script type="module"  >
+        import { init } from 'https://npm.elemecdn.com/hexo-theme-a4@latest/source/js/waline.mjs'; 
+        function loadWaline() {
+            init({
+                el: '#waline',
+                serverURL: 'https://comment.919497.xyz/',
+                lang: 'zh-CN',
+                dark: 'body[class~="dark-mode"]',
+                requiredMeta: ['nick','mail'], // cannot customize by theme config, change it yourself
+                search: false, // 禁止表情包搜索
+                reaction: false, // 对文章打分
+                pageview: false, // 浏览量统计
+                comment: false, // 评论数统计
+
+                locale: {
+                    placeholder: '请指正。', 
+                    sofa: ''
+                },
+            });
+            
+        }
+        window.addEventListener('DOMContentLoaded', loadWaline);
+    </script>
+
+
+
+    
+    
+    
+    </div>
+
+
+     
+</div>
+
+
+
+                                      
+                    
+                    
+                    <div class="footer">
+    
+        <span> 
+            © 1949-2025 China 
+
+            
+                
+
+            
+                
+                    / <a href="/friends/"> 友链 </a>
+                
+
+            
+                
+                    / <a href="/contact/"> 联系 </a>
+                
+
+            
+        </span>
+       
+    
+</div>
+
+
+
+<!--这是指一条线往下的内容-->
+<div class="footer-last">
+    
+            <span>🧠欲望源于懒惰的失衡🧠</span>
+            
+                <span class="footer-last-span-right"><i>本站由<a target="_blank" rel="noopener" href="https://hexo.io/zh-cn/index.html">Hexo</a>驱动｜使用<a target="_blank" rel="noopener" href="https://github.com/HiNinoJay/hexo-theme-A4">Hexo-theme-A4</a>主题</i></span>
+            
+    
+</div>
+
+
+    
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.0/jquery.min.js"></script>
+
+    <!--目录-->
+    
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.7.2/jquery.min.js" type="text/javascript" ></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js" type="text/javascript" ></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.tocify/1.9.0/javascripts/jquery.tocify.min.js" type="text/javascript" ></script>
+        
+<script src="/js/toc.js"></script>
+
+    
+
+    
+<script src="/js/randomHeaderContent.js"></script>
+
+    <!--回到顶部按钮-->
+    
+        
+<script src="/js/returnToTop.js"></script>
+
+    
+
+    
+        
+<script src="/js/returnToLastPage.js"></script>
+
+    
+
+
+
+
+
+<script src="/js/lightgallery/lightgallery.umd.min.js"></script>
+
+
+
+<script src="/js/lightgallery/plugins/lg-thumbnail.umd.min.js"></script>
+
+
+
+<script src="/js/lightgallery/plugins/lg-fullscreen.umd.min.js"></script>
+
+
+<script src="/js/lightgallery/plugins/lg-autoplay.umd.min.js"></script>
+
+
+<script src="/js/lightgallery/plugins/lg-zoom.umd.min.js"></script>
+
+
+<script src="/js/lightgallery/plugins/lg-rotate.umd.min.js"></script>
+
+
+<script src="/js/lightgallery/plugins/lg-paper.umd.min.js"></script>
+
+
+
+
+<script type="text/javascript">
+     
+    if (typeof lightGallery !== "undefined") {
+        var options1 = {
+            selector: '.gallery-item',
+            plugins: [lgThumbnail, lgFullscreen, lgAutoplay, lgZoom, lgRotate, lgPager], // 启用插件
+            thumbnail: true,          // 显示缩略图
+            zoom: true,               // 启用缩放功
+            rotate: true,             // 启用旋转功能能
+            autoplay: true,        // 启用自动播放功能
+            fullScreen: true,      // 启用全屏功能
+            pager: false, //页码,
+            zoomFromOrigin: true,   // 从原始位置缩放
+            actualSize: true,       // 启用查看实际大小的功能
+            enableZoomAfter: 300,    // 延迟缩放，确保图片加载完成后可缩放
+        };
+        lightGallery(document.getElementsByClassName('.article-gallery')[0], options1); // 修复选择器
+    }
+    
+</script>
+
+
+    <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script> 
+
+                </div>
+            
+            
+                <!-- 回到顶部的按钮-->  
+                <div class="progress-wrap shadow-drop-2-bottom">
+                    <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+                        <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98"/>
+                    </svg>
+                </div>
+            
+            
+                <!-- 返回的按钮-->  
+                <div class="return-to-last-progress-wrap shadow-drop-2-bottom">
+                    <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+                        <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98"/>
+                    </svg>
+                </div>
+            
+    </body>
+</html>
+<script src="/js/emojiHandler.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    wrapEmojis('.paper');
+  });
+</script>

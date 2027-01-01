@@ -1,0 +1,417 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>宥谦</title>
+  <icon>https://blog.919497.xyz/icon.png</icon>
+  <subtitle>欢迎来到我的博客，希望你在这里能有收获</subtitle>
+  <link href="https://blog.919497.xyz/atom.xml" rel="self"/>
+  
+  <link href="https://blog.919497.xyz/"/>
+  <updated>2027-01-01T05:42:24.000Z</updated>
+  <id>https://blog.919497.xyz/</id>
+  
+  <author>
+    <name>宥谦</name>
+    
+  </author>
+  
+  <generator uri="https://hexo.io/">Hexo</generator>
+  
+  <entry>
+    <title>我的博客架构与发布流程梳理</title>
+    <link href="https://blog.919497.xyz/2027/01/01/%E6%88%91%E7%9A%84%E5%8D%9A%E5%AE%A2%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%8F%91%E5%B8%83%E6%B5%81%E7%A8%8B%E6%A2%B3%E7%90%86/"/>
+    <id>https://blog.919497.xyz/2027/01/01/%E6%88%91%E7%9A%84%E5%8D%9A%E5%AE%A2%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%8F%91%E5%B8%83%E6%B5%81%E7%A8%8B%E6%A2%B3%E7%90%86/</id>
+    <published>2027-01-01T05:00:00.000Z</published>
+    <updated>2027-01-01T05:42:24.000Z</updated>
+    
+    
+      
+      
+        
+        
+    <summary type="html">&lt;div class=&quot;.article-gallery&quot;&gt;&lt;h2 id=&quot;为什么写这篇&quot;&gt;&lt;a href=&quot;#为什么写这篇&quot; class=&quot;headerlink&quot; title=&quot;为什么写这篇&quot;&gt;&lt;/a&gt;为什么写这篇&lt;/h2&gt;&lt;p&gt;从 2024 年底用 Hexo</summary>
+        
+      
+    
+    
+    
+    <category term="工具" scheme="https://blog.919497.xyz/categories/%E5%B7%A5%E5%85%B7/"/>
+    
+    
+    <category term="Hexo" scheme="https://blog.919497.xyz/tags/Hexo/"/>
+    
+    <category term="博客" scheme="https://blog.919497.xyz/tags/%E5%8D%9A%E5%AE%A2/"/>
+    
+    <category term="GitHub Actions" scheme="https://blog.919497.xyz/tags/GitHub-Actions/"/>
+    
+    <category term="A4主题" scheme="https://blog.919497.xyz/tags/A4%E4%B8%BB%E9%A2%98/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>MuMu 模拟器 12（Android 15）无损去广告与桌面净化实战</title>
+    <link href="https://blog.919497.xyz/2027/01/01/MuMu%E6%A8%A1%E6%8B%9F%E5%99%A812-Android15%E5%8E%BB%E5%B9%BF%E5%91%8A%E4%B8%8E%E6%A1%8C%E9%9D%A2%E5%87%80%E5%8C%96/"/>
+    <id>https://blog.919497.xyz/2027/01/01/MuMu%E6%A8%A1%E6%8B%9F%E5%99%A812-Android15%E5%8E%BB%E5%B9%BF%E5%91%8A%E4%B8%8E%E6%A1%8C%E9%9D%A2%E5%87%80%E5%8C%96/</id>
+    <published>2027-01-01T04:45:00.000Z</published>
+    <updated>2027-01-01T05:04:21.000Z</updated>
+    
+    
+      
+      
+        
+        
+    <summary type="html">&lt;div class=&quot;.article-gallery&quot;&gt;&lt;h2 id=&quot;环境&quot;&gt;&lt;a href=&quot;#环境&quot; class=&quot;headerlink&quot;</summary>
+        
+      
+    
+    
+    
+    <category term="工具" scheme="https://blog.919497.xyz/categories/%E5%B7%A5%E5%85%B7/"/>
+    
+    
+    <category term="MuMu模拟器" scheme="https://blog.919497.xyz/tags/MuMu%E6%A8%A1%E6%8B%9F%E5%99%A8/"/>
+    
+    <category term="Android" scheme="https://blog.919497.xyz/tags/Android/"/>
+    
+    <category term="ADB" scheme="https://blog.919497.xyz/tags/ADB/"/>
+    
+    <category term="去广告" scheme="https://blog.919497.xyz/tags/%E5%8E%BB%E5%B9%BF%E5%91%8A/"/>
+    
+    <category term="KernelSU" scheme="https://blog.919497.xyz/tags/KernelSU/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>一次 Windows 内核池泄漏排查：真凶是联想电脑管家残留驱动 lrtp.sys</title>
+    <link href="https://blog.919497.xyz/2026/12/23/Windows%E5%86%85%E6%A0%B8%E6%B1%A0%E6%B3%84%E6%BC%8F%E6%8E%92%E6%9F%A5-%E8%81%94%E6%83%B3lrtp%E6%AE%8B%E7%95%99%E9%A9%B1%E5%8A%A8/"/>
+    <id>https://blog.919497.xyz/2026/12/23/Windows%E5%86%85%E6%A0%B8%E6%B1%A0%E6%B3%84%E6%BC%8F%E6%8E%92%E6%9F%A5-%E8%81%94%E6%83%B3lrtp%E6%AE%8B%E7%95%99%E9%A9%B1%E5%8A%A8/</id>
+    <published>2026-12-23T14:40:00.000Z</published>
+    <updated>2026-12-23T14:45:02.000Z</updated>
+    
+    
+      
+      
+        
+        
+    <summary type="html">&lt;div class=&quot;.article-gallery&quot;&gt;&lt;h2 id=&quot;前言&quot;&gt;&lt;a href=&quot;#前言&quot; class=&quot;headerlink&quot; title=&quot;前言&quot;&gt;&lt;/a&gt;前言&lt;/h2&gt;&lt;p&gt;我的笔记本是 16GB 内存的联想，平时不太爱关机，经常一开就是很多天。12</summary>
+        
+      
+    
+    
+    
+    <category term="排障实录" scheme="https://blog.919497.xyz/categories/%E6%8E%92%E9%9A%9C%E5%AE%9E%E5%BD%95/"/>
+    
+    
+    <category term="Windows" scheme="https://blog.919497.xyz/tags/Windows/"/>
+    
+    <category term="内存泄漏" scheme="https://blog.919497.xyz/tags/%E5%86%85%E5%AD%98%E6%B3%84%E6%BC%8F/"/>
+    
+    <category term="PoolMon" scheme="https://blog.919497.xyz/tags/PoolMon/"/>
+    
+    <category term="驱动排查" scheme="https://blog.919497.xyz/tags/%E9%A9%B1%E5%8A%A8%E6%8E%92%E6%9F%A5/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>从零搭建个人知识库：Obsidian + Git + AI 的一次完整折腾</title>
+    <link href="https://blog.919497.xyz/2026/07/17/%E4%BB%8E%E9%9B%B6%E6%90%AD%E5%BB%BA%E4%B8%AA%E4%BA%BA%E7%9F%A5%E8%AF%86%E5%BA%93-Obsidian-Git-AI/"/>
+    <id>https://blog.919497.xyz/2026/07/17/%E4%BB%8E%E9%9B%B6%E6%90%AD%E5%BB%BA%E4%B8%AA%E4%BA%BA%E7%9F%A5%E8%AF%86%E5%BA%93-Obsidian-Git-AI/</id>
+    <published>2026-07-17T07:20:00.000Z</published>
+    <updated>2026-07-17T07:19:05.000Z</updated>
+    
+    
+      
+      
+        
+        
+    <summary type="html">&lt;div class=&quot;.article-gallery&quot;&gt;&lt;h2 id=&quot;前言&quot;&gt;&lt;a href=&quot;#前言&quot; class=&quot;headerlink&quot;</summary>
+        
+      
+    
+    
+    
+    <category term="学习输出" scheme="https://blog.919497.xyz/categories/%E5%AD%A6%E4%B9%A0%E8%BE%93%E5%87%BA/"/>
+    
+    
+    <category term="Obsidian" scheme="https://blog.919497.xyz/tags/Obsidian/"/>
+    
+    <category term="知识管理" scheme="https://blog.919497.xyz/tags/%E7%9F%A5%E8%AF%86%E7%AE%A1%E7%90%86/"/>
+    
+    <category term="Git" scheme="https://blog.919497.xyz/tags/Git/"/>
+    
+    <category term="AI" scheme="https://blog.919497.xyz/tags/AI/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>学习输出：一次完整的 Vibe Coding 记录</title>
+    <link href="https://blog.919497.xyz/2026/01/20/%E5%AD%A6%E4%B9%A0%E8%BE%93%E5%87%BA-%E4%B8%80%E6%AC%A1%E5%AE%8C%E6%95%B4%E7%9A%84vibecoding%E8%AE%B0%E5%BD%95/"/>
+    <id>https://blog.919497.xyz/2026/01/20/%E5%AD%A6%E4%B9%A0%E8%BE%93%E5%87%BA-%E4%B8%80%E6%AC%A1%E5%AE%8C%E6%95%B4%E7%9A%84vibecoding%E8%AE%B0%E5%BD%95/</id>
+    <published>2026-01-20T12:57:25.000Z</published>
+    <updated>2026-01-20T15:14:04.000Z</updated>
+    
+    
+      
+      
+        
+        
+    <summary type="html">&lt;div class=&quot;.article-gallery&quot;&gt;&lt;h2 id=&quot;前言&quot;&gt;&lt;a href=&quot;#前言&quot; class=&quot;headerlink&quot; title=&quot;前言&quot;&gt;&lt;/a&gt;前言&lt;/h2&gt;&lt;p&gt;自从了解到 AI 编程之后，说实话一直没有深入接触过。一开始只是使用 Chat</summary>
+        
+      
+    
+    
+    
+    <category term="学习输出" scheme="https://blog.919497.xyz/categories/%E5%AD%A6%E4%B9%A0%E8%BE%93%E5%87%BA/"/>
+    
+    
+    <category term="AI编程" scheme="https://blog.919497.xyz/tags/AI%E7%BC%96%E7%A8%8B/"/>
+    
+    <category term="Claude Code" scheme="https://blog.919497.xyz/tags/Claude-Code/"/>
+    
+    <category term="项目实战" scheme="https://blog.919497.xyz/tags/%E9%A1%B9%E7%9B%AE%E5%AE%9E%E6%88%98/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>openGauss6.0.1安装踩坑实战定位及规避</title>
+    <link href="https://blog.919497.xyz/2025/07/10/openGauss6-0-1%E5%AE%89%E8%A3%85%E8%B8%A9%E5%9D%91%E5%AE%9E%E6%88%98%E5%AE%9A%E4%BD%8D%E5%8F%8A%E8%A7%84%E9%81%BF/"/>
+    <id>https://blog.919497.xyz/2025/07/10/openGauss6-0-1%E5%AE%89%E8%A3%85%E8%B8%A9%E5%9D%91%E5%AE%9E%E6%88%98%E5%AE%9A%E4%BD%8D%E5%8F%8A%E8%A7%84%E9%81%BF/</id>
+    <published>2025-07-10T08:02:10.000Z</published>
+    <updated>2025-07-10T08:04:55.000Z</updated>
+    
+    
+      
+      
+        
+        
+    <summary type="html">&lt;div class=&quot;.article-gallery&quot;&gt;&lt;h2 id=&quot;写在前面&quot;&gt;&lt;a href=&quot;#写在前面&quot; class=&quot;headerlink&quot;</summary>
+        
+      
+    
+    
+    
+    <category term="openGauss" scheme="https://blog.919497.xyz/categories/openGauss/"/>
+    
+    
+    <category term="openGauss" scheme="https://blog.919497.xyz/tags/openGauss/"/>
+    
+    <category term="数据库" scheme="https://blog.919497.xyz/tags/%E6%95%B0%E6%8D%AE%E5%BA%93/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>三门峡游记流水账</title>
+    <link href="https://blog.919497.xyz/2025/04/08/%E4%B8%89%E9%97%A8%E5%B3%A1%E6%B8%B8%E8%AE%B0%E6%B5%81%E6%B0%B4%E8%B4%A6/"/>
+    <id>https://blog.919497.xyz/2025/04/08/%E4%B8%89%E9%97%A8%E5%B3%A1%E6%B8%B8%E8%AE%B0%E6%B5%81%E6%B0%B4%E8%B4%A6/</id>
+    <published>2025-04-08T08:56:01.000Z</published>
+    <updated>2025-04-08T09:23:29.000Z</updated>
+    
+    
+      
+      
+        
+        
+    <summary type="html">&lt;div class=&quot;.article-gallery&quot;&gt;&lt;h2 id=&quot;流水账&quot;&gt;&lt;a href=&quot;#流水账&quot; class=&quot;headerlink&quot;</summary>
+        
+      
+    
+    
+    
+    <category term="旅游" scheme="https://blog.919497.xyz/categories/%E6%97%85%E6%B8%B8/"/>
+    
+    
+    <category term="旅游" scheme="https://blog.919497.xyz/tags/%E6%97%85%E6%B8%B8/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>黄山游记流水帐</title>
+    <link href="https://blog.919497.xyz/2025/03/26/%E9%BB%84%E5%B1%B1%E6%B8%B8%E8%AE%B0%E6%B5%81%E6%B0%B4%E5%B8%90/"/>
+    <id>https://blog.919497.xyz/2025/03/26/%E9%BB%84%E5%B1%B1%E6%B8%B8%E8%AE%B0%E6%B5%81%E6%B0%B4%E5%B8%90/</id>
+    <published>2025-03-26T01:56:46.000Z</published>
+    <updated>2025-03-26T03:16:29.000Z</updated>
+    
+    
+      
+      
+        
+        
+    <summary type="html">&lt;div class=&quot;.article-gallery&quot;&gt;&lt;h2 id=&quot;流水账&quot;&gt;&lt;a href=&quot;#流水账&quot; class=&quot;headerlink&quot;</summary>
+        
+      
+    
+    
+    
+    <category term="旅游" scheme="https://blog.919497.xyz/categories/%E6%97%85%E6%B8%B8/"/>
+    
+    
+    <category term="旅游" scheme="https://blog.919497.xyz/tags/%E6%97%85%E6%B8%B8/"/>
+    
+    <category term="爬山" scheme="https://blog.919497.xyz/tags/%E7%88%AC%E5%B1%B1/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>家庭网络改造-路由器改桥接</title>
+    <link href="https://blog.919497.xyz/2025/02/19/%E5%AE%B6%E5%BA%AD%E7%BD%91%E7%BB%9C%E6%94%B9%E9%80%A0-%E6%94%B9%E6%A1%A5%E6%8E%A5/"/>
+    <id>https://blog.919497.xyz/2025/02/19/%E5%AE%B6%E5%BA%AD%E7%BD%91%E7%BB%9C%E6%94%B9%E9%80%A0-%E6%94%B9%E6%A1%A5%E6%8E%A5/</id>
+    <published>2025-02-19T15:07:42.000Z</published>
+    <updated>2025-03-03T16:47:55.000Z</updated>
+    
+    
+      
+      
+        
+        
+    <summary type="html">&lt;div class=&quot;.article-gallery&quot;&gt;&lt;p&gt;新办了联通千兆宽带，而且特殊套餐用的利旧光猫，路由器用的也是我三年前买的Redmi</summary>
+        
+      
+    
+    
+    
+    <category term="路由器" scheme="https://blog.919497.xyz/categories/%E8%B7%AF%E7%94%B1%E5%99%A8/"/>
+    
+    
+    <category term="路由器" scheme="https://blog.919497.xyz/tags/%E8%B7%AF%E7%94%B1%E5%99%A8/"/>
+    
+    <category term="网络" scheme="https://blog.919497.xyz/tags/%E7%BD%91%E7%BB%9C/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>一次路由器折腾记录-Redmi AX3000</title>
+    <link href="https://blog.919497.xyz/2025/02/18/%E4%B8%80%E6%AC%A1%E8%B7%AF%E7%94%B1%E5%99%A8%E6%8A%98%E8%85%BE%E8%AE%B0%E5%BD%95/"/>
+    <id>https://blog.919497.xyz/2025/02/18/%E4%B8%80%E6%AC%A1%E8%B7%AF%E7%94%B1%E5%99%A8%E6%8A%98%E8%85%BE%E8%AE%B0%E5%BD%95/</id>
+    <published>2025-02-18T07:25:00.000Z</published>
+    <updated>2025-02-19T09:13:28.000Z</updated>
+    
+    
+      
+      
+        
+        
+    <summary type="html">&lt;div class=&quot;.article-gallery&quot;&gt;&lt;p&gt;手里一直用的Redmi AX3000，宽带是300M，一直也没有折腾过，对传说中的OpenWrt也一直很好奇，最近浏览恩山，看到有人分享了Redmi</summary>
+        
+      
+    
+    
+    
+    <category term="路由器" scheme="https://blog.919497.xyz/categories/%E8%B7%AF%E7%94%B1%E5%99%A8/"/>
+    
+    
+    <category term="路由器" scheme="https://blog.919497.xyz/tags/%E8%B7%AF%E7%94%B1%E5%99%A8/"/>
+    
+    <category term="OpenWrt" scheme="https://blog.919497.xyz/tags/OpenWrt/"/>
+    
+    <category term="Redmi-AX3000" scheme="https://blog.919497.xyz/tags/Redmi-AX3000/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>openGauss单节点版本升级-5.0.0LTS-6.0.0LTS</title>
+    <link href="https://blog.919497.xyz/2024/12/23/openGauss%E5%8D%95%E8%8A%82%E7%82%B9%E7%89%88%E6%9C%AC%E5%8D%87%E7%BA%A7-5-0-0LTS-6-0-0LTS/"/>
+    <id>https://blog.919497.xyz/2024/12/23/openGauss%E5%8D%95%E8%8A%82%E7%82%B9%E7%89%88%E6%9C%AC%E5%8D%87%E7%BA%A7-5-0-0LTS-6-0-0LTS/</id>
+    <published>2024-12-23T06:23:44.000Z</published>
+    <updated>2024-12-23T06:27:28.000Z</updated>
+    
+    
+      
+      
+        
+        
+    <summary type="html">&lt;div class=&quot;.article-gallery&quot;&gt;&lt;p&gt;0.前置条件，先正常安装一个5.0.0版本的单节点opengauss;&lt;/p&gt;
+&lt;figure class=&quot;highlight shell&quot;&gt;&lt;table&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td</summary>
+        
+      
+    
+    
+    
+    <category term="openGauss" scheme="https://blog.919497.xyz/categories/openGauss/"/>
+    
+    
+    <category term="openGauss" scheme="https://blog.919497.xyz/tags/openGauss/"/>
+    
+    <category term="数据库" scheme="https://blog.919497.xyz/tags/%E6%95%B0%E6%8D%AE%E5%BA%93/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>openGauss 6.0.0-RC1新特性：一站式交互安装初体验</title>
+    <link href="https://blog.919497.xyz/2024/12/20/openGauss-6-0-0-RC1%E6%96%B0%E7%89%B9%E6%80%A7%EF%BC%9A%E4%B8%80%E7%AB%99%E5%BC%8F%E4%BA%A4%E4%BA%92%E5%AE%89%E8%A3%85%E5%88%9D%E4%BD%93%E9%AA%8C/"/>
+    <id>https://blog.919497.xyz/2024/12/20/openGauss-6-0-0-RC1%E6%96%B0%E7%89%B9%E6%80%A7%EF%BC%9A%E4%B8%80%E7%AB%99%E5%BC%8F%E4%BA%A4%E4%BA%92%E5%AE%89%E8%A3%85%E5%88%9D%E4%BD%93%E9%AA%8C/</id>
+    <published>2024-12-20T09:15:33.000Z</published>
+    <updated>2025-03-03T16:47:55.000Z</updated>
+    
+    
+      
+      
+        
+        
+    <summary type="html">&lt;div class=&quot;.article-gallery&quot;&gt;&lt;p&gt;openGauss 6.0.0-RC1是openGauss</summary>
+        
+      
+    
+    
+    
+    <category term="openGauss" scheme="https://blog.919497.xyz/categories/openGauss/"/>
+    
+    
+    <category term="openGauss" scheme="https://blog.919497.xyz/tags/openGauss/"/>
+    
+    <category term="数据库" scheme="https://blog.919497.xyz/tags/%E6%95%B0%E6%8D%AE%E5%BA%93/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>openEuler虚拟机修改网卡名称</title>
+    <link href="https://blog.919497.xyz/2024/12/20/openEuler%E8%99%9A%E6%8B%9F%E6%9C%BA%E4%BF%AE%E6%94%B9%E7%BD%91%E5%8D%A1%E5%90%8D%E7%A7%B0/"/>
+    <id>https://blog.919497.xyz/2024/12/20/openEuler%E8%99%9A%E6%8B%9F%E6%9C%BA%E4%BF%AE%E6%94%B9%E7%BD%91%E5%8D%A1%E5%90%8D%E7%A7%B0/</id>
+    <published>2024-12-20T02:23:27.000Z</published>
+    <updated>2024-12-20T02:37:54.000Z</updated>
+    
+    
+      
+      
+        
+        
+    <summary type="html">&lt;div class=&quot;.article-gallery&quot;&gt;&lt;p&gt;假设将ens7网卡修改为ens7hhhh&lt;/p&gt;
+&lt;h2 id=&quot;一-修改网卡配置文件&quot;&gt;&lt;a href=&quot;#一-修改网卡配置文件&quot; class=&quot;headerlink&quot;</summary>
+        
+      
+    
+    
+    
+    <category term="随手记" scheme="https://blog.919497.xyz/categories/%E9%9A%8F%E6%89%8B%E8%AE%B0/"/>
+    
+    
+    <category term="openEuler" scheme="https://blog.919497.xyz/tags/openEuler/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>openGauss基础操作-单机扩容并安装CM组件</title>
+    <link href="https://blog.919497.xyz/2024/12/19/openGauss%E5%9F%BA%E7%A1%80%E6%93%8D%E4%BD%9C-%E5%8D%95%E6%9C%BA%E6%89%A9%E5%AE%B9%E5%B9%B6%E5%AE%89%E8%A3%85CM%E7%BB%84%E4%BB%B6/"/>
+    <id>https://blog.919497.xyz/2024/12/19/openGauss%E5%9F%BA%E7%A1%80%E6%93%8D%E4%BD%9C-%E5%8D%95%E6%9C%BA%E6%89%A9%E5%AE%B9%E5%B9%B6%E5%AE%89%E8%A3%85CM%E7%BB%84%E4%BB%B6/</id>
+    <published>2024-12-19T08:28:59.000Z</published>
+    <updated>2024-12-20T03:20:28.000Z</updated>
+    
+    
+      
+      
+        
+        
+    <summary type="html">&lt;div class=&quot;.article-gallery&quot;&gt;&lt;h1 id=&quot;一-前置条件&quot;&gt;&lt;a href=&quot;#一-前置条件&quot; class=&quot;headerlink&quot;</summary>
+        
+      
+    
+    
+    
+    <category term="openGauss" scheme="https://blog.919497.xyz/categories/openGauss/"/>
+    
+    
+    <category term="openGauss" scheme="https://blog.919497.xyz/tags/openGauss/"/>
+    
+    <category term="数据库" scheme="https://blog.919497.xyz/tags/%E6%95%B0%E6%8D%AE%E5%BA%93/"/>
+    
+  </entry>
+  
+</feed>

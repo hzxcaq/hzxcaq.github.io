@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    
+    <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport" />
+    <meta name="description" content="openGauss 6.0.0-RC1新特性：一站式交互安装初体验" />
+    <meta name="hexo-theme-A4" content="v2.0.0" />
+    <link rel="alternate icon" type="image/webp" href="https://5096b28.webp.li/favicon.jpeg">
+    <title>宥谦 | 欢迎来到我的博客，希望你在这里能有收获</title>
+
+    
+        
+<link rel="stylesheet" href="/css/highlight/style1.css">
+
+        
+<link rel="stylesheet" href="/css/reset.css">
+
+        
+<link rel="stylesheet" href="/css/markdown.css">
+
+        
+<link rel="stylesheet" href="/css/fonts.css">
+ 
+         <!--注意：首页既不是post也不是page-->
+        
+            
+<link rel="stylesheet" href="/css/waline.css">
+
+        
+        
+        
+<link rel="stylesheet" href="/css/ui.css">
+ 
+        
+<link rel="stylesheet" href="/css/style.css">
+
+
+        
+            <!--返回顶部css-->
+            
+<link rel="stylesheet" href="/css/returnToTop.css">
+
+            
+<link rel="stylesheet" href="/css/unicons.css">
+
+        
+        
+            <!--目录-->
+            
+<link rel="stylesheet" href="/css/toc.css">
+
+        
+    
+
+    
+        
+<link rel="stylesheet" href="/css/returnToLastPage.css">
+
+    
+    
+   
+<link rel="stylesheet" href="/css/lightgallery-bundle.min.css">
+
+
+   
+        
+<link rel="stylesheet" href="/css/custom.css">
+
+    
+
+<meta name="generator" content="Hexo 8.1.1">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/atom.xml" title="宥谦" type="application/atom+xml">
+</head>
+    
+    
+        <style>
+            .index-main{
+                max-width:  1200px;
+            }
+        </style>
+
+    
+    
+
+
+
+    
+        <style>
+            .paper-main{
+                max-width:  1200px;
+            }
+        </style>
+
+    
+    
+
+
+
+
+    <style>
+        .archive-main a:hover {
+            text-decoration: none; 
+        }
+    </style>
+
+    
+    
+    <style>
+        body {
+            background-image: url(https://5096b28.webp.li/未来城市1.png);
+            background-attachment: fixed;  /* 背景固定，不随页面滚动 */
+            background-repeat: no-repeat;  /* 防止背景图片重复 */
+            background-size: cover;       /* 背景自适应大小，覆盖整个背景 */
+            background-position: center;   /* 背景居中显示 */
+        }
+        .paper {
+            background-image: url(https://5096b28.webp.li/未来城市1.png);
+            background-attachment: fixed;  /* 背景固定，不随页面滚动 */
+            background-repeat: no-repeat;  /* 防止背景图片重复 */
+            background-size: cover;       /* 背景自适应大小，覆盖整个背景 */
+            background-position: center;   /* 背景居中显示 */
+        }  
+    </style>
+
+
+    
+    <body>
+        <script src="/js/darkmode-js.min.js"></script>
+        
+        <script>
+            const options = {
+                bottom: '40px', // default: '32px'
+                right: 'unset', // default: '32px'
+                left: '42px', // default: 'unset'
+                time: '0.3s', // default: '0.3s'
+                mixColor: '#fff', // default: '#fff'
+                backgroundColor: ' #e4e4e4 ',  // default: '#fff'
+                buttonColorDark: '#100f2c',  // default: '#100f2c'
+                buttonColorLight: '#fff', // default: '#fff'
+                saveInCookies: true, // default: true,
+                label: '🌓', // default: ''
+                autoMatchOsTheme: true // default: true
+            }
+            const darkmode = new Darkmode(options);
+            darkmode.showWidget();
+        </script>
+        
+        
+            <div class="left-toc-container">
+                <nav id="toc" class="bs-docs-sidebar"></nav>
+            </div>
+        
+        <div class="paper">
+            
+            
+            
+            
+                <div class="shadow-drop-2-bottom paper-main">
+                    
+
+
+<div class="header">
+    <div class="header-container">
+        <style>
+            .header-img {
+                width: 56px;
+                height: auto;
+                object-fit: cover; /* 保持图片比例 */
+                transition: transform 0.3s ease-in-out; 
+                border-radius: 0; 
+            }
+            
+        </style>
+        <img 
+            alt="^-^" 
+            cache-control="max-age=86400" 
+            class="header-img" 
+            src="https://5096b28.webp.li/favicon.jpeg" 
+        />
+        <div class="header-content">
+            <a class="logo" href="/">宥谦</a> 
+            <span class="description">记录数据库运维、Linux、家庭网络与开发实战的个人技术博客</span> 
+        </div>
+    </div>
+    
+   
+    <ul class="nav">
+        
+            
+                <li><a href="/">⛅首页</a></li>
+            
+        
+            
+                <li><a href="/list/">📃文章</a></li>
+            
+        
+            
+                <li><a href="/about/">ℹ️关于</a></li>
+            
+        
+            
+                <li><a href="/tags/">📌标签</a></li>
+            
+        
+            
+                <li><a href="/categories/">🔖分类</a></li>
+            
+        
+            
+                <li><a href="/note/">📔笔记</a></li>
+            
+        
+            
+                <li><a href="/navigation/">🗺导航</a></li>
+            
+        
+    </ul>
+</div> 
+        
+                    
+                    
+
+                    
+                    
+                    
+                    <!--说明是文章post页面-->
+                    
+                        <div class="post-main">
+    
+
+    
+        
+            
+                <div class="post-main-title" style="text-align: center;">
+                    openGauss 6.0.0-RC1新特性：一站式交互安装初体验
+                </div>
+            
+        
+      
+    
+
+    
+
+        
+            <div class="post-head-meta-center">
+        
+                
+                    <span>最近更新：2025-03-04</span> 
+                
+                
+                    
+                        &nbsp; | &nbsp;
+                    
+                     <span>字数总计：1.4k</span>
+                
+                
+                    
+                        &nbsp; | &nbsp;
+                    
+                    <span>阅读估时：5分钟</span>
+                
+                
+                    
+                        &nbsp; | &nbsp;
+                    
+                    <span id="busuanzi_container_page_pv">
+                        阅读量：<span id="busuanzi_value_page_pv"></span>次
+                    </span>
+                
+            </div>
+    
+
+    <div class="post-md">
+        
+            
+                <ol class="post-toc"><li class="post-toc-item post-toc-level-1"><a class="post-toc-link" href="#%E7%8E%AF%E5%A2%83%E5%87%86%E5%A4%87"><span class="post-toc-text">环境准备</span></a></li><li class="post-toc-item post-toc-level-1"><a class="post-toc-link" href="#%E4%B8%80%E7%AB%99%E5%BC%8F%E5%88%9D%E5%A7%8B%E5%8C%96%E5%AE%89%E8%A3%85"><span class="post-toc-text">一站式初始化安装</span></a></li><li class="post-toc-item post-toc-level-1"><a class="post-toc-link" href="#%E6%89%A7%E8%A1%8C%E6%95%B0%E6%8D%AE%E5%BA%93%E5%AE%89%E8%A3%85"><span class="post-toc-text">执行数据库安装</span></a></li><li class="post-toc-item post-toc-level-1"><a class="post-toc-link" href="#%E6%B3%A8%E6%84%8F"><span class="post-toc-text">注意</span></a></li></ol>
+            
+        
+        <div class=".article-gallery"><p>openGauss 6.0.0-RC1是openGauss 2024年3月发布的创新版本，闲来无事翻阅文档，被一条新增特性内吸引了目光：</p>
+<blockquote>
+<ul>
+<li><p>内核工具：支持一站式交互安装</p>
+</li>
+<li><p>用户通过交互界面输入数据库的相关信息，系统自动生成xml配置文件，并自动进行数据库的初始化安装。</p>
+</li>
+</ul>
+</blockquote>
+<p>我是从去年开始接触国产数据库openGauss，之前一直使用的是成熟的Mysql，Oracle等数据库，对比之下，openGauss的安装方式要比他们麻烦不少，在折腾5.0的时候，预安装（初始化安装）这一步也阻塞了不少时间，看到这个特性，那必须要体验一番。</p>
+<h1 id="环境准备"><a href="#环境准备" class="headerlink" title="环境准备"></a>环境准备</h1><p>先附上官方文档：<a target="_blank" rel="noopener" href="https://docs-opengauss.osinfra.cn/zh/docs/6.0.0-RC1/docs/InstallationGuide/%E4%B8%80%E7%AB%99%E5%BC%8F%E5%AE%89%E8%A3%85%E6%8C%87%E5%8D%97.html">一站式安装指南</a>；可以看到默认的选项是一主两备集群；</p>
+<p>因此，先准备三台虚拟机用于测试；</p>
+<p>IP信息如下：</p>
+<figure class="highlight shell"><table><tbody><tr><td class="code"><pre><span class="line">10.125.10.14</span><br></pre></td></tr></tbody></table></figure>
+
+
+<p>系统操作信息如下：</p>
+<figure class="highlight shell"><table><tbody><tr><td class="code"><pre><span class="line">[root@localhost ~]# cat /etc/os-release</span><br><span class="line">NAME="openEuler"</span><br><span class="line">VERSION="22.03 (LTS-SP1)"</span><br><span class="line">ID="openEuler"</span><br><span class="line">VERSION_ID="22.03"</span><br><span class="line">PRETTY_NAME="openEuler 22.03 (LTS-SP1)"</span><br><span class="line">ANSI_COLOR="0;31"</span><br><span class="line">[root@localhost ~]# uname -a</span><br><span class="line">Linux localhost.localdomain 5.10.0-136.12.0.86.oe2203sp1.x86_64 #1 SMP Tue Dec 27 17:50:15 CST 2022 x86_64 x86_64 x86_64 GNU/Linux</span><br></pre></td></tr></tbody></table></figure>
+
+
+<p>规格为8C16G；基于之前安装5.0.0版本的经验，将官方文档中<a target="_blank" rel="noopener" href="https://docs-opengauss.osinfra.cn/zh/docs/6.0.0-RC1/docs/InstallationGuide/%E5%87%86%E5%A4%87%E8%BD%AF%E7%A1%AC%E4%BB%B6%E5%AE%89%E8%A3%85%E7%8E%AF%E5%A2%83_%E4%BC%81%E4%B8%9A%E7%89%88.html">准备软硬件安装环境</a>这一步骤整合在一起使用shell脚本一键执行，方便操作；</p>
+<p>其中python使用openEuler 22.03 LTS SP1镜像自带版本，版本信息如下：</p>
+<figure class="highlight shell"><table><tbody><tr><td class="code"><pre><span class="line">[root@gauss1 rpms]# python3 --version</span><br><span class="line">Python 3.9.9</span><br></pre></td></tr></tbody></table></figure>
+
+
+<p>一键脚本主要内容如下（加粗部分是与官方文档存在差异及踩坑的部分）:</p>
+<ul>
+<li>安装软件依赖;除官方文档内的三个依赖外，经过测试，<strong>expect依赖也是必须</strong>；</li>
+</ul>
+<figure class="highlight shell"><table><tbody><tr><td class="code"><pre><span class="line">[root@gauss1 rpms]# ll</span><br><span class="line">总用量 488</span><br><span class="line">-rw-r--r--. 1 root root 247025  4月 18 20:52 expect-5.45.4-7.oe2203sp1.x86_64.rpm</span><br><span class="line">-rw-r--r--. 1 root root  22141  4月 19 10:37 libaio-0.3.113-5.oe2203sp1.x86_64.rpm</span><br><span class="line">-rw-r--r--. 1 root root  10817  4月 19 10:36 libaio-devel-0.3.113-5.oe2203sp1.x86_64.rpm</span><br><span class="line">-rw-r--r--. 1 root root 211561  4月 19 13:52 readline-devel-8.1-2.oe2203sp1.x86_64.rpm</span><br></pre></td></tr></tbody></table></figure>
+
+<ul>
+<li><p>修改防火墙配置</p>
+</li>
+<li><p>设置主机名(由于使用云平台模板创建的虚拟机,三台虚拟机名称统一为localhost.localdomain,修改为不同主机名)</p>
+</li>
+<li><p>关闭RemoveIPC</p>
+</li>
+<li><p>创建用户组和用户(必须为omm用户和dbgroup用户组),<strong>之前使用的是安装5.0.0时设置的dbgrp用户组，在测试过程中出现了错误</strong><br><a target="_blank" rel="noopener" href="https://5096b28.webp.li/%E5%88%9B%E5%BB%BA%E7%94%A8%E6%88%B7%E6%8A%A5%E9%94%99.png" title="创建用户报错" class="gallery-item" style="box-shadow: none;"> <img src="https://5096b28.webp.li/%E5%88%9B%E5%BB%BA%E7%94%A8%E6%88%B7%E6%8A%A5%E9%94%99.png" alt="创建用户报错"></a></p>
+</li>
+<li><p>关闭THP</p>
+</li>
+<li><p><strong>拷贝安装包内的pssh工具到虚拟机内</strong>：在前面的多次测试中，总会报错pssh命令不存在的错误，翻阅安装包及后续成功的经验来看，openGauss初始化安装过程中其中一步是设置自身携带的pssh工具路径，但在这之前会尝试直接使用pssh，而pssh并不是镜像必备软件，会报错命令不存在，因此要手动拷贝安装包内此软件到/usr/bin/目录下；其中，安装包内工具路径为openGauss-6.0.0-RC1-openEuler-64bit-om/script/gspylib/pssh/bin/pssh，同级目录下还有pscp和TaskPool.py脚本，为了方便，一起拷贝；拷贝完成后，执行chmod +x pssh pscp&nbsp;TaskPool.py赋予执行权限；</p>
+</li>
+</ul>
+<p>将此脚本依次在三台虚拟机上执行，就完成了环境准备的全部内容；</p>
+<h1 id="一站式初始化安装"><a href="#一站式初始化安装" class="headerlink" title="一站式初始化安装"></a>一站式初始化安装</h1><ul>
+<li>在三台虚机内创建/opt/openGauss目录；</li>
+</ul>
+<figure class="highlight shell"><table><tbody><tr><td class="code"><pre><span class="line">mkdir -p /opt/openGauss</span><br></pre></td></tr></tbody></table></figure>
+<ul>
+<li>将安装包上传到第一台虚拟机(10.125.10.14)root目录下，执行解压命令，将安装包解压到/opt/openGauss目录下；</li>
+</ul>
+<figure class="highlight shell"><table><tbody><tr><td class="code"><pre><span class="line">[root@gauss1 ~]# ll |grep openEuler</span><br><span class="line">-rw-r--r--. 1 root root 151532247  4月 18 20:29 openGauss-6.0.0-RC1-openEuler-64bit-all.tar.gz</span><br><span class="line">[root@gauss1 ~]# tar -zxf openGauss-6.0.0-RC1-openEuler-64bit-all.tar.gz -C /opt/openGauss/</span><br></pre></td></tr></tbody></table></figure>
+
+
+<ul>
+<li>进入/opt/openGauss，解压OM安装包到当前目录；</li>
+</ul>
+<figure class="highlight shell"><table><tbody><tr><td class="code"><pre><span class="line">[root@gauss1 ~]# cd /opt/openGauss/</span><br><span class="line">[root@gauss1 ~]# tar -zxf openGauss-6.0.0-RC1-openEuler-64bit-om.tar.gz</span><br></pre></td></tr></tbody></table></figure>
+<ul>
+<li>进入script目录，执行初始化安装命令，我并没有使用环境分离，因为去掉环境分离参数(–sep-env-file=ENVFILE)；</li>
+</ul>
+<figure class="highlight shell"><table><tbody><tr><td class="code"><pre><span class="line">[root@gauss1 ~]# cd script</span><br></pre></td></tr></tbody></table></figure>
+
+<ul>
+<li>到这一步根据提示，全部选择默认，跟随提示交互输入即可；</li>
+</ul>
+<p><a target="_blank" rel="noopener" href="https://5096b28.webp.li/%E4%BA%A4%E4%BA%92%E8%BE%93%E5%85%A51.png" title="交互输入1" class="gallery-item" style="box-shadow: none;"> <img src="https://5096b28.webp.li/%E4%BA%A4%E4%BA%92%E8%BE%93%E5%85%A51.png" alt="交互输入1"></a></p>
+<p><a target="_blank" rel="noopener" href="https://5096b28.webp.li/%E4%BA%A4%E4%BA%92%E8%BE%93%E5%85%A52.png" title="交互输入2" class="gallery-item" style="box-shadow: none;"> <img src="https://5096b28.webp.li/%E4%BA%A4%E4%BA%92%E8%BE%93%E5%85%A52.png" alt="交互输入2"></a></p>
+<p><a target="_blank" rel="noopener" href="https://5096b28.webp.li/%E4%BA%A4%E4%BA%92%E8%BE%93%E5%85%A53.png" title="交互输入3" class="gallery-item" style="box-shadow: none;"> <img src="https://5096b28.webp.li/%E4%BA%A4%E4%BA%92%E8%BE%93%E5%85%A53.png" alt="交互输入3"></a></p>
+<p>初始化安装成功如下图：</p>
+<p><a target="_blank" rel="noopener" href="https://5096b28.webp.li/%E5%88%9D%E5%A7%8B%E5%8C%96%E5%AE%89%E8%A3%85%E6%88%90%E5%8A%9F.png" title="初始化安装成功" class="gallery-item" style="box-shadow: none;"> <img src="https://5096b28.webp.li/%E5%88%9D%E5%A7%8B%E5%8C%96%E5%AE%89%E8%A3%85%E6%88%90%E5%8A%9F.png" alt="初始化安装成功"></a></p>
+<h1 id="执行数据库安装"><a href="#执行数据库安装" class="headerlink" title="执行数据库安装"></a>执行数据库安装</h1><p>初始化安装完成后，安装就简单了，切换到omm用户下执行安装命令即可；根据初始化安装过程中的提示，生成的xml路径为：/opt/openGauss/script/base_utils/template/cluster.xml</p>
+<p>使用此路径进行安装即可</p>
+<figure class="highlight shell"><table><tbody><tr><td class="code"><pre><span class="line">[root@gauss1 ~]# su - omm</span><br><span class="line">[root@gauss1 ~]# gs_install -X /opt/openGauss/script/base_utils/template/cluster.xml</span><br></pre></td></tr></tbody></table></figure>
+<p><a target="_blank" rel="noopener" href="https://5096b28.webp.li/%E5%AE%89%E8%A3%85.png" title="安装" class="gallery-item" style="box-shadow: none;"> <img src="https://5096b28.webp.li/%E5%AE%89%E8%A3%85.png" alt="安装"></a><br>安装成功截图如下：</p>
+<p><a target="_blank" rel="noopener" href="https://5096b28.webp.li/%E5%AE%89%E8%A3%85%E6%88%90%E5%8A%9F.png" title="安装成功截图" class="gallery-item" style="box-shadow: none;"> <img src="https://5096b28.webp.li/%E5%AE%89%E8%A3%85%E6%88%90%E5%8A%9F.png" alt="安装成功截图"></a></p>
+<p>使用gs_om -t status –detail查询数据库状态可以看到数据库正常：</p>
+<p><a target="_blank" rel="noopener" href="https://5096b28.webp.li/%E6%9F%A5%E8%AF%A2%E7%8A%B6%E6%80%81.png" title="数据库正常" class="gallery-item" style="box-shadow: none;"> <img src="https://5096b28.webp.li/%E6%9F%A5%E8%AF%A2%E7%8A%B6%E6%80%81.png" alt="数据库正常"></a></p>
+<h1 id="注意"><a href="#注意" class="headerlink" title="注意"></a>注意</h1><p>实践过程中，饶是我已经有了很多安装5.0.0的经验，但还是耗费了一整体时间才安装成功，因此，感觉还是有几点需要注意，写在这里备忘。</p>
+<ul>
+<li>请选择是否部署资源池化和请选择是否部署CM的选项，1和2不是相同含义，如果不选择默认，一定要注意；</li>
+<li>除官方提醒的三个依赖外，还需要安装expect依赖，且三个节点都需要安装；</li>
+<li>所有的初始化安装和安装命令均需要解压OM安装包后进入script包执行；</li>
+<li>openGauss依赖SSE4_2指令集，使用不同厂商云平台创建虚机安装的时候一定要注意如何设置，使虚拟机支持此指令集；</li>
+<li>pssh提前拷贝(这是不是BUG)</li>
+</ul>
+</div>
+    </div>
+
+    <div class="post-meta">
+        <i>
+        
+            <span>2024-12-20</span>
+            
+                <span>该篇文章被 宥谦</span>
+            
+            
+                <span>打上标签:
+                    
+                    
+                        <a href='/tags/openGauss/'>
+                            openGauss
+                        </a>
+                    
+                        <a href='/tags/%E6%95%B0%E6%8D%AE%E5%BA%93/'>
+                            数据库
+                        </a>
+                    
+                </span>
+             
+             
+                <span>归为分类:
+                    
+                    
+                        <a href='/categories/openGauss/'>
+                            openGauss
+                        </a>
+                    
+                </span>
+            
+        
+        </i>
+    </div>
+    <br>
+    
+    
+        
+            
+    
+            <div class="post-footer-pre-next">
+                
+                    <span>上一篇：<a href='/2024/12/23/openGauss%E5%8D%95%E8%8A%82%E7%82%B9%E7%89%88%E6%9C%AC%E5%8D%87%E7%BA%A7-5-0-0LTS-6-0-0LTS/'>openGauss单节点版本升级-5.0.0LTS-6.0.0LTS</a></span>
+                
+
+                
+                    <span class="post-footer-pre-next-last-span-right">下一篇：<a href="/2024/12/20/openEuler%E8%99%9A%E6%8B%9F%E6%9C%BA%E4%BF%AE%E6%94%B9%E7%BD%91%E5%8D%A1%E5%90%8D%E7%A7%B0/">openEuler虚拟机修改网卡名称</a>
+                    </span>
+                
+            </div>
+    
+        
+    
+
+    
+        
+    <div class="comments-container">
+    <div id="comment-anchor"></div>
+    <div class="comment-area-title">
+         
+    </div>
+    
+        
+
+    <div id="waline"></div>
+    <script type="module"  >
+        import { init } from 'https://npm.elemecdn.com/hexo-theme-a4@latest/source/js/waline.mjs'; 
+        function loadWaline() {
+            init({
+                el: '#waline',
+                serverURL: 'https://comment.919497.xyz/',
+                lang: 'zh-CN',
+                dark: 'body[class~="dark-mode"]',
+                requiredMeta: ['nick','mail'], // cannot customize by theme config, change it yourself
+                search: false, // 禁止表情包搜索
+                reaction: false, // 对文章打分
+                pageview: false, // 浏览量统计
+                comment: false, // 评论数统计
+
+                locale: {
+                    placeholder: '请指正。', 
+                    sofa: ''
+                },
+            });
+            
+        }
+        window.addEventListener('DOMContentLoaded', loadWaline);
+    </script>
+
+
+
+    
+    
+    
+    </div>
+
+
+     
+</div>
+
+
+
+                                      
+                    
+                    
+                    <div class="footer">
+    
+        <span> 
+            © 1949-2025 China 
+
+            
+                
+
+            
+                
+                    / <a href="/friends/"> 友链 </a>
+                
+
+            
+                
+                    / <a href="/contact/"> 联系 </a>
+                
+
+            
+        </span>
+       
+    
+</div>
+
+
+
+<!--这是指一条线往下的内容-->
+<div class="footer-last">
+    
+            <span>🧠欲望源于懒惰的失衡🧠</span>
+            
+                <span class="footer-last-span-right"><i>本站由<a target="_blank" rel="noopener" href="https://hexo.io/zh-cn/index.html">Hexo</a>驱动｜使用<a target="_blank" rel="noopener" href="https://github.com/HiNinoJay/hexo-theme-A4">Hexo-theme-A4</a>主题</i></span>
+            
+    
+</div>
+
+
+    
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.0/jquery.min.js"></script>
+
+    <!--目录-->
+    
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.7.2/jquery.min.js" type="text/javascript" ></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js" type="text/javascript" ></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.tocify/1.9.0/javascripts/jquery.tocify.min.js" type="text/javascript" ></script>
+        
+<script src="/js/toc.js"></script>
+
+    
+
+    
+<script src="/js/randomHeaderContent.js"></script>
+
+    <!--回到顶部按钮-->
+    
+        
+<script src="/js/returnToTop.js"></script>
+
+    
+
+    
+        
+<script src="/js/returnToLastPage.js"></script>
+
+    
+
+
+
+
+
+<script src="/js/lightgallery/lightgallery.umd.min.js"></script>
+
+
+
+<script src="/js/lightgallery/plugins/lg-thumbnail.umd.min.js"></script>
+
+
+
+<script src="/js/lightgallery/plugins/lg-fullscreen.umd.min.js"></script>
+
+
+<script src="/js/lightgallery/plugins/lg-autoplay.umd.min.js"></script>
+
+
+<script src="/js/lightgallery/plugins/lg-zoom.umd.min.js"></script>
+
+
+<script src="/js/lightgallery/plugins/lg-rotate.umd.min.js"></script>
+
+
+<script src="/js/lightgallery/plugins/lg-paper.umd.min.js"></script>
+
+
+
+
+<script type="text/javascript">
+     
+    if (typeof lightGallery !== "undefined") {
+        var options1 = {
+            selector: '.gallery-item',
+            plugins: [lgThumbnail, lgFullscreen, lgAutoplay, lgZoom, lgRotate, lgPager], // 启用插件
+            thumbnail: true,          // 显示缩略图
+            zoom: true,               // 启用缩放功
+            rotate: true,             // 启用旋转功能能
+            autoplay: true,        // 启用自动播放功能
+            fullScreen: true,      // 启用全屏功能
+            pager: false, //页码,
+            zoomFromOrigin: true,   // 从原始位置缩放
+            actualSize: true,       // 启用查看实际大小的功能
+            enableZoomAfter: 300,    // 延迟缩放，确保图片加载完成后可缩放
+        };
+        lightGallery(document.getElementsByClassName('.article-gallery')[0], options1); // 修复选择器
+    }
+    
+</script>
+
+
+    <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script> 
+
+                </div>
+            
+            
+                <!-- 回到顶部的按钮-->  
+                <div class="progress-wrap shadow-drop-2-bottom">
+                    <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+                        <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98"/>
+                    </svg>
+                </div>
+            
+            
+                <!-- 返回的按钮-->  
+                <div class="return-to-last-progress-wrap shadow-drop-2-bottom">
+                    <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+                        <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98"/>
+                    </svg>
+                </div>
+            
+    </body>
+</html>
+<script src="/js/emojiHandler.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    wrapEmojis('.paper');
+  });
+</script>

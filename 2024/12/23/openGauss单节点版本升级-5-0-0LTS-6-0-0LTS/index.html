@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    
+    <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport" />
+    <meta name="description" content="openGauss单节点版本升级-5.0.0LTS-6.0.0LTS" />
+    <meta name="hexo-theme-A4" content="v2.0.0" />
+    <link rel="alternate icon" type="image/webp" href="https://5096b28.webp.li/favicon.jpeg">
+    <title>宥谦 | 欢迎来到我的博客，希望你在这里能有收获</title>
+
+    
+        
+<link rel="stylesheet" href="/css/highlight/style1.css">
+
+        
+<link rel="stylesheet" href="/css/reset.css">
+
+        
+<link rel="stylesheet" href="/css/markdown.css">
+
+        
+<link rel="stylesheet" href="/css/fonts.css">
+ 
+         <!--注意：首页既不是post也不是page-->
+        
+            
+<link rel="stylesheet" href="/css/waline.css">
+
+        
+        
+        
+<link rel="stylesheet" href="/css/ui.css">
+ 
+        
+<link rel="stylesheet" href="/css/style.css">
+
+
+        
+            <!--返回顶部css-->
+            
+<link rel="stylesheet" href="/css/returnToTop.css">
+
+            
+<link rel="stylesheet" href="/css/unicons.css">
+
+        
+        
+            <!--目录-->
+            
+<link rel="stylesheet" href="/css/toc.css">
+
+        
+    
+
+    
+        
+<link rel="stylesheet" href="/css/returnToLastPage.css">
+
+    
+    
+   
+<link rel="stylesheet" href="/css/lightgallery-bundle.min.css">
+
+
+   
+        
+<link rel="stylesheet" href="/css/custom.css">
+
+    
+
+<meta name="generator" content="Hexo 8.1.1">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/atom.xml" title="宥谦" type="application/atom+xml">
+</head>
+    
+    
+        <style>
+            .index-main{
+                max-width:  1200px;
+            }
+        </style>
+
+    
+    
+
+
+
+    
+        <style>
+            .paper-main{
+                max-width:  1200px;
+            }
+        </style>
+
+    
+    
+
+
+
+
+    <style>
+        .archive-main a:hover {
+            text-decoration: none; 
+        }
+    </style>
+
+    
+    
+    <style>
+        body {
+            background-image: url(https://5096b28.webp.li/未来城市1.png);
+            background-attachment: fixed;  /* 背景固定，不随页面滚动 */
+            background-repeat: no-repeat;  /* 防止背景图片重复 */
+            background-size: cover;       /* 背景自适应大小，覆盖整个背景 */
+            background-position: center;   /* 背景居中显示 */
+        }
+        .paper {
+            background-image: url(https://5096b28.webp.li/未来城市1.png);
+            background-attachment: fixed;  /* 背景固定，不随页面滚动 */
+            background-repeat: no-repeat;  /* 防止背景图片重复 */
+            background-size: cover;       /* 背景自适应大小，覆盖整个背景 */
+            background-position: center;   /* 背景居中显示 */
+        }  
+    </style>
+
+
+    
+    <body>
+        <script src="/js/darkmode-js.min.js"></script>
+        
+        <script>
+            const options = {
+                bottom: '40px', // default: '32px'
+                right: 'unset', // default: '32px'
+                left: '42px', // default: 'unset'
+                time: '0.3s', // default: '0.3s'
+                mixColor: '#fff', // default: '#fff'
+                backgroundColor: ' #e4e4e4 ',  // default: '#fff'
+                buttonColorDark: '#100f2c',  // default: '#100f2c'
+                buttonColorLight: '#fff', // default: '#fff'
+                saveInCookies: true, // default: true,
+                label: '🌓', // default: ''
+                autoMatchOsTheme: true // default: true
+            }
+            const darkmode = new Darkmode(options);
+            darkmode.showWidget();
+        </script>
+        
+        
+            <div class="left-toc-container">
+                <nav id="toc" class="bs-docs-sidebar"></nav>
+            </div>
+        
+        <div class="paper">
+            
+            
+            
+            
+                <div class="shadow-drop-2-bottom paper-main">
+                    
+
+
+<div class="header">
+    <div class="header-container">
+        <style>
+            .header-img {
+                width: 56px;
+                height: auto;
+                object-fit: cover; /* 保持图片比例 */
+                transition: transform 0.3s ease-in-out; 
+                border-radius: 0; 
+            }
+            
+        </style>
+        <img 
+            alt="^-^" 
+            cache-control="max-age=86400" 
+            class="header-img" 
+            src="https://5096b28.webp.li/favicon.jpeg" 
+        />
+        <div class="header-content">
+            <a class="logo" href="/">宥谦</a> 
+            <span class="description">记录数据库运维、Linux、家庭网络与开发实战的个人技术博客</span> 
+        </div>
+    </div>
+    
+   
+    <ul class="nav">
+        
+            
+                <li><a href="/">⛅首页</a></li>
+            
+        
+            
+                <li><a href="/list/">📃文章</a></li>
+            
+        
+            
+                <li><a href="/about/">ℹ️关于</a></li>
+            
+        
+            
+                <li><a href="/tags/">📌标签</a></li>
+            
+        
+            
+                <li><a href="/categories/">🔖分类</a></li>
+            
+        
+            
+                <li><a href="/note/">📔笔记</a></li>
+            
+        
+            
+                <li><a href="/navigation/">🗺导航</a></li>
+            
+        
+    </ul>
+</div> 
+        
+                    
+                    
+
+                    
+                    
+                    
+                    <!--说明是文章post页面-->
+                    
+                        <div class="post-main">
+    
+
+    
+        
+            
+                <div class="post-main-title" style="text-align: center;">
+                    openGauss单节点版本升级-5.0.0LTS-6.0.0LTS
+                </div>
+            
+        
+      
+    
+
+    
+
+        
+            <div class="post-head-meta-center">
+        
+                
+                    <span>最近更新：2024-12-23</span> 
+                
+                
+                    
+                        &nbsp; | &nbsp;
+                    
+                     <span>字数总计：1.8k</span>
+                
+                
+                    
+                        &nbsp; | &nbsp;
+                    
+                    <span>阅读估时：10分钟</span>
+                
+                
+                    
+                        &nbsp; | &nbsp;
+                    
+                    <span id="busuanzi_container_page_pv">
+                        阅读量：<span id="busuanzi_value_page_pv"></span>次
+                    </span>
+                
+            </div>
+    
+
+    <div class="post-md">
+        
+            
+                
+            
+        
+        <div class=".article-gallery"><p>0.前置条件，先正常安装一个5.0.0版本的单节点opengauss;</p>
+<figure class="highlight shell"><table><tbody><tr><td class="code"><pre><span class="line">[root@gauss1 ~]# su - omm -c "gs_om -t status --detail"</span><br><span class="line">[   Cluster State   ]</span><br><span class="line"></span><br><span class="line">cluster_state   : Normal</span><br><span class="line">redistributing  : No</span><br><span class="line">current_az      : AZ_ALL</span><br><span class="line"></span><br><span class="line">[  Datanode State   ]</span><br><span class="line"></span><br><span class="line">    node  node_ip         port      instance                         state</span><br><span class="line">------------------------------------------------------------------------------------------</span><br><span class="line">1  gauss1 10.125.8.248    15400      6001 /usr/bin/gaussdb/data/dn   P Primary Normal</span><br><span class="line"></span><br></pre></td></tr></tbody></table></figure>
+
+
+<p>同时创建测试B库ssss，创建测试表test(t1 int,t2 int);</p>
+<figure class="highlight shell"><table><tbody><tr><td class="code"><pre><span class="line">ssss=&gt; \d test</span><br><span class="line">     Table "public.test"</span><br><span class="line"> Column |  Type   | Modifiers</span><br><span class="line">--------+---------+-----------</span><br><span class="line"> t1     | integer |</span><br><span class="line"> t2     | integer |</span><br></pre></td></tr></tbody></table></figure>
+<p>同时，准备一个临时脚本，循环执行增查改删操作，用于观察此过程中数据库的不可用时间（粗略）；脚本如下，命名为testConnect.sh;新开终端执行命令bash testConnect.sh &gt;&gt;testConnect.log输出日志到testConnect.log；</p>
+<figure class="highlight shell"><table><tbody><tr><td class="code"><pre><span class="line"><span class="meta prompt_">#</span><span class="language-bash">!/bin/bash</span></span><br><span class="line"></span><br><span class="line">while true;do</span><br><span class="line">  su - omm -c "gsql -d ssss -p 15400 -W My@sql@49 -U gsadmin -c \" insert into test values(1,2);\""</span><br><span class="line">  su - omm -c "gsql -d ssss -p 15400 -W My@sql@49 -U gsadmin -c \" select * from test ;\""</span><br><span class="line">  su - omm -c "gsql -d ssss -p 15400 -W My@sql@49 -U gsadmin -c \" update  test set t2=2 where t1=1;\""</span><br><span class="line">  su - omm -c "gsql -d ssss -p 15400 -W My@sql@49 -U gsadmin -c \" delete from test where t1=1;\""</span><br><span class="line">  echo "$(date '+%Y-%m-%d %H:%M:%S')  done"</span><br><span class="line">  sleep 3</span><br><span class="line">done;</span><br></pre></td></tr></tbody></table></figure>
+
+<p>1.开始准备升级，规划创建升级包拷贝路径</p>
+<figure class="highlight shell"><table><tbody><tr><td class="code"><pre><span class="line">[root@localhost gauss]# mkdir -p /opt/openGauss/upgrade</span><br></pre></td></tr></tbody></table></figure>
+
+<p>2.将官网整包拷贝到目录下</p>
+<figure class="highlight shell"><table><tbody><tr><td class="code"><pre><span class="line">[root@localhost upgrade]# cd /opt/openGauss/upgrade</span><br><span class="line">[root@localhost upgrade]# ll</span><br><span class="line">总用量 151168</span><br><span class="line">-rw-r--r--. 1 root root 154793862 11月  4 16:59 openGauss-All-6.0.0-openEuler22.03-x86_64.tar.gz</span><br><span class="line">3.解压整包，再进一步解压OM包</span><br><span class="line">[root@localhost upgrade]# tar -zxf openGauss-All-6.0.0-openEuler22.03-x86_64.tar.gz</span><br><span class="line">[root@localhost upgrade]# tar -zxf openGauss-OM-6.0.0-openEuler22.03-x86_64.tar.gz</span><br><span class="line">[root@localhost upgrade]# ll</span><br><span class="line">总用量 303760</span><br><span class="line">drwxr-x---. 19 root root      4096  9月 29 19:29 lib</span><br><span class="line">-rw-r--r--.  1 root root 154793862 11月  4 16:59 openGauss-All-6.0.0-openEuler22.03-x86_64.tar.gz</span><br><span class="line">-rw-r-----.  1 root root         0  9月 29 19:31 openGauss-CM-6.0.0-openEuler22.03-x86_64.sha256</span><br><span class="line">-rw-r-----.  1 root root  22472136  9月 29 19:31 openGauss-CM-6.0.0-openEuler22.03-x86_64.tar.gz</span><br><span class="line">-rw-r-----.  1 root root        65  9月 29 19:29 openGauss-OM-6.0.0-openEuler22.03-x86_64.sha256</span><br><span class="line">-rw-r-----.  1 root root  23861971  9月 29 19:29 openGauss-OM-6.0.0-openEuler22.03-x86_64.tar.gz</span><br><span class="line">-rw-r-----.  1 root root        65  9月 29 19:31 openGauss-Server-6.0.0-openEuler22.03-x86_64.sha256</span><br><span class="line">-rw-r-----.  1 root root 109322941  9月 29 19:31 openGauss-Server-6.0.0-openEuler22.03-x86_64.tar.bz2</span><br><span class="line">drwxr-x---. 11 root root      4096  9月 29 19:29 script</span><br><span class="line">-rw-------.  1 root root        65  9月 29 19:28 upgrade_sql.sha256</span><br><span class="line">-rw-------.  1 root root    564468  9月 29 19:28 upgrade_sql.tar.gz</span><br><span class="line">-rw-r-----.  1 root root        35  9月 29 19:29 version.cfg</span><br></pre></td></tr></tbody></table></figure>
+
+<p>4.使用新版本gs_preinstall进行升级预安装，使用–non-interactive为非交互模式</p>
+<figure class="highlight shell"><table><tbody><tr><td class="code"><pre><span class="line">[root@gauss1 upgrade]# cd script/</span><br><span class="line">[root@gauss1 script]# pwd</span><br><span class="line">/opt/openGauss/upgrade/script</span><br><span class="line">[root@gauss1 script]# date</span><br><span class="line">2024年 11月 08日 星期五 03:27:56 CST</span><br><span class="line">[root@gauss1 script]# ./gs_preinstall -U omm -G dbgrp  -X /opt/openGauss/cluster_config.xml --non-interactive</span><br><span class="line">Parsing the configuration file.</span><br><span class="line">Successfully parsed the configuration file.</span><br><span class="line">Installing the tools on the local node.</span><br><span class="line">Successfully installed the tools on the local node.</span><br><span class="line">Setting host ip env</span><br><span class="line">Successfully set host ip env.</span><br><span class="line">Preparing SSH service.</span><br><span class="line">Successfully prepared SSH service.</span><br><span class="line">Checking OS software.</span><br><span class="line">Successfully check OS software.</span><br><span class="line">Checking OS version.</span><br><span class="line">Successfully checked OS version.</span><br><span class="line">Checking cpu instructions.</span><br><span class="line">Successfully checked cpu instructions.</span><br><span class="line">Creating cluster's path.</span><br><span class="line">Successfully created cluster's path.</span><br><span class="line">Set and check OS parameter.</span><br><span class="line">Setting OS parameters.</span><br><span class="line">Successfully set OS parameters.</span><br><span class="line">Warning: Installation environment contains some warning messages.</span><br><span class="line">Please get more details by "/opt/openGauss/upgrade/script/gs_checkos -i A -h gauss1 -X /opt/openGauss/cluster_config.xml --detail".</span><br><span class="line">Set and check OS parameter completed.</span><br><span class="line">Preparing CRON service.</span><br><span class="line">Successfully prepared CRON service.</span><br><span class="line">Setting user environmental variables.</span><br><span class="line">Successfully set user environmental variables.</span><br><span class="line">Setting the dynamic link library.</span><br><span class="line">Successfully set the dynamic link library.</span><br><span class="line">Setting Core file</span><br><span class="line">Successfully set core path.</span><br><span class="line">Setting pssh path</span><br><span class="line">Successfully set pssh path.</span><br><span class="line">Setting Cgroup.</span><br><span class="line">Successfully set Cgroup.</span><br><span class="line">Set ARM Optimization.</span><br><span class="line">No need to set ARM Optimization.</span><br><span class="line">Fixing server package owner.</span><br><span class="line">Setting finish flag.</span><br><span class="line">Successfully set finish flag.</span><br><span class="line">Preinstallation succeeded.</span><br></pre></td></tr></tbody></table></figure>
+
+<p>WARNING输出无需关注，可继续进行；<br>5.新版本预安装成功后，内部各组件工具已替换为新版本，可直接调用，无需指定路径<br>ps.就地升级：升级期间需停止业务进行，一次性升级所有节点 (6.0.0版本开始就地升级功能废弃，不再维护，即便升级参数指定为就地升级也会默认转换为灰度升级)。所以此次直接使用灰度升级<br>ps2.一定要放开omm用户默认的免密登录，否则无法升级(默认放开的，如果修改过认证方式，则需要还原)</p>
+<figure class="highlight shell"><table><tbody><tr><td class="code"><pre><span class="line">su - omm -c "gs_guc reload -N all -I all -h \"local all all trust\""</span><br></pre></td></tr></tbody></table></figure>
+
+<p>开始升级</p>
+<figure class="highlight shell"><table><tbody><tr><td class="code"><pre><span class="line">[root@gauss1 script]# su - omm -c "gs_upgradectl -t auto-upgrade -X /opt/openGauss/cluster_config.xml --grey"</span><br><span class="line">Static configuration matched with old static configuration files.</span><br><span class="line">Successfully set upgrade_mode to 0.</span><br><span class="line">Progress report: (9%)</span><br><span class="line">Checking upgrade environment.</span><br><span class="line">Successfully checked upgrade environment.</span><br><span class="line">Progress report: (18%)</span><br><span class="line">Start to do health check.</span><br><span class="line">Successfully checked cluster status.</span><br><span class="line">Progress report: (27%)</span><br><span class="line">Upgrade one node 'gauss1'.</span><br><span class="line">NOTICE: The directory /usr/bin/gaussdb/app_a07d57c3 will be deleted after commit-upgrade, please make sure there is no personal data.</span><br><span class="line">Progress report: (36%)</span><br><span class="line">Performing grey rollback.</span><br><span class="line">No need to rollback.</span><br><span class="line">The directory /usr/bin/gaussdb/app_a07d57c3 will be deleted after commit-upgrade, please make sure there is no personal data.</span><br><span class="line">Progress report: (45%)</span><br><span class="line">Installing new binary.</span><br><span class="line">Progress report: (55%)</span><br><span class="line">copy certs from /usr/bin/gaussdb/app_a07d57c3 to /usr/bin/gaussdb/app_aee4abd5.</span><br><span class="line">Successfully copy certs from /usr/bin/gaussdb/app_a07d57c3 to /usr/bin/gaussdb/app_aee4abd5.</span><br><span class="line">Progress report: (64%)</span><br><span class="line">Successfully backup hotpatch config file.</span><br><span class="line">Sync cluster configuration.</span><br><span class="line">Successfully synced cluster configuration.</span><br><span class="line">Switch symbolic link to new binary directory.</span><br><span class="line">Successfully switch symbolic link to new binary directory.</span><br><span class="line">Start check CMS parameter.</span><br><span class="line">Progress report: (73%)</span><br><span class="line">Switching all db processes.</span><br><span class="line">Check cluster state.</span><br><span class="line">Cluster state: [   Cluster State   ]</span><br><span class="line"></span><br><span class="line">cluster_state   : Normal</span><br><span class="line">redistributing  : No</span><br><span class="line">current_az      : AZ_ALL</span><br><span class="line"></span><br><span class="line">[  Datanode State   ]</span><br><span class="line"></span><br><span class="line">    node  node_ip         port      instance     state</span><br><span class="line">----------------------------------------------------------------------</span><br><span class="line">1  gauss1 10.125.8.248    15400      6001       P Primary Normal</span><br><span class="line">Create checkpoint before switching.</span><br><span class="line">Start to wait for om_monitor.</span><br><span class="line">Switching DN processes.</span><br><span class="line">Ready to grey start cluster.</span><br><span class="line">Grey start cluster successfully.</span><br><span class="line">Wait for the cluster status normal or degrade.</span><br><span class="line">Successfully switch all process version</span><br><span class="line">Progress report: (82%)</span><br><span class="line">The nodes ['gauss1'] have been successfully upgraded to new version. Then do health check.</span><br><span class="line">Start to do health check.</span><br><span class="line">Successfully checked cluster status.</span><br><span class="line">Progress report: (91%)</span><br><span class="line">Waiting for the cluster status to become normal.</span><br><span class="line">.</span><br><span class="line">The cluster status is normal.</span><br><span class="line">Upgrade main process has been finished, user can do some check now.</span><br><span class="line">Once the check done, please execute following command to commit upgrade:</span><br><span class="line"></span><br><span class="line">    gs_upgradectl -t commit-upgrade -X /opt/openGauss/cluster_config.xml</span><br><span class="line"></span><br><span class="line">Progress report: (100%)</span><br><span class="line">Successfully upgrade all nodes.</span><br></pre></td></tr></tbody></table></figure>
+
+<p>6.升级检查，检查gsql,gaussdb,working_version_num,还有status</p>
+<figure class="highlight shell"><table><tbody><tr><td class="code"><pre><span class="line">[root@gauss1 script]# su - omm -c "gsql -V"</span><br><span class="line">gsql (openGauss 6.0.0 build aee4abd5) compiled at 2024-09-29 19:14:27 commit 0 last mr</span><br><span class="line">[root@gauss1 script]# su - omm -c "gaussdb -V"</span><br><span class="line">gaussdb (openGauss 6.0.0 build aee4abd5) compiled at 2024-09-29 19:14:27 commit 0 last mr</span><br></pre></td></tr></tbody></table></figure>
+<p>working_version_num此时由于未执行重启，查询出来的是旧版本号</p>
+<figure class="highlight shell"><table><tbody><tr><td class="code"><pre><span class="line">[root@gauss1 script]# su - omm -c "gsql -d postgres -p 15400 -c \"select working_version_num();\""</span><br><span class="line"> working_version_num</span><br><span class="line">---------------------</span><br><span class="line">               92848</span><br><span class="line">(1 row)</span><br><span class="line">[root@gauss1 upgrade]# su - omm -c "gs_om -t status --detail"</span><br><span class="line">[   Cluster State   ]</span><br><span class="line"></span><br><span class="line">cluster_state   : Normal</span><br><span class="line">redistributing  : No</span><br><span class="line">current_az      : AZ_ALL</span><br><span class="line"></span><br><span class="line">[  Datanode State   ]</span><br><span class="line"></span><br><span class="line">    node  node_ip         port      instance                         state</span><br><span class="line">------------------------------------------------------------------------------------------</span><br><span class="line">1  gauss1 10.125.8.248    15400      6001 /usr/bin/gaussdb/data/dn   P Primary Normal</span><br></pre></td></tr></tbody></table></figure>
+<p>7.升级提交</p>
+<figure class="highlight shell"><table><tbody><tr><td class="code"><pre><span class="line">[root@gauss1 script]# su - omm -c "gs_upgradectl -t commit-upgrade  -X /opt/openGauss/cluster_config.xml"</span><br><span class="line">Start to do health check.</span><br><span class="line">Successfully checked cluster status.</span><br><span class="line">Start check CMS parameter.</span><br><span class="line">Successfully cleaned old install path.</span><br><span class="line">Commit upgrade succeeded.</span><br></pre></td></tr></tbody></table></figure>
+<p>8.重启数据库执行版本号查询，与version.cfg 内一致</p>
+<figure class="highlight shell"><table><tbody><tr><td class="code"><pre><span class="line">[root@gauss1 upgrade]# su - omm -c "gs_om -t restart --time-out=30"</span><br><span class="line"></span><br><span class="line">Stopping cluster.</span><br><span class="line">=========================================</span><br><span class="line">Successfully stopped cluster.</span><br><span class="line">=========================================</span><br><span class="line">End stop cluster.</span><br><span class="line"></span><br><span class="line">Starting cluster.</span><br><span class="line">=========================================</span><br><span class="line">[SUCCESS] gauss1</span><br><span class="line">2024-11-08 07:29:45.204 672d4d69.1 [unknown] 139742442641856 [unknown] 0 dn_6001 01000  0 [BACKEND] WARNING:  could not create any HA TCP/IP sockets</span><br><span class="line">2024-11-08 07:29:45.204 672d4d69.1 [unknown] 139742442641856 [unknown] 0 dn_6001 01000  0 [BACKEND] WARNING:  could not create any HA TCP/IP sockets</span><br><span class="line">2024-11-08 07:29:45.208 672d4d69.1 [unknown] 139742442641856 [unknown] 0 dn_6001 01000  0 [BACKEND] WARNING:  Failed to initialize the memory protect for g_instance.attr.attr_storage.cstore_buffers (1024 Mbytes) or shared memory (4482 Mbytes) is larger.</span><br><span class="line">=========================================</span><br><span class="line">Successfully started.</span><br><span class="line">[root@gauss1 upgrade]# su - omm -c "gsql -d postgres -p 15400 -c \"select working_version_num();\""</span><br><span class="line"> working_version_num</span><br><span class="line">---------------------</span><br><span class="line">               92954</span><br><span class="line">(1 row)</span><br><span class="line">[root@gauss1 upgrade]# cat version.cfg</span><br><span class="line">openGauss-Server-6.0.0</span><br><span class="line">92.954</span><br><span class="line">aee4abd5</span><br><span class="line">release</span><br></pre></td></tr></tbody></table></figure>
+
+<p>至此，升级完成！<br>观察检测脚本日志，发现过程中存在两次短暂不可连接数据库提示；<br>第一次：<br>2024-11-08 07:23:19  done<br>2024-11-08 07:23:22  done<br>2024-11-08 07:23:26  done<br>第二次：<br>2024-11-08 07:29:39  done<br>2024-11-08 07:29:43  done<br>终端中存在报错，</p>
+<figure class="highlight shell"><table><tbody><tr><td class="code"><pre><span class="line">failed to connect /usr/bin/gaussdb/tmp:15400.</span><br><span class="line">failed to connect /usr/bin/gaussdb/tmp:15400.</span><br><span class="line">failed to connect /usr/bin/gaussdb/tmp:15400.</span><br><span class="line">failed to connect /usr/bin/gaussdb/tmp:15400.</span><br></pre></td></tr></tbody></table></figure>
+<p>时间点分别位于gs_upgradectl 91%左右和commit-upgrade期间。</p>
+</div>
+    </div>
+
+    <div class="post-meta">
+        <i>
+        
+            <span>2024-12-23</span>
+            
+                <span>该篇文章被 宥谦</span>
+            
+            
+                <span>打上标签:
+                    
+                    
+                        <a href='/tags/openGauss/'>
+                            openGauss
+                        </a>
+                    
+                        <a href='/tags/%E6%95%B0%E6%8D%AE%E5%BA%93/'>
+                            数据库
+                        </a>
+                    
+                </span>
+             
+             
+                <span>归为分类:
+                    
+                    
+                        <a href='/categories/openGauss/'>
+                            openGauss
+                        </a>
+                    
+                </span>
+            
+        
+        </i>
+    </div>
+    <br>
+    
+    
+        
+            
+    
+            <div class="post-footer-pre-next">
+                
+                    <span>上一篇：<a href='/2025/02/18/%E4%B8%80%E6%AC%A1%E8%B7%AF%E7%94%B1%E5%99%A8%E6%8A%98%E8%85%BE%E8%AE%B0%E5%BD%95/'>一次路由器折腾记录-Redmi AX3000</a></span>
+                
+
+                
+                    <span class="post-footer-pre-next-last-span-right">下一篇：<a href="/2024/12/20/openGauss-6-0-0-RC1%E6%96%B0%E7%89%B9%E6%80%A7%EF%BC%9A%E4%B8%80%E7%AB%99%E5%BC%8F%E4%BA%A4%E4%BA%92%E5%AE%89%E8%A3%85%E5%88%9D%E4%BD%93%E9%AA%8C/">openGauss 6.0.0-RC1新特性：一站式交互安装初体验</a>
+                    </span>
+                
+            </div>
+    
+        
+    
+
+    
+        
+    <div class="comments-container">
+    <div id="comment-anchor"></div>
+    <div class="comment-area-title">
+         
+    </div>
+    
+        
+
+    <div id="waline"></div>
+    <script type="module"  >
+        import { init } from 'https://npm.elemecdn.com/hexo-theme-a4@latest/source/js/waline.mjs'; 
+        function loadWaline() {
+            init({
+                el: '#waline',
+                serverURL: 'https://comment.919497.xyz/',
+                lang: 'zh-CN',
+                dark: 'body[class~="dark-mode"]',
+                requiredMeta: ['nick','mail'], // cannot customize by theme config, change it yourself
+                search: false, // 禁止表情包搜索
+                reaction: false, // 对文章打分
+                pageview: false, // 浏览量统计
+                comment: false, // 评论数统计
+
+                locale: {
+                    placeholder: '请指正。', 
+                    sofa: ''
+                },
+            });
+            
+        }
+        window.addEventListener('DOMContentLoaded', loadWaline);
+    </script>
+
+
+
+    
+    
+    
+    </div>
+
+
+     
+</div>
+
+
+
+                                      
+                    
+                    
+                    <div class="footer">
+    
+        <span> 
+            © 1949-2025 China 
+
+            
+                
+
+            
+                
+                    / <a href="/friends/"> 友链 </a>
+                
+
+            
+                
+                    / <a href="/contact/"> 联系 </a>
+                
+
+            
+        </span>
+       
+    
+</div>
+
+
+
+<!--这是指一条线往下的内容-->
+<div class="footer-last">
+    
+            <span>🧠欲望源于懒惰的失衡🧠</span>
+            
+                <span class="footer-last-span-right"><i>本站由<a target="_blank" rel="noopener" href="https://hexo.io/zh-cn/index.html">Hexo</a>驱动｜使用<a target="_blank" rel="noopener" href="https://github.com/HiNinoJay/hexo-theme-A4">Hexo-theme-A4</a>主题</i></span>
+            
+    
+</div>
+
+
+    
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.0/jquery.min.js"></script>
+
+    <!--目录-->
+    
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.7.2/jquery.min.js" type="text/javascript" ></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js" type="text/javascript" ></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.tocify/1.9.0/javascripts/jquery.tocify.min.js" type="text/javascript" ></script>
+        
+<script src="/js/toc.js"></script>
+
+    
+
+    
+<script src="/js/randomHeaderContent.js"></script>
+
+    <!--回到顶部按钮-->
+    
+        
+<script src="/js/returnToTop.js"></script>
+
+    
+
+    
+        
+<script src="/js/returnToLastPage.js"></script>
+
+    
+
+
+
+
+
+<script src="/js/lightgallery/lightgallery.umd.min.js"></script>
+
+
+
+<script src="/js/lightgallery/plugins/lg-thumbnail.umd.min.js"></script>
+
+
+
+<script src="/js/lightgallery/plugins/lg-fullscreen.umd.min.js"></script>
+
+
+<script src="/js/lightgallery/plugins/lg-autoplay.umd.min.js"></script>
+
+
+<script src="/js/lightgallery/plugins/lg-zoom.umd.min.js"></script>
+
+
+<script src="/js/lightgallery/plugins/lg-rotate.umd.min.js"></script>
+
+
+<script src="/js/lightgallery/plugins/lg-paper.umd.min.js"></script>
+
+
+
+
+<script type="text/javascript">
+     
+    if (typeof lightGallery !== "undefined") {
+        var options1 = {
+            selector: '.gallery-item',
+            plugins: [lgThumbnail, lgFullscreen, lgAutoplay, lgZoom, lgRotate, lgPager], // 启用插件
+            thumbnail: true,          // 显示缩略图
+            zoom: true,               // 启用缩放功
+            rotate: true,             // 启用旋转功能能
+            autoplay: true,        // 启用自动播放功能
+            fullScreen: true,      // 启用全屏功能
+            pager: false, //页码,
+            zoomFromOrigin: true,   // 从原始位置缩放
+            actualSize: true,       // 启用查看实际大小的功能
+            enableZoomAfter: 300,    // 延迟缩放，确保图片加载完成后可缩放
+        };
+        lightGallery(document.getElementsByClassName('.article-gallery')[0], options1); // 修复选择器
+    }
+    
+</script>
+
+
+    <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script> 
+
+                </div>
+            
+            
+                <!-- 回到顶部的按钮-->  
+                <div class="progress-wrap shadow-drop-2-bottom">
+                    <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+                        <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98"/>
+                    </svg>
+                </div>
+            
+            
+                <!-- 返回的按钮-->  
+                <div class="return-to-last-progress-wrap shadow-drop-2-bottom">
+                    <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+                        <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98"/>
+                    </svg>
+                </div>
+            
+    </body>
+</html>
+<script src="/js/emojiHandler.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    wrapEmojis('.paper');
+  });
+</script>

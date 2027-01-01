@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    
+    <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport" />
+    <meta name="description" content="openGauss6.0.1安装踩坑实战定位及规避" />
+    <meta name="hexo-theme-A4" content="v2.0.0" />
+    <link rel="alternate icon" type="image/webp" href="https://5096b28.webp.li/favicon.jpeg">
+    <title>宥谦 | 欢迎来到我的博客，希望你在这里能有收获</title>
+
+    
+        
+<link rel="stylesheet" href="/css/highlight/style1.css">
+
+        
+<link rel="stylesheet" href="/css/reset.css">
+
+        
+<link rel="stylesheet" href="/css/markdown.css">
+
+        
+<link rel="stylesheet" href="/css/fonts.css">
+ 
+         <!--注意：首页既不是post也不是page-->
+        
+            
+<link rel="stylesheet" href="/css/waline.css">
+
+        
+        
+        
+<link rel="stylesheet" href="/css/ui.css">
+ 
+        
+<link rel="stylesheet" href="/css/style.css">
+
+
+        
+            <!--返回顶部css-->
+            
+<link rel="stylesheet" href="/css/returnToTop.css">
+
+            
+<link rel="stylesheet" href="/css/unicons.css">
+
+        
+        
+            <!--目录-->
+            
+<link rel="stylesheet" href="/css/toc.css">
+
+        
+    
+
+    
+        
+<link rel="stylesheet" href="/css/returnToLastPage.css">
+
+    
+    
+   
+<link rel="stylesheet" href="/css/lightgallery-bundle.min.css">
+
+
+   
+        
+<link rel="stylesheet" href="/css/custom.css">
+
+    
+
+<meta name="generator" content="Hexo 8.1.1">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/atom.xml" title="宥谦" type="application/atom+xml">
+</head>
+    
+    
+        <style>
+            .index-main{
+                max-width:  1200px;
+            }
+        </style>
+
+    
+    
+
+
+
+    
+        <style>
+            .paper-main{
+                max-width:  1200px;
+            }
+        </style>
+
+    
+    
+
+
+
+
+    <style>
+        .archive-main a:hover {
+            text-decoration: none; 
+        }
+    </style>
+
+    
+    
+    <style>
+        body {
+            background-image: url(https://5096b28.webp.li/未来城市1.png);
+            background-attachment: fixed;  /* 背景固定，不随页面滚动 */
+            background-repeat: no-repeat;  /* 防止背景图片重复 */
+            background-size: cover;       /* 背景自适应大小，覆盖整个背景 */
+            background-position: center;   /* 背景居中显示 */
+        }
+        .paper {
+            background-image: url(https://5096b28.webp.li/未来城市1.png);
+            background-attachment: fixed;  /* 背景固定，不随页面滚动 */
+            background-repeat: no-repeat;  /* 防止背景图片重复 */
+            background-size: cover;       /* 背景自适应大小，覆盖整个背景 */
+            background-position: center;   /* 背景居中显示 */
+        }  
+    </style>
+
+
+    
+    <body>
+        <script src="/js/darkmode-js.min.js"></script>
+        
+        <script>
+            const options = {
+                bottom: '40px', // default: '32px'
+                right: 'unset', // default: '32px'
+                left: '42px', // default: 'unset'
+                time: '0.3s', // default: '0.3s'
+                mixColor: '#fff', // default: '#fff'
+                backgroundColor: ' #e4e4e4 ',  // default: '#fff'
+                buttonColorDark: '#100f2c',  // default: '#100f2c'
+                buttonColorLight: '#fff', // default: '#fff'
+                saveInCookies: true, // default: true,
+                label: '🌓', // default: ''
+                autoMatchOsTheme: true // default: true
+            }
+            const darkmode = new Darkmode(options);
+            darkmode.showWidget();
+        </script>
+        
+        
+            <div class="left-toc-container">
+                <nav id="toc" class="bs-docs-sidebar"></nav>
+            </div>
+        
+        <div class="paper">
+            
+            
+            
+            
+                <div class="shadow-drop-2-bottom paper-main">
+                    
+
+
+<div class="header">
+    <div class="header-container">
+        <style>
+            .header-img {
+                width: 56px;
+                height: auto;
+                object-fit: cover; /* 保持图片比例 */
+                transition: transform 0.3s ease-in-out; 
+                border-radius: 0; 
+            }
+            
+        </style>
+        <img 
+            alt="^-^" 
+            cache-control="max-age=86400" 
+            class="header-img" 
+            src="https://5096b28.webp.li/favicon.jpeg" 
+        />
+        <div class="header-content">
+            <a class="logo" href="/">宥谦</a> 
+            <span class="description">记录数据库运维、Linux、家庭网络与开发实战的个人技术博客</span> 
+        </div>
+    </div>
+    
+   
+    <ul class="nav">
+        
+            
+                <li><a href="/">⛅首页</a></li>
+            
+        
+            
+                <li><a href="/list/">📃文章</a></li>
+            
+        
+            
+                <li><a href="/about/">ℹ️关于</a></li>
+            
+        
+            
+                <li><a href="/tags/">📌标签</a></li>
+            
+        
+            
+                <li><a href="/categories/">🔖分类</a></li>
+            
+        
+            
+                <li><a href="/note/">📔笔记</a></li>
+            
+        
+            
+                <li><a href="/navigation/">🗺导航</a></li>
+            
+        
+    </ul>
+</div> 
+        
+                    
+                    
+
+                    
+                    
+                    
+                    <!--说明是文章post页面-->
+                    
+                        <div class="post-main">
+    
+
+    
+        
+            
+                <div class="post-main-title" style="text-align: center;">
+                    openGauss6.0.1安装踩坑实战定位及规避
+                </div>
+            
+        
+      
+    
+
+    
+
+        
+            <div class="post-head-meta-center">
+        
+                
+                    <span>最近更新：2025-07-10</span> 
+                
+                
+                    
+                        &nbsp; | &nbsp;
+                    
+                     <span>字数总计：2.5k</span>
+                
+                
+                    
+                        &nbsp; | &nbsp;
+                    
+                    <span>阅读估时：13分钟</span>
+                
+                
+                    
+                        &nbsp; | &nbsp;
+                    
+                    <span id="busuanzi_container_page_pv">
+                        阅读量：<span id="busuanzi_value_page_pv"></span>次
+                    </span>
+                
+            </div>
+    
+
+    <div class="post-md">
+        
+            
+                <ol class="post-toc"><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E5%86%99%E5%9C%A8%E5%89%8D%E9%9D%A2"><span class="post-toc-text">写在前面</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E9%97%AE%E9%A2%98%E7%8E%B0%E8%B1%A1"><span class="post-toc-text">问题现象</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E5%AE%9A%E4%BD%8D%E8%BF%87%E7%A8%8B"><span class="post-toc-text">定位过程</span></a></li></ol>
+            
+        
+        <div class=".article-gallery"><h2 id="写在前面"><a href="#写在前面" class="headerlink" title="写在前面"></a>写在前面</h2><p>1.问题已在6.0.2修复，后续版本未测试，大概率也ok；</p>
+<p>2.使用云服务商虚拟机安装，<del>不排除是虚拟机问题</del>有点关系但不多；</p>
+<p>3.没修复，只知道错误点，规避掉解决的，又不是不能用.jpg</p>
+<h2 id="问题现象"><a href="#问题现象" class="headerlink" title="问题现象"></a>问题现象</h2><p>早晨开开心心上班来，看到项目管理中openGauss从5.0.0升级到6.0.0的任务静静地躺在那里，仿佛对我说，你来呀，那么，就开干吧。</p>
+<p>首先，得去下载安装包，打开openGauss官网下载页面一看，诶嘿，怎么回事，还有个6.0.1LTS,秉持着用新不用旧的理念，和leader果断沟通，反正是LTS，用啥不是用，都没开始，就601吧，获得许可后，开搞！</p>
+<p>熟练的打开云平台，快速部署一台虚拟机，将601安装包替换进以前的脚本目录中，bash install.sh,bingo,那么，你跑着吧，我去接水咯。</p>
+<p>回来一看，没毛病，看来还是一如既往的顺利呢，gauss酱，查个状态吧。</p>
+<figure class="highlight shell"><table><tbody><tr><td class="code"><pre><span class="line">[root@sss003 gauss]# su - omm -c "gs_om -t status --detail"</span><br><span class="line">-bash:行1: gs_om：未找到命令</span><br></pre></td></tr></tbody></table></figure>
+
+<p>额，怎么回事，好像有点不太对，大早上的，这BUG是不是来的有点早？没辙，看看问题出在哪里吧。</p>
+<h2 id="定位过程"><a href="#定位过程" class="headerlink" title="定位过程"></a>定位过程</h2><p>熟悉的路径，熟悉的小日志，俺来了。轻门熟路，日志给俺痛头一击。</p>
+<figure class="highlight shell"><table><tbody><tr><td class="code"><pre><span class="line">---------------Execute pre installation script-----------------</span><br><span class="line">Parsing the configuration file.</span><br><span class="line">Successfully parsed the configuration file.</span><br><span class="line">Installing the tools on the local node.</span><br><span class="line">Successfully installed the tools on the local node.</span><br><span class="line">Setting host ip env</span><br><span class="line">Successfully set host ip env.</span><br><span class="line">Preparing SSH service.</span><br><span class="line">Successfully prepared SSH service.</span><br><span class="line">Checking OS software.</span><br><span class="line">Successfully check OS software.</span><br><span class="line">Checking OS version.</span><br><span class="line">Successfully checked OS version.</span><br><span class="line">Checking cpu instructions.</span><br><span class="line">Successfully checked cpu instructions.</span><br><span class="line">Creating cluster's path.</span><br><span class="line">Successfully created cluster's path.</span><br><span class="line">Set and check OS parameter.</span><br><span class="line">Setting OS parameters.</span><br><span class="line">Successfully set OS parameters.</span><br><span class="line">[GAUSS-51400] : Failed to execute the command: python3 '/opt/openGauss/script/gs_checkos' -h sss003 -i A -l '/var/log/vdi/gaussdb/omm/om/gs_local.log' -X '/opt/openGauss/cluster_config.xml'.Error:</span><br><span class="line">Checking items:</span><br><span class="line">    A1. [ OS version status ]                                   : Normal</span><br><span class="line">    A2. [ Kernel version status ]                               : Normal</span><br><span class="line">    A3. [ Unicode status ]                                      : Normal</span><br><span class="line">    A4. [ Time zone status ]                                    : Normal</span><br><span class="line">    A5. [ Swap memory status ]                                  : Normal</span><br><span class="line">    A6. [ System control parameters status ]                    : Warning</span><br><span class="line">    A7. [ File system configuration status ]                    : Warning</span><br><span class="line">    A8. [ Disk configuration status ]                           : Normal</span><br><span class="line">    A9. [ Pre-read block size status ]                          : Normal</span><br><span class="line">    A10.[ IO scheduler status ]                                 : Normal</span><br><span class="line">[sss003]:</span><br><span class="line">[GAUSS-51632] : Failed to do python3 '/opt/openGauss/script/local/LocalCheckOS.py' -t Check_Network_Bond_Mode -X '/opt/openGauss/cluster_config.xml' -l '/var/log/vdi/gaussdb/omm/om/gs_local.log'. Error:</span><br><span class="line">[GAUSS-50604] : Failed to obtain network interface card of backIp(fe80::4417:bdb2:313c:5971). Error:</span><br><span class="line">[GAUSS-50604] : Failed to obtain network interface card of backIp(fe80::4417:bdb2:313c:5971)..</span><br></pre></td></tr></tbody></table></figure>
+
+<p>介是嘛玩意，俺的ip明明是10.125.8.133，你为啥要去获取一个不熟悉的ipv6fe80::4417:bdb2:313c:5971捏，查下IP。</p>
+<figure class="highlight shell"><table><tbody><tr><td class="code"><pre><span class="line">[root@sss003 gauss]# ip addr</span><br><span class="line">1: lo: &lt;LOOPBACK,UP,LOWER_UP&gt; mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000</span><br><span class="line">    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00</span><br><span class="line">    inet 127.0.0.1/8 scope host lo</span><br><span class="line">       valid_lft forever preferred_lft forever</span><br><span class="line">    inet6 ::1/128 scope host </span><br><span class="line">       valid_lft forever preferred_lft forever</span><br><span class="line">2: ens7: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1500 qdisc fq_codel state UP group default qlen 1000</span><br><span class="line">    link/ether 0c:da:41:1d:da:60 brd ff:ff:ff:ff:ff:ff</span><br><span class="line">    inet 10.125.8.133/22 brd 10.125.11.255 scope global dynamic noprefixroute ens7</span><br><span class="line">       valid_lft 20150sec preferred_lft 20150sec</span><br><span class="line">    inet6 fe80::17c1:5060:87e8:8ea9/64 scope link dadfailed tentative noprefixroute </span><br><span class="line">       valid_lft forever preferred_lft forever</span><br><span class="line">    inet6 fe80::4417:bdb2:313c:5971/64 scope link dadfailed tentative noprefixroute </span><br><span class="line">       valid_lft forever preferred_lft forever</span><br><span class="line">    inet6 fe80::308:ee7:aab3:7a19/64 scope link noprefixroute </span><br><span class="line">       valid_lft forever preferred_lft forever</span><br></pre></td></tr></tbody></table></figure>
+<p>好吧，错怪你了，还真有这玩意，但是，人家有咋了，你干嘛报错呢？</p>
+<p>看到提示说/opt/openGauss/script/local/LocalCheckOS.py在执行Check_Network_Bond_Mode检查项报错，那么开干吧。<br><a target="_blank" rel="noopener" href="https://5096b28.webp.li/%E9%82%A3%E4%B9%88%E5%BC%80%E8%B5%8C%E5%90%A7.png" title="那么开赌吧" class="gallery-item" style="box-shadow: none;"> <img src="https://5096b28.webp.li/%E9%82%A3%E4%B9%88%E5%BC%80%E8%B5%8C%E5%90%A7.png" alt="那么开赌吧"></a><br>熟悉的断点神，出动吧。翻开笔记本，开始背笔记。</p>
+<figure class="highlight shell"><table><tbody><tr><td class="code"><pre><span class="line">python文件</span><br><span class="line">import pdb;pdb.set_trace()</span><br><span class="line">进入断点</span><br><span class="line">p打印变量值</span><br><span class="line">n逐步执行</span><br><span class="line">c全部执行</span><br></pre></td></tr></tbody></table></figure>
+<p>好的，打开LocalCheckOS.py，811行狠狠地粘贴import pdb;pdb.set_trace()，那么，再来一次吧。</p>
+<figure class="highlight shell"><table><tbody><tr><td class="code"><pre><span class="line">[root@sss003 ~]# python3 '/opt/openGauss/script/local/LocalCheckOS.py' -t Check_Network_Bond_Mode -X '/opt/openGauss/cluster_config.xml' -l '/var/log/vdi/gaussdb/omm/om/gs_local.log'</span><br><span class="line"><span class="meta prompt_">&gt; </span><span class="language-bash">/opt/openGauss/script/local/LocalCheckOS.py(813)CheckNetWorkBonding()</span></span><br><span class="line"><span class="meta prompt_">-&gt; </span><span class="language-bash">networkCardNum = NetUtil.getNICNum(serviceIP)</span></span><br><span class="line">(Pdb) p serviceIP</span><br><span class="line">'fe80::4417:bdb2:313c:5971'</span><br><span class="line">(Pdb) </span><br></pre></td></tr></tbody></table></figure>
+<p>嗯？不对劲，十分有十一分不对劲，你怎么传下来就是个IPV6呢？serviceIP是个啥东西，哪里来的？</p>
+<figure class="highlight shell"><table><tbody><tr><td class="code"><pre><span class="line">from gspylib.common.Common import DefaultValue</span><br><span class="line">...</span><br><span class="line">    elif (g_opts.action == ACTION_CHECK_NETWORK_BOND_MODE):</span><br><span class="line">        CheckNetWorkBonding(DefaultValue.getIpByHostName(), True)</span><br></pre></td></tr></tbody></table></figure>
+<p>哦吼，搞错地方了，那么DefaultValue.getIpByHostName()，再来一次吧。<br>找到/opt/openGauss/script/gspylib/common/Common.py,</p>
+<figure class="highlight shell"><table><tbody><tr><td class="code"><pre><span class="line">@staticmethod</span><br><span class="line">def getIpByHostName():</span><br><span class="line">    '''</span><br><span class="line">    function: get local host ip by the hostname</span><br><span class="line">    input : NA</span><br><span class="line">    output: hostIp</span><br><span class="line">    '''</span><br><span class="line">    # get hostname</span><br><span class="line">    hostname = socket.gethostname()</span><br><span class="line"></span><br><span class="line">    # get local host in /etc/hosts</span><br><span class="line">    cmd = "grep -E \"^[1-9 \\t].*%s[ \\t]*#Gauss.* IP Hosts Mapping$\" " \</span><br><span class="line">          "/etc/hosts | grep -E \" %s \"" % (hostname, hostname)</span><br><span class="line">    (status, output) = subprocess.getstatusoutput(cmd)</span><br><span class="line">    if (status == 0 and output != ""):</span><br><span class="line">        hostIp = output.strip().split(' ')[0].strip()</span><br><span class="line">        return hostIp</span><br><span class="line"></span><br><span class="line">    # get local host by os function</span><br><span class="line">    addr_info = socket.getaddrinfo(hostname, None)</span><br><span class="line">    for info in addr_info:</span><br><span class="line">        # Extract IPv4 or IPv6 addresses from address information</span><br><span class="line">        hostIp = info[NetUtil.ADDRESS_FAMILY_INDEX][NetUtil.IP_ADDRESS_INDEX]</span><br><span class="line">    # due to two loopback address in ubuntu, 127.0.1.1 are choosed by hostname.</span><br><span class="line">    # there is need to choose 127.0.0.1</span><br><span class="line">    distname, version, idnum = LinuxDistro.linux_distribution()</span><br><span class="line">    version = LinuxDistro.linux_distribution()[1].split('/')[0]</span><br><span class="line">    if distname in (UBUNTU, DEBIAN) and hostIp == "127.0.1.1":</span><br><span class="line">        hostIp = "127.0.0.1"</span><br><span class="line">    return hostIp</span><br></pre></td></tr></tbody></table></figure>
+<p>吔，怎么还是个staticmethod，这咋整，怎么执行嘞，还是问下万能的AI吧。</p>
+<figure class="highlight shell"><table><tbody><tr><td class="code"><pre><span class="line">在文件末尾添加 if __name__ == "__main__": 块来直接调用 DefaultValue.getIpByHostName() 方法。</span><br></pre></td></tr></tbody></table></figure>
+<p>好的，说干就干，again and again。</p>
+<figure class="highlight shell"><table><tbody><tr><td class="code"><pre><span class="line">[root@sss003 ~]# PYTHONPATH=/opt/openGauss/script/ python3 /opt/openGauss/script/gspylib/common/Common.py</span><br><span class="line"><span class="meta prompt_">&gt; </span><span class="language-bash">/opt/openGauss/script/gspylib/common/Common.py(720)getIpByHostName()</span></span><br><span class="line"><span class="meta prompt_">-&gt; </span><span class="language-bash">hostname = socket.gethostname()</span></span><br><span class="line">(Pdb) p hostname</span><br><span class="line">*** NameError: name 'hostname' is not defined</span><br><span class="line">(Pdb) n</span><br><span class="line"><span class="meta prompt_">&gt; </span><span class="language-bash">/opt/openGauss/script/gspylib/common/Common.py(723)getIpByHostName()</span></span><br><span class="line"><span class="meta prompt_">-&gt; </span><span class="language-bash">cmd = <span class="string">"grep -E \"^[1-9 \\t].*%s[ \\t]*#Gauss.* IP Hosts Mapping$\" "</span> \</span></span><br><span class="line"><span class="language-bash">(Pdb) p hostname</span></span><br><span class="line">'sss003'</span><br><span class="line">(Pdb) n</span><br><span class="line"><span class="meta prompt_">&gt; </span><span class="language-bash">/opt/openGauss/script/gspylib/common/Common.py(724)getIpByHostName()</span></span><br><span class="line"><span class="meta prompt_">-&gt; </span><span class="language-bash"><span class="string">"/etc/hosts | grep -E \" %s \""</span> % (hostname, hostname)</span></span><br><span class="line">(Pdb) n</span><br><span class="line"><span class="meta prompt_">&gt; </span><span class="language-bash">/opt/openGauss/script/gspylib/common/Common.py(723)getIpByHostName()</span></span><br><span class="line"><span class="meta prompt_">-&gt; </span><span class="language-bash">cmd = <span class="string">"grep -E \"^[1-9 \\t].*%s[ \\t]*#Gauss.* IP Hosts Mapping$\" "</span> \</span></span><br><span class="line"><span class="language-bash">(Pdb) n</span></span><br><span class="line"><span class="meta prompt_">&gt; </span><span class="language-bash">/opt/openGauss/script/gspylib/common/Common.py(725)getIpByHostName()</span></span><br><span class="line"><span class="meta prompt_">-&gt; </span><span class="language-bash">(status, output) = subprocess.getstatusoutput(cmd)</span></span><br><span class="line">(Pdb) n</span><br><span class="line"><span class="meta prompt_">&gt; </span><span class="language-bash">/opt/openGauss/script/gspylib/common/Common.py(726)getIpByHostName()</span></span><br><span class="line"><span class="meta prompt_">-&gt; </span><span class="language-bash"><span class="keyword">if</span> (status == 0 and output != <span class="string">""</span>):</span></span><br><span class="line">(Pdb) p status</span><br><span class="line">1</span><br><span class="line">(Pdb) n</span><br><span class="line"><span class="meta prompt_">&gt; </span><span class="language-bash">/opt/openGauss/script/gspylib/common/Common.py(731)getIpByHostName()</span></span><br><span class="line"><span class="meta prompt_">-&gt; </span><span class="language-bash">addr_info = socket.getaddrinfo(hostname, None)</span></span><br><span class="line">(Pdb) n</span><br><span class="line"><span class="meta prompt_">&gt; </span><span class="language-bash">/opt/openGauss/script/gspylib/common/Common.py(732)getIpByHostName()</span></span><br><span class="line"><span class="meta prompt_">-&gt; </span><span class="language-bash"><span class="keyword">for</span> info <span class="keyword">in</span> addr_info:</span></span><br><span class="line">(Pdb) p addr_info</span><br><span class="line">[(&lt;AddressFamily.AF_INET: 2&gt;, &lt;SocketKind.SOCK_STREAM: 1&gt;, 6, '', ('10.125.8.133', 0)), (&lt;AddressFamily.AF_INET: 2&gt;, &lt;SocketKind.SOCK_DGRAM: 2&gt;, 17, '', ('10.125.8.133', 0)), (&lt;AddressFamily.AF_INET: 2&gt;, &lt;SocketKind.SOCK_RAW: 3&gt;, 0, '', ('10.125.8.133', 0)), (&lt;AddressFamily.AF_INET6: 10&gt;, &lt;SocketKind.SOCK_STREAM: 1&gt;, 6, '', ('fe80::308:ee7:aab3:7a19', 0, 0, 0)), (&lt;AddressFamily.AF_INET6: 10&gt;, &lt;SocketKind.SOCK_DGRAM: 2&gt;, 17, '', ('fe80::308:ee7:aab3:7a19', 0, 0, 0)), (&lt;AddressFamily.AF_INET6: 10&gt;, &lt;SocketKind.SOCK_RAW: 3&gt;, 0, '', ('fe80::308:ee7:aab3:7a19', 0, 0, 0)), (&lt;AddressFamily.AF_INET6: 10&gt;, &lt;SocketKind.SOCK_STREAM: 1&gt;, 6, '', ('fe80::17c1:5060:87e8:8ea9', 0, 0, 0)), (&lt;AddressFamily.AF_INET6: 10&gt;, &lt;SocketKind.SOCK_DGRAM: 2&gt;, 17, '', ('fe80::17c1:5060:87e8:8ea9', 0, 0, 0)), (&lt;AddressFamily.AF_INET6: 10&gt;, &lt;SocketKind.SOCK_RAW: 3&gt;, 0, '', ('fe80::17c1:5060:87e8:8ea9', 0, 0, 0)), (&lt;AddressFamily.AF_INET6: 10&gt;, &lt;SocketKind.SOCK_STREAM: 1&gt;, 6, '', ('fe80::4417:bdb2:313c:5971', 0, 0, 0)), (&lt;AddressFamily.AF_INET6: 10&gt;, &lt;SocketKind.SOCK_DGRAM: 2&gt;, 17, '', ('fe80::4417:bdb2:313c:5971', 0, 0, 0)), (&lt;AddressFamily.AF_INET6: 10&gt;, &lt;SocketKind.SOCK_RAW: 3&gt;, 0, '', ('fe80::4417:bdb2:313c:5971', 0, 0, 0))]</span><br><span class="line">(Pdb) n</span><br><span class="line"><span class="meta prompt_">&gt; </span><span class="language-bash">/opt/openGauss/script/gspylib/common/Common.py(734)getIpByHostName()</span></span><br><span class="line"><span class="meta prompt_">-&gt; </span><span class="language-bash">hostIp = info[NetUtil.ADDRESS_FAMILY_INDEX][NetUtil.IP_ADDRESS_INDEX]</span></span><br><span class="line">(Pdb) </span><br></pre></td></tr></tbody></table></figure>
+<p>看到这里，再回头看看代码，释然了，感觉没啥毛病哇，不过是查了所有IP，遍历之后，把最后一个IP当做返回值传给了CheckNetWorkBonding，那么，他为啥要报错呢？</p>
+<p>唉呀，好烦，回头再去找LocalCheckOS的麻烦。</p>
+<figure class="highlight shell"><table><tbody><tr><td class="code"><pre><span class="line">[root@sss003 ~]# python3 '/opt/openGauss/script/local/LocalCheckOS.py' -t Check_Network_Bond_Mode -X '/opt/openGauss/cluster_config.xml' -l '/var/log/vdi/gaussdb/omm/om/gs_local.log'</span><br><span class="line"><span class="meta prompt_">&gt; </span><span class="language-bash">/opt/openGauss/script/local/LocalCheckOS.py(813)CheckNetWorkBonding()</span></span><br><span class="line"><span class="meta prompt_">-&gt; </span><span class="language-bash">networkCardNum = NetUtil.getNICNum(serviceIP)</span></span><br><span class="line">(Pdb) n</span><br><span class="line">Exception: [GAUSS-50604] : Failed to obtain network interface card of backIp(fe80::4417:bdb2:313c:5971). Error: </span><br><span class="line">[GAUSS-50604] : Failed to obtain network interface card of backIp(fe80::4417:bdb2:313c:5971).</span><br><span class="line"></span><br><span class="line">...</span><br><span class="line">from base_utils.os.net_util import NetUtil</span><br></pre></td></tr></tbody></table></figure>
+<p>奥，这又到了NetUtil.getNICNum，继续，和Common.py一个待遇。</p>
+<figure class="highlight shell"><table><tbody><tr><td class="code"><pre><span class="line"><span class="meta prompt_"># </span><span class="language-bash">在 net_util.py 文件的末尾添加以下代码</span></span><br><span class="line">if __name__ == "__main__":</span><br><span class="line">    # 这里假设 getNICNum 方法需要一个 IP 地址作为参数</span><br><span class="line">    ip_address = "fe80::4417:bdb2:313c:5971"  # 替换为你要查询的IP地址</span><br><span class="line">    nic_num = NetUtil.getNICNum(ip_address)</span><br><span class="line">    print(f"The NIC number for IP {ip_address} is {nic_num}")</span><br></pre></td></tr></tbody></table></figure>
+
+<p>再跑一下NetUtil</p>
+<figure class="highlight shell"><table><tbody><tr><td class="code"><pre><span class="line">[root@sss003 ~]# PYTHONPATH=/opt/openGauss/script/ python3 /opt/openGauss/script/base_utils/os/net_util.py</span><br><span class="line"><span class="meta prompt_">&gt; </span><span class="language-bash">/opt/openGauss/script/base_utils/os/net_util.py(552)getNICNum()</span></span><br><span class="line"><span class="meta prompt_">-&gt; </span><span class="language-bash">net_work_num = <span class="string">""</span></span></span><br><span class="line">(Pdb) n</span><br><span class="line"><span class="meta prompt_">&gt; </span><span class="language-bash">/opt/openGauss/script/base_utils/os/net_util.py(553)getNICNum()</span></span><br><span class="line"><span class="meta prompt_">-&gt; </span><span class="language-bash">net_work_info = psutil.net_if_addrs()</span></span><br><span class="line">(Pdb) n</span><br><span class="line"><span class="meta prompt_">&gt; </span><span class="language-bash">/opt/openGauss/script/base_utils/os/net_util.py(554)getNICNum()</span></span><br><span class="line"><span class="meta prompt_">-&gt; </span><span class="language-bash"><span class="keyword">for</span> nic_num <span class="keyword">in</span> list(net_work_info.keys()):</span></span><br><span class="line">(Pdb) p net_work_info</span><br><span class="line">{'lo': [snicaddr(family=&lt;AddressFamily.AF_INET: 2&gt;, address='127.0.0.1', netmask='255.0.0.0', broadcast=None, ptp=None), snicaddr(family=&lt;AddressFamily.AF_INET6: 10&gt;, address='::1', netmask='ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff', broadcast=None, ptp=None), snicaddr(family=&lt;AddressFamily.AF_PACKET: 17&gt;, address='00:00:00:00:00:00', netmask=None, broadcast=None, ptp=None)], 'ens7': [snicaddr(family=&lt;AddressFamily.AF_INET: 2&gt;, address='10.125.8.133', netmask='255.255.252.0', broadcast='10.125.11.255', ptp=None), snicaddr(family=&lt;AddressFamily.AF_INET6: 10&gt;, address='fe80::17c1:5060:87e8:8ea9%ens7', netmask='ffff:ffff:ffff:ffff::', broadcast=None, ptp=None), snicaddr(family=&lt;AddressFamily.AF_INET6: 10&gt;, address='fe80::4417:bdb2:313c:5971%ens7', netmask='ffff:ffff:ffff:ffff::', broadcast=None, ptp=None), snicaddr(family=&lt;AddressFamily.AF_INET6: 10&gt;, address='fe80::308:ee7:aab3:7a19%ens7', netmask='ffff:ffff:ffff:ffff::', broadcast=None, ptp=None), snicaddr(family=&lt;AddressFamily.AF_PACKET: 17&gt;, address='0c:da:41:1d:da:60', netmask=None, broadcast='ff:ff:ff:ff:ff:ff', ptp=None)]}</span><br></pre></td></tr></tbody></table></figure>
+<p>根据这个结果和NetUtil.getNICNum代码一对比</p>
+<figure class="highlight shell"><table><tbody><tr><td class="code"><pre><span class="line">@staticmethod</span><br><span class="line">def getNICNum(ip_address):</span><br><span class="line">    """</span><br><span class="line">    function: Obtain network interface card number by psutil module</span><br><span class="line">    input: ip_address</span><br><span class="line">    output: netWorkNum</span><br><span class="line">    """</span><br><span class="line">    try:</span><br><span class="line">        net_work_num = ""</span><br><span class="line">        net_work_info = psutil.net_if_addrs()</span><br><span class="line">        for nic_num in list(net_work_info.keys()):</span><br><span class="line">            for net_info in net_work_info[nic_num]:</span><br><span class="line">                if net_info.address == ip_address:</span><br><span class="line">                    net_work_num = nic_num</span><br><span class="line">                    break</span><br><span class="line">        if net_work_num == "":</span><br><span class="line">            raise Exception(ErrorCode.GAUSS_506["GAUSS_50604"] % ip_address)</span><br><span class="line">        return net_work_num</span><br><span class="line">    except Exception as excep:</span><br><span class="line">        raise Exception(ErrorCode.GAUSS_506["GAUSS_50604"] % ip_address +</span><br><span class="line">                        " Error: \n%s" % str(excep))</span><br></pre></td></tr></tbody></table></figure>
+
+<p>根据psutil.net_if_addrs()的结果取匹配传参进来的ip，获取网卡接口名称，但是psutil.net_if_addrs返回的结果中fe80::4417:bdb2:313c:5971是带着%ens7的，所以，无法匹配到，这个方法就报错了，而虚机带的这个ip，是模板虚机带出来的，没有实际意义，也无法去掉，那么，这个问题该怎么办呢？<br>诶，这个时候就可以再回到DefaultValue.getIpByHostName()，可以看到代码，在有几种特殊情况下，是直接使用了127.0.0.1的，那么，大胆一点，我们统统使用127.0.0.1就好了，又不是不能用.jpg<br><a target="_blank" rel="noopener" href="https://5096b28.webp.li/%E5%8F%88%E4%B8%8D%E6%98%AF%E4%B8%8D%E8%83%BD%E7%94%A8.png" title="又不是不能用" class="gallery-item" style="box-shadow: none;"> <img src="https://5096b28.webp.li/%E5%8F%88%E4%B8%8D%E6%98%AF%E4%B8%8D%E8%83%BD%E7%94%A8.png" alt="又不是不能用"></a><br>改完再跑一次，ok，问题解决。</p>
+<figure class="highlight shell"><table><tbody><tr><td class="code"><pre><span class="line">[root@sss003 ~]# python3 '/opt/openGauss/script/local/LocalCheckOS.py' -t Check_Network_Bond_Mode -X '/opt/openGauss/cluster_config.xml' -l '/var/log/vdi/gaussdb/omm/om/gs_local.log'</span><br><span class="line"><span class="meta prompt_">&gt; </span><span class="language-bash">/opt/openGauss/script/local/LocalCheckOS.py(813)CheckNetWorkBonding()</span></span><br><span class="line"><span class="meta prompt_">-&gt; </span><span class="language-bash">networkCardNum = NetUtil.getNICNum(serviceIP)</span></span><br><span class="line">(Pdb) c</span><br><span class="line"><span class="meta prompt_">&gt; </span><span class="language-bash">/opt/openGauss/script/base_utils/os/net_util.py(552)getNICNum()</span></span><br><span class="line"><span class="meta prompt_">-&gt; </span><span class="language-bash">net_work_num = <span class="string">""</span></span></span><br><span class="line">(Pdb) c</span><br><span class="line">BondMode Null</span><br></pre></td></tr></tbody></table></figure>
+
+<p>最后，为什么这个方法，在psutil.net_if_addrs()返回的结果中，fe80::4417:bdb2:313c:5971是带着%ens7的，这个无法考证，貌似是个内核方法，所以没办法从这边入手，最后也不知道getIpByHostName这个方法为什么要循环遍历，然后把最后一个IP当做返回值，不过看到602已经不是这部分代码了，彻底重写了，改从/etc/hosts里面做筛选了。</p>
+</div>
+    </div>
+
+    <div class="post-meta">
+        <i>
+        
+            <span>2025-07-10</span>
+            
+                <span>该篇文章被 宥谦</span>
+            
+            
+                <span>打上标签:
+                    
+                    
+                        <a href='/tags/openGauss/'>
+                            openGauss
+                        </a>
+                    
+                        <a href='/tags/%E6%95%B0%E6%8D%AE%E5%BA%93/'>
+                            数据库
+                        </a>
+                    
+                </span>
+             
+             
+                <span>归为分类:
+                    
+                    
+                        <a href='/categories/openGauss/'>
+                            openGauss
+                        </a>
+                    
+                </span>
+            
+        
+        </i>
+    </div>
+    <br>
+    
+    
+        
+            
+    
+            <div class="post-footer-pre-next">
+                
+                    <span>上一篇：<a href='/2026/01/20/%E5%AD%A6%E4%B9%A0%E8%BE%93%E5%87%BA-%E4%B8%80%E6%AC%A1%E5%AE%8C%E6%95%B4%E7%9A%84vibecoding%E8%AE%B0%E5%BD%95/'>学习输出：一次完整的 Vibe Coding 记录</a></span>
+                
+
+                
+                    <span class="post-footer-pre-next-last-span-right">下一篇：<a href="/2025/04/08/%E4%B8%89%E9%97%A8%E5%B3%A1%E6%B8%B8%E8%AE%B0%E6%B5%81%E6%B0%B4%E8%B4%A6/">三门峡游记流水账</a>
+                    </span>
+                
+            </div>
+    
+        
+    
+
+    
+        
+    <div class="comments-container">
+    <div id="comment-anchor"></div>
+    <div class="comment-area-title">
+         
+    </div>
+    
+        
+
+    <div id="waline"></div>
+    <script type="module"  >
+        import { init } from 'https://npm.elemecdn.com/hexo-theme-a4@latest/source/js/waline.mjs'; 
+        function loadWaline() {
+            init({
+                el: '#waline',
+                serverURL: 'https://comment.919497.xyz/',
+                lang: 'zh-CN',
+                dark: 'body[class~="dark-mode"]',
+                requiredMeta: ['nick','mail'], // cannot customize by theme config, change it yourself
+                search: false, // 禁止表情包搜索
+                reaction: false, // 对文章打分
+                pageview: false, // 浏览量统计
+                comment: false, // 评论数统计
+
+                locale: {
+                    placeholder: '请指正。', 
+                    sofa: ''
+                },
+            });
+            
+        }
+        window.addEventListener('DOMContentLoaded', loadWaline);
+    </script>
+
+
+
+    
+    
+    
+    </div>
+
+
+     
+</div>
+
+
+
+                                      
+                    
+                    
+                    <div class="footer">
+    
+        <span> 
+            © 1949-2025 China 
+
+            
+                
+
+            
+                
+                    / <a href="/friends/"> 友链 </a>
+                
+
+            
+                
+                    / <a href="/contact/"> 联系 </a>
+                
+
+            
+        </span>
+       
+    
+</div>
+
+
+
+<!--这是指一条线往下的内容-->
+<div class="footer-last">
+    
+            <span>🧠欲望源于懒惰的失衡🧠</span>
+            
+                <span class="footer-last-span-right"><i>本站由<a target="_blank" rel="noopener" href="https://hexo.io/zh-cn/index.html">Hexo</a>驱动｜使用<a target="_blank" rel="noopener" href="https://github.com/HiNinoJay/hexo-theme-A4">Hexo-theme-A4</a>主题</i></span>
+            
+    
+</div>
+
+
+    
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.0/jquery.min.js"></script>
+
+    <!--目录-->
+    
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.7.2/jquery.min.js" type="text/javascript" ></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js" type="text/javascript" ></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.tocify/1.9.0/javascripts/jquery.tocify.min.js" type="text/javascript" ></script>
+        
+<script src="/js/toc.js"></script>
+
+    
+
+    
+<script src="/js/randomHeaderContent.js"></script>
+
+    <!--回到顶部按钮-->
+    
+        
+<script src="/js/returnToTop.js"></script>
+
+    
+
+    
+        
+<script src="/js/returnToLastPage.js"></script>
+
+    
+
+
+
+
+
+<script src="/js/lightgallery/lightgallery.umd.min.js"></script>
+
+
+
+<script src="/js/lightgallery/plugins/lg-thumbnail.umd.min.js"></script>
+
+
+
+<script src="/js/lightgallery/plugins/lg-fullscreen.umd.min.js"></script>
+
+
+<script src="/js/lightgallery/plugins/lg-autoplay.umd.min.js"></script>
+
+
+<script src="/js/lightgallery/plugins/lg-zoom.umd.min.js"></script>
+
+
+<script src="/js/lightgallery/plugins/lg-rotate.umd.min.js"></script>
+
+
+<script src="/js/lightgallery/plugins/lg-paper.umd.min.js"></script>
+
+
+
+
+<script type="text/javascript">
+     
+    if (typeof lightGallery !== "undefined") {
+        var options1 = {
+            selector: '.gallery-item',
+            plugins: [lgThumbnail, lgFullscreen, lgAutoplay, lgZoom, lgRotate, lgPager], // 启用插件
+            thumbnail: true,          // 显示缩略图
+            zoom: true,               // 启用缩放功
+            rotate: true,             // 启用旋转功能能
+            autoplay: true,        // 启用自动播放功能
+            fullScreen: true,      // 启用全屏功能
+            pager: false, //页码,
+            zoomFromOrigin: true,   // 从原始位置缩放
+            actualSize: true,       // 启用查看实际大小的功能
+            enableZoomAfter: 300,    // 延迟缩放，确保图片加载完成后可缩放
+        };
+        lightGallery(document.getElementsByClassName('.article-gallery')[0], options1); // 修复选择器
+    }
+    
+</script>
+
+
+    <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script> 
+
+                </div>
+            
+            
+                <!-- 回到顶部的按钮-->  
+                <div class="progress-wrap shadow-drop-2-bottom">
+                    <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+                        <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98"/>
+                    </svg>
+                </div>
+            
+            
+                <!-- 返回的按钮-->  
+                <div class="return-to-last-progress-wrap shadow-drop-2-bottom">
+                    <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+                        <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98"/>
+                    </svg>
+                </div>
+            
+    </body>
+</html>
+<script src="/js/emojiHandler.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    wrapEmojis('.paper');
+  });
+</script>

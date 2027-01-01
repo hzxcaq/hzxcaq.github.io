@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    
+    <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport" />
+    <meta name="description" content="openGauss基础操作-单机扩容并安装CM组件" />
+    <meta name="hexo-theme-A4" content="v2.0.0" />
+    <link rel="alternate icon" type="image/webp" href="https://5096b28.webp.li/favicon.jpeg">
+    <title>宥谦 | 欢迎来到我的博客，希望你在这里能有收获</title>
+
+    
+        
+<link rel="stylesheet" href="/css/highlight/style1.css">
+
+        
+<link rel="stylesheet" href="/css/reset.css">
+
+        
+<link rel="stylesheet" href="/css/markdown.css">
+
+        
+<link rel="stylesheet" href="/css/fonts.css">
+ 
+         <!--注意：首页既不是post也不是page-->
+        
+            
+<link rel="stylesheet" href="/css/waline.css">
+
+        
+        
+        
+<link rel="stylesheet" href="/css/ui.css">
+ 
+        
+<link rel="stylesheet" href="/css/style.css">
+
+
+        
+            <!--返回顶部css-->
+            
+<link rel="stylesheet" href="/css/returnToTop.css">
+
+            
+<link rel="stylesheet" href="/css/unicons.css">
+
+        
+        
+            <!--目录-->
+            
+<link rel="stylesheet" href="/css/toc.css">
+
+        
+    
+
+    
+        
+<link rel="stylesheet" href="/css/returnToLastPage.css">
+
+    
+    
+   
+<link rel="stylesheet" href="/css/lightgallery-bundle.min.css">
+
+
+   
+        
+<link rel="stylesheet" href="/css/custom.css">
+
+    
+
+<meta name="generator" content="Hexo 8.1.1">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/atom.xml" title="宥谦" type="application/atom+xml">
+</head>
+    
+    
+        <style>
+            .index-main{
+                max-width:  1200px;
+            }
+        </style>
+
+    
+    
+
+
+
+    
+        <style>
+            .paper-main{
+                max-width:  1200px;
+            }
+        </style>
+
+    
+    
+
+
+
+
+    <style>
+        .archive-main a:hover {
+            text-decoration: none; 
+        }
+    </style>
+
+    
+    
+    <style>
+        body {
+            background-image: url(https://5096b28.webp.li/未来城市1.png);
+            background-attachment: fixed;  /* 背景固定，不随页面滚动 */
+            background-repeat: no-repeat;  /* 防止背景图片重复 */
+            background-size: cover;       /* 背景自适应大小，覆盖整个背景 */
+            background-position: center;   /* 背景居中显示 */
+        }
+        .paper {
+            background-image: url(https://5096b28.webp.li/未来城市1.png);
+            background-attachment: fixed;  /* 背景固定，不随页面滚动 */
+            background-repeat: no-repeat;  /* 防止背景图片重复 */
+            background-size: cover;       /* 背景自适应大小，覆盖整个背景 */
+            background-position: center;   /* 背景居中显示 */
+        }  
+    </style>
+
+
+    
+    <body>
+        <script src="/js/darkmode-js.min.js"></script>
+        
+        <script>
+            const options = {
+                bottom: '40px', // default: '32px'
+                right: 'unset', // default: '32px'
+                left: '42px', // default: 'unset'
+                time: '0.3s', // default: '0.3s'
+                mixColor: '#fff', // default: '#fff'
+                backgroundColor: ' #e4e4e4 ',  // default: '#fff'
+                buttonColorDark: '#100f2c',  // default: '#100f2c'
+                buttonColorLight: '#fff', // default: '#fff'
+                saveInCookies: true, // default: true,
+                label: '🌓', // default: ''
+                autoMatchOsTheme: true // default: true
+            }
+            const darkmode = new Darkmode(options);
+            darkmode.showWidget();
+        </script>
+        
+        
+            <div class="left-toc-container">
+                <nav id="toc" class="bs-docs-sidebar"></nav>
+            </div>
+        
+        <div class="paper">
+            
+            
+            
+            
+                <div class="shadow-drop-2-bottom paper-main">
+                    
+
+
+<div class="header">
+    <div class="header-container">
+        <style>
+            .header-img {
+                width: 56px;
+                height: auto;
+                object-fit: cover; /* 保持图片比例 */
+                transition: transform 0.3s ease-in-out; 
+                border-radius: 0; 
+            }
+            
+        </style>
+        <img 
+            alt="^-^" 
+            cache-control="max-age=86400" 
+            class="header-img" 
+            src="https://5096b28.webp.li/favicon.jpeg" 
+        />
+        <div class="header-content">
+            <a class="logo" href="/">宥谦</a> 
+            <span class="description">记录数据库运维、Linux、家庭网络与开发实战的个人技术博客</span> 
+        </div>
+    </div>
+    
+   
+    <ul class="nav">
+        
+            
+                <li><a href="/">⛅首页</a></li>
+            
+        
+            
+                <li><a href="/list/">📃文章</a></li>
+            
+        
+            
+                <li><a href="/about/">ℹ️关于</a></li>
+            
+        
+            
+                <li><a href="/tags/">📌标签</a></li>
+            
+        
+            
+                <li><a href="/categories/">🔖分类</a></li>
+            
+        
+            
+                <li><a href="/note/">📔笔记</a></li>
+            
+        
+            
+                <li><a href="/navigation/">🗺导航</a></li>
+            
+        
+    </ul>
+</div> 
+        
+                    
+                    
+
+                    
+                    
+                    
+                    <!--说明是文章post页面-->
+                    
+                        <div class="post-main">
+    
+
+    
+        
+            
+                <div class="post-main-title" style="text-align: center;">
+                    openGauss基础操作-单机扩容并安装CM组件
+                </div>
+            
+        
+      
+    
+
+    
+
+        
+            <div class="post-head-meta-center">
+        
+                
+                    <span>最近更新：2024-12-20</span> 
+                
+                
+                    
+                        &nbsp; | &nbsp;
+                    
+                     <span>字数总计：3.1k</span>
+                
+                
+                    
+                        &nbsp; | &nbsp;
+                    
+                    <span>阅读估时：16分钟</span>
+                
+                
+                    
+                        &nbsp; | &nbsp;
+                    
+                    <span id="busuanzi_container_page_pv">
+                        阅读量：<span id="busuanzi_value_page_pv"></span>次
+                    </span>
+                
+            </div>
+    
+
+    <div class="post-md">
+        
+            
+                <ol class="post-toc"><li class="post-toc-item post-toc-level-1"><a class="post-toc-link" href="#%E4%B8%80-%E5%89%8D%E7%BD%AE%E6%9D%A1%E4%BB%B6"><span class="post-toc-text">一.前置条件</span></a></li><li class="post-toc-item post-toc-level-1"><a class="post-toc-link" href="#%E4%BA%8C-%E6%89%A9%E5%AE%B9%E6%93%8D%E4%BD%9C"><span class="post-toc-text">二.扩容操作</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#1-%E5%88%9B%E5%BB%BA%E4%B8%A4%E5%8F%B0%E6%9C%BA%E5%99%A8%E5%85%8D%E5%AF%86"><span class="post-toc-text">1.创建两台机器免密</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#2-%E7%BC%96%E8%BE%91%E9%9B%86%E7%BE%A4%E9%85%8D%E7%BD%AExml%E6%96%87%E4%BB%B6-4"><span class="post-toc-text">2.编辑集群配置xml文件 ^4</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#3-%E6%89%A7%E8%A1%8C%E6%89%A9%E5%AE%B9%E5%91%BD%E4%BB%A4"><span class="post-toc-text">3.执行扩容命令</span></a></li></ol></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#4-%E7%BC%96%E8%BE%91%E5%90%ABCM%E9%85%8D%E7%BD%AE%E4%BF%A1%E6%81%AF%E7%9A%84%E9%9B%86%E7%BE%A4%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6"><span class="post-toc-text">4.编辑含CM配置信息的集群配置文件</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#5-%E6%89%A7%E8%A1%8CCM%E7%BB%84%E4%BB%B6%E5%AE%89%E8%A3%85"><span class="post-toc-text">5.执行CM组件安装</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#6-%E8%AE%BE%E7%BD%AE%E6%95%85%E9%9A%9C%E8%87%AA%E5%8A%A8%E5%88%87%E6%8D%A2"><span class="post-toc-text">6.设置故障自动切换</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#7-%E8%AE%BE%E7%BD%AE%E8%99%9AIP"><span class="post-toc-text">7.设置虚IP</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#8-%E5%88%9B%E5%BB%BAomm%E7%94%A8%E6%88%B7%E4%BF%9D%E6%8C%81%E5%85%8D%E5%AF%86%E5%AE%9A%E6%97%B6%E4%BB%BB%E5%8A%A1-5"><span class="post-toc-text">8.创建omm用户保持免密定时任务[^5]</span></a></li></ol></li></ol>
+            
+        
+        <div class=".article-gallery"><h1 id="一-前置条件"><a href="#一-前置条件" class="headerlink" title="一.前置条件"></a>一.前置条件</h1><p>首先搭建好两个单机环境用来扩容，本次操作是将单机扩容为一主一备集群，并安装CM组件来使用虚IP访问。[^1]</p>
+<figure class="highlight bash"><table><tbody><tr><td class="code"><pre><span class="line">10.125.9.45 gauss1</span><br><span class="line">10.125.10.75 gauss2</span><br></pre></td></tr></tbody></table></figure>
+
+<p>gauss1数据库状态</p>
+<figure class="highlight bash"><table><tbody><tr><td class="code"><pre><span class="line">[root@gauss1 ~]# su - omm -c <span class="string">"gs_om -t status --detail"</span></span><br><span class="line">[   Cluster State   ]</span><br><span class="line"></span><br><span class="line">cluster_state   : Normal</span><br><span class="line">redistributing  : No</span><br><span class="line">current_az      : AZ_ALL</span><br><span class="line"></span><br><span class="line">[  Datanode State   ]</span><br><span class="line"></span><br><span class="line">    node  node_ip         port      instance                         state</span><br><span class="line">------------------------------------------------------------------------------------------</span><br><span class="line">1  gauss1 10.125.9.45     15400      6001 /usr/bin/gaussdb/data/dn   P Primary Normal</span><br></pre></td></tr></tbody></table></figure>
+
+<p>gauss2数据库状态[^2]</p>
+<figure class="highlight bash"><table><tbody><tr><td class="code"><pre><span class="line">[root@gauss2 ~]# su - omm -c <span class="string">"gs_om -t status --detail"</span></span><br><span class="line">[   Cluster State   ]</span><br><span class="line"></span><br><span class="line">cluster_state   : Normal</span><br><span class="line">redistributing  : No</span><br><span class="line">current_az      : AZ_ALL</span><br><span class="line"></span><br><span class="line">[  Datanode State   ]</span><br><span class="line"></span><br><span class="line">    node  node_ip         port      instance                         state</span><br><span class="line">------------------------------------------------------------------------------------------</span><br><span class="line">1  gauss2 10.125.10.75    15400      6001 /usr/bin/gaussdb/data/dn   P Primary Normal</span><br><span class="line">[root@gauss2 ~]# su - omm -c <span class="string">"gaussdb -V"</span></span><br><span class="line">gaussdb (openGauss 5.0.0 build 331ae190) compiled at 2024-08-23 14:39:45 commit 0 last mr</span><br></pre></td></tr></tbody></table></figure>
+<h1 id="二-扩容操作"><a href="#二-扩容操作" class="headerlink" title="二.扩容操作"></a>二.扩容操作</h1><h2 id="1-创建两台机器免密"><a href="#1-创建两台机器免密" class="headerlink" title="1.创建两台机器免密"></a>1.创建两台机器免密</h2><p>使用openGauss提供的gs_sshexkey工具来建立。[^3]在gauss1上创建/home/omm/ip.txt,在里面写入两台虚机IP,供gs_sshexkey工具使用。</p>
+<ul>
+<li>为root用户创建免密，Cloud@1234为虚机密码，可以交互输入，也可以这样免交互</li>
+</ul>
+<figure class="highlight bash"><table><tbody><tr><td class="code"><pre><span class="line">[root@gauss1 ~]# /opt/openGauss/script/gs_sshexkey -f /home/omm/ip.txt  &lt;&lt;&lt;<span class="string">Cloud@1234</span></span><br><span class="line"><span class="string">Checking network information.</span></span><br><span class="line"><span class="string">All nodes in the network are Normal.</span></span><br><span class="line"><span class="string">Successfully checked network information.</span></span><br><span class="line"><span class="string">Creating SSH trust.</span></span><br><span class="line"><span class="string">Creating the local key file.</span></span><br><span class="line"><span class="string">Successfully created the local key files.</span></span><br><span class="line"><span class="string">Appending local ID to authorized_keys.</span></span><br><span class="line"><span class="string">Successfully appended local ID to authorized_keys.</span></span><br><span class="line"><span class="string">Updating the known_hosts file.</span></span><br><span class="line"><span class="string">Successfully updated the known_hosts file.</span></span><br><span class="line"><span class="string">Appending authorized_key on the remote node.</span></span><br><span class="line"><span class="string">Successfully appended authorized_key on all remote node.</span></span><br><span class="line"><span class="string">Checking common authentication file content.</span></span><br><span class="line"><span class="string">Successfully checked common authentication content.</span></span><br><span class="line"><span class="string">Distributing SSH trust file to all node.</span></span><br><span class="line"><span class="string">Distributing trust keys file to all node successfully.</span></span><br><span class="line"><span class="string">Successfully distributed SSH trust file to all node.</span></span><br><span class="line"><span class="string">Verifying SSH trust on all hosts.</span></span><br><span class="line"><span class="string">Successfully verified SSH trust on all hosts.</span></span><br><span class="line"><span class="string">Successfully created SSH trust.</span></span><br></pre></td></tr></tbody></table></figure>
+
+<ul>
+<li>为omm用户创建免密，同上</li>
+</ul>
+<figure class="highlight bash"><table><tbody><tr><td class="code"><pre><span class="line">[root@gauss1 .ssh]# su - omm -c <span class="string">"/opt/openGauss/script/gs_sshexkey -f /home/omm/ip.txt  &lt;&lt;&lt;Cloud@1234"</span></span><br><span class="line">Checking network information.</span><br><span class="line">All nodes <span class="keyword">in</span> the network are Normal.</span><br><span class="line">Successfully checked network information.</span><br><span class="line">Creating SSH trust.</span><br><span class="line">Creating the <span class="built_in">local</span> key file.</span><br><span class="line">Successfully created the <span class="built_in">local</span> key files.</span><br><span class="line">Appending <span class="built_in">local</span> ID to authorized_keys.</span><br><span class="line">Successfully appended <span class="built_in">local</span> ID to authorized_keys.</span><br><span class="line">Updating the known_hosts file.</span><br><span class="line">Successfully updated the known_hosts file.</span><br><span class="line">Appending authorized_key on the remote node.</span><br><span class="line">Successfully appended authorized_key on all remote node.</span><br><span class="line">Checking common authentication file content.</span><br><span class="line">Successfully checked common authentication content.</span><br><span class="line">Distributing SSH trust file to all node.</span><br><span class="line">Distributing trust keys file to all node successfully.</span><br><span class="line">Successfully distributed SSH trust file to all node.</span><br><span class="line">Verifying SSH trust on all hosts.</span><br><span class="line">Successfully verified SSH trust on all hosts.</span><br><span class="line">Successfully created SSH trust.</span><br></pre></td></tr></tbody></table></figure>
+<h2 id="2-编辑集群配置xml文件-4"><a href="#2-编辑集群配置xml文件-4" class="headerlink" title="2.编辑集群配置xml文件 ^4"></a>2.编辑集群配置xml文件 <a href="gs_expansion%E5%B7%A5%E5%85%B7%E4%BB%85%E6%94%AF%E6%8C%81%E6%89%A9%E5%AE%B9%E6%96%B0%E8%8A%82%E7%82%B9%EF%BC%8C%E6%97%A0%E6%B3%95%E7%9B%B4%E6%8E%A5%E5%AE%89%E8%A3%85CM%E5%B7%A5%E5%85%B7%EF%BC%8C%E6%89%80%E4%BB%A5%E5%BD%93%E5%89%8D%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6%E4%B8%8D%E8%83%BD%E5%8C%85%E5%90%ABCM%E4%BF%A1%E6%81%AF%E3%80%82">^4</a></h2><figure class="highlight bash"><table><tbody><tr><td class="code"><pre><span class="line">[root@gauss1 ~]# <span class="built_in">cat</span> /home/omm/cluster_config.xml</span><br><span class="line">&lt;?xml version=<span class="string">"1.0"</span> encoding=<span class="string">"UTF-8"</span>?&gt;</span><br><span class="line">&lt;ROOT&gt;</span><br><span class="line">    &lt;!-- openGauss整体信息 --&gt;</span><br><span class="line">    &lt;CLUSTER&gt;</span><br><span class="line">        &lt;PARAM name=<span class="string">"clusterName"</span> value=<span class="string">"opengauss_cluster"</span> /&gt;</span><br><span class="line">        &lt;PARAM name=<span class="string">"nodeNames"</span> value=<span class="string">"gauss1,gauss2"</span> /&gt;</span><br><span class="line">        &lt;PARAM name=<span class="string">"gaussdbAppPath"</span> value=<span class="string">"/usr/bin/gaussdb/app"</span> /&gt;</span><br><span class="line">        &lt;PARAM name=<span class="string">"gaussdbLogPath"</span> value=<span class="string">"/var/log/vdi/gaussdb"</span> /&gt;</span><br><span class="line">        &lt;PARAM name=<span class="string">"tmpMppdbPath"</span> value=<span class="string">"/usr/bin/gaussdb/tmp"</span>/&gt;</span><br><span class="line">        &lt;PARAM name=<span class="string">"gaussdbToolPath"</span> value=<span class="string">"/usr/bin/gaussdb/om"</span> /&gt;</span><br><span class="line">        &lt;PARAM name=<span class="string">"corePath"</span> value=<span class="string">"/usr/bin/gaussdb/corefile"</span>/&gt;</span><br><span class="line">        &lt;PARAM name=<span class="string">"backIp1s"</span> value=<span class="string">"10.125.9.45,10.125.10.75"</span>/&gt;</span><br><span class="line">        &lt;PARAM name=<span class="string">"clusterType"</span> value=<span class="string">"single-inst"</span>/&gt;</span><br><span class="line">    &lt;/CLUSTER&gt;</span><br><span class="line">    &lt;DEVICELIST&gt;</span><br><span class="line">        &lt;!-- 节点1上的部署信息 --&gt;</span><br><span class="line">        &lt;DEVICE sn=<span class="string">"gauss1"</span>&gt;</span><br><span class="line">            &lt;PARAM name=<span class="string">"name"</span> value=<span class="string">"gauss1"</span>/&gt;</span><br><span class="line">            &lt;PARAM name=<span class="string">"azName"</span> value=<span class="string">"AZ1"</span>/&gt;</span><br><span class="line">            &lt;PARAM name=<span class="string">"azPriority"</span> value=<span class="string">"1"</span>/&gt;</span><br><span class="line">            &lt;!-- 节点1的IP，如果服务器只有一个网卡可用，将backIP1和sshIP1配置成同一个IP --&gt;</span><br><span class="line">            &lt;PARAM name=<span class="string">"backIp1"</span> value=<span class="string">"10.125.9.45"</span>/&gt;</span><br><span class="line">            &lt;PARAM name=<span class="string">"sshIp1"</span> value=<span class="string">"10.125.9.45"</span>/&gt;</span><br><span class="line">            &lt;!--dn--&gt;</span><br><span class="line">            &lt;PARAM name=<span class="string">"dataNum"</span> value=<span class="string">"1"</span>/&gt;</span><br><span class="line">            &lt;PARAM name=<span class="string">"dataPortBase"</span> value=<span class="string">"15400"</span>/&gt;</span><br><span class="line">            &lt;PARAM name=<span class="string">"dataNode1"</span> value=<span class="string">"/usr/bin/gaussdb/data/dn,gauss2,/usr/bin/gaussdb/data/dn"</span>/&gt;</span><br><span class="line">            &lt;PARAM name=<span class="string">"dataNode1_syncNum"</span> value=<span class="string">"1"</span>/&gt;</span><br><span class="line"></span><br><span class="line">        &lt;/DEVICE&gt;</span><br><span class="line"></span><br><span class="line">        &lt;!-- 节点2上的节点部署信息，其中“name”的值配置为主机名称 --&gt;</span><br><span class="line">        &lt;DEVICE sn=<span class="string">"gauss2"</span>&gt;</span><br><span class="line">            &lt;!-- 节点2的主机名称 --&gt;</span><br><span class="line">            &lt;PARAM name=<span class="string">"name"</span> value=<span class="string">"gauss2"</span>/&gt;</span><br><span class="line">            &lt;!-- 节点2所在的AZ及AZ优先级 --&gt;</span><br><span class="line">            &lt;PARAM name=<span class="string">"azName"</span> value=<span class="string">"AZ1"</span>/&gt;</span><br><span class="line">            &lt;PARAM name=<span class="string">"azPriority"</span> value=<span class="string">"1"</span>/&gt;</span><br><span class="line">            &lt;!-- 节点2的IP，如果服务器只有一个网卡可用，将backIP1和sshIP1配置成同一个IP --&gt;</span><br><span class="line">            &lt;PARAM name=<span class="string">"backIp1"</span> value=<span class="string">"10.125.10.75"</span>/&gt;</span><br><span class="line">            &lt;PARAM name=<span class="string">"sshIp1"</span> value=<span class="string">"10.125.10.75"</span>/&gt;</span><br><span class="line">        &lt;/DEVICE&gt;</span><br><span class="line">    &lt;/DEVICELIST&gt;</span><br><span class="line">&lt;/ROOT&gt;</span><br></pre></td></tr></tbody></table></figure>
+<h3 id="3-执行扩容命令"><a href="#3-执行扩容命令" class="headerlink" title="3.执行扩容命令"></a>3.执行扩容命令</h3><figure class="highlight bash"><table><tbody><tr><td class="code"><pre><span class="line">[root@gauss1 ~]# /opt/openGauss/script/gs_expansion -U omm -G dbgrp -X /home/omm/cluster_config.xml -h 10.125.10.75 -L --time-out=300</span><br><span class="line">Start expansion without cluster manager component.</span><br><span class="line">Database on standby nodes installed finished.</span><br><span class="line"></span><br><span class="line">Checking gaussdb and gs_om version.</span><br><span class="line">End to check gaussdb and gs_om version.</span><br><span class="line"></span><br><span class="line">Start to establish the relationship.</span><br><span class="line">Start to build standby 10.125.10.75.</span><br><span class="line">Build standby 10.125.10.75 success.</span><br><span class="line">Start to generate and send cluster static file.</span><br><span class="line">End to generate and send cluster static file.</span><br><span class="line"></span><br><span class="line">Expansion results:</span><br><span class="line">10.125.10.75:   Success</span><br><span class="line">Expansion Finish.</span><br></pre></td></tr></tbody></table></figure>
+<p>扩容完成，此时查看集群状态</p>
+<figure class="highlight bash"><table><tbody><tr><td class="code"><pre><span class="line">[root@gauss1 ~]# su - omm -c <span class="string">"gs_om -t status --detail"</span></span><br><span class="line">[   Cluster State   ]</span><br><span class="line"></span><br><span class="line">cluster_state   : Normal</span><br><span class="line">redistributing  : No</span><br><span class="line">current_az      : AZ_ALL</span><br><span class="line"></span><br><span class="line">[  Datanode State   ]</span><br><span class="line"></span><br><span class="line">    node  node_ip         port      instance                         state</span><br><span class="line">------------------------------------------------------------------------------------------</span><br><span class="line">1  gauss1 10.125.9.45     15400      6001 /usr/bin/gaussdb/data/dn   P Primary Normal</span><br><span class="line">2  gauss2 10.125.10.75    15400      6002 /usr/bin/gaussdb/data/dn   S Standby Normal</span><br></pre></td></tr></tbody></table></figure>
+<p>此时的集群，支持使用gs_ctl主备切换,但需要在对应机器上执行；<br>且不支持虚IP，故障自动切换等功能，如下停止主节点后，集群直接不可用</p>
+<figure class="highlight bash"><table><tbody><tr><td class="code"><pre><span class="line">[root@gauss1 ~]# su - omm -c <span class="string">"gs_ctl stop -D /usr/bin/gaussdb/data/dn"</span></span><br><span class="line">[2024-09-02 19:21:03.773][79008][][gs_ctl]: gs_ctl stopped ,datadir is /usr/bin/gaussdb/data/dn</span><br><span class="line">waiting <span class="keyword">for</span> server to shut down..... <span class="keyword">done</span></span><br><span class="line">server stopped</span><br><span class="line">[root@gauss1 ~]# su - omm -c <span class="string">"gs_om -t status --detail"</span></span><br><span class="line">[   Cluster State   ]</span><br><span class="line"></span><br><span class="line">cluster_state   : Unavailable</span><br><span class="line">redistributing  : No</span><br><span class="line">current_az      : AZ_ALL</span><br><span class="line"></span><br><span class="line">[  Datanode State   ]</span><br><span class="line"></span><br><span class="line">    node  node_ip         port      instance                         state</span><br><span class="line">------------------------------------------------------------------------------------------</span><br><span class="line">1  gauss1 10.125.9.45     15400      6001 /usr/bin/gaussdb/data/dn   P Down    Manually stopped</span><br><span class="line">2  gauss2 10.125.10.75    15400      6002 /usr/bin/gaussdb/data/dn   S Standby Need repair(Disconnected)</span><br></pre></td></tr></tbody></table></figure>
+<p><strong>这些功能需要额外安装CM组件来支持，接下来开始安装CM组件；</strong></p>
+<h2 id="4-编辑含CM配置信息的集群配置文件"><a href="#4-编辑含CM配置信息的集群配置文件" class="headerlink" title="4.编辑含CM配置信息的集群配置文件"></a>4.编辑含CM配置信息的集群配置文件</h2><figure class="highlight bash"><table><tbody><tr><td class="code"><pre><span class="line">[root@gauss1 ~]# <span class="built_in">cat</span> /home/omm/cm_config.xml</span><br><span class="line">&lt;?xml version=<span class="string">"1.0"</span> encoding=<span class="string">"UTF-8"</span>?&gt;</span><br><span class="line">&lt;ROOT&gt;</span><br><span class="line">    &lt;!-- openGauss整体信息 --&gt;</span><br><span class="line">    &lt;CLUSTER&gt;</span><br><span class="line">        &lt;PARAM name=<span class="string">"clusterName"</span> value=<span class="string">"opengauss_cluster"</span> /&gt;</span><br><span class="line">        &lt;PARAM name=<span class="string">"nodeNames"</span> value=<span class="string">"gauss1,gauss2"</span> /&gt;</span><br><span class="line">        &lt;PARAM name=<span class="string">"gaussdbAppPath"</span> value=<span class="string">"/usr/bin/gaussdb/app"</span> /&gt;</span><br><span class="line">        &lt;PARAM name=<span class="string">"gaussdbLogPath"</span> value=<span class="string">"/var/log/vdi/gaussdb"</span> /&gt;</span><br><span class="line">        &lt;PARAM name=<span class="string">"tmpMppdbPath"</span> value=<span class="string">"/usr/bin/gaussdb/tmp"</span>/&gt;</span><br><span class="line">        &lt;PARAM name=<span class="string">"gaussdbToolPath"</span> value=<span class="string">"/usr/bin/gaussdb/om"</span> /&gt;</span><br><span class="line">        &lt;PARAM name=<span class="string">"corePath"</span> value=<span class="string">"/usr/bin/gaussdb/corefile"</span>/&gt;</span><br><span class="line">        &lt;PARAM name=<span class="string">"backIp1s"</span> value=<span class="string">"10.125.9.45,10.125.10.75"</span>/&gt;</span><br><span class="line">        &lt;PARAM name=<span class="string">"clusterType"</span> value=<span class="string">"single-inst"</span>/&gt;</span><br><span class="line">    &lt;/CLUSTER&gt;</span><br><span class="line">    &lt;DEVICELIST&gt;</span><br><span class="line">        &lt;!-- 节点1上的部署信息 --&gt;</span><br><span class="line">        &lt;DEVICE sn=<span class="string">"gauss1"</span>&gt;</span><br><span class="line">            &lt;PARAM name=<span class="string">"name"</span> value=<span class="string">"gauss1"</span>/&gt;</span><br><span class="line">            &lt;PARAM name=<span class="string">"azName"</span> value=<span class="string">"AZ1"</span>/&gt;</span><br><span class="line">            &lt;PARAM name=<span class="string">"azPriority"</span> value=<span class="string">"1"</span>/&gt;</span><br><span class="line">            &lt;!-- 节点1的IP，如果服务器只有一个网卡可用，将backIP1和sshIP1配置成同一个IP --&gt;</span><br><span class="line">            &lt;PARAM name=<span class="string">"backIp1"</span> value=<span class="string">"10.125.9.45"</span>/&gt;</span><br><span class="line">            &lt;PARAM name=<span class="string">"sshIp1"</span> value=<span class="string">"10.125.9.45"</span>/&gt;</span><br><span class="line">            &lt;!--CM节点部署信息--&gt;</span><br><span class="line">            &lt;PARAM name=<span class="string">"cmsNum"</span> value=<span class="string">"1"</span>/&gt;</span><br><span class="line">            &lt;PARAM name=<span class="string">"cmServerPortBase"</span> value=<span class="string">"15000"</span>/&gt;</span><br><span class="line">            &lt;PARAM name=<span class="string">"cmServerListenIp1"</span> value=<span class="string">"10.125.9.45,10.125.10.75"</span>/&gt;</span><br><span class="line">            &lt;PARAM name=<span class="string">"cmServerHaIp1"</span> value=<span class="string">"10.125.9.45,10.125.10.75"</span>/&gt;</span><br><span class="line">            &lt;!-- cmServerlevel目前只支持1 --&gt;</span><br><span class="line">            &lt;PARAM name=<span class="string">"cmServerlevel"</span> value=<span class="string">"1"</span>/&gt;</span><br><span class="line">            &lt;!-- cms主及所有备的hostname --&gt;</span><br><span class="line">            &lt;PARAM name=<span class="string">"cmServerRelation"</span> value=<span class="string">"gauss1,gauss2"</span>/&gt;</span><br><span class="line">            &lt;PARAM name=<span class="string">"cmDir"</span> value=<span class="string">"/usr/bin/gaussdb/cmserver"</span>/&gt;</span><br><span class="line">            &lt;!--dn--&gt;</span><br><span class="line">            &lt;PARAM name=<span class="string">"dataNum"</span> value=<span class="string">"1"</span>/&gt;</span><br><span class="line">            &lt;PARAM name=<span class="string">"dataPortBase"</span> value=<span class="string">"15400"</span>/&gt;</span><br><span class="line">            &lt;PARAM name=<span class="string">"dataNode1"</span> value=<span class="string">"/usr/bin/gaussdb/data/dn,gauss2,/usr/bin/gaussdb/data/dn"</span>/&gt;</span><br><span class="line">            &lt;PARAM name=<span class="string">"dataNode1_syncNum"</span> value=<span class="string">"1"</span>/&gt;</span><br><span class="line"></span><br><span class="line">        &lt;/DEVICE&gt;</span><br><span class="line"></span><br><span class="line">        &lt;!-- 节点2上的节点部署信息，其中“name”的值配置为主机名称 --&gt;</span><br><span class="line">        &lt;DEVICE sn=<span class="string">"gauss2"</span>&gt;</span><br><span class="line">            &lt;!-- 节点2的主机名称 --&gt;</span><br><span class="line">            &lt;PARAM name=<span class="string">"name"</span> value=<span class="string">"gauss2"</span>/&gt;</span><br><span class="line">            &lt;!-- 节点2所在的AZ及AZ优先级 --&gt;</span><br><span class="line">            &lt;PARAM name=<span class="string">"azName"</span> value=<span class="string">"AZ1"</span>/&gt;</span><br><span class="line">            &lt;PARAM name=<span class="string">"azPriority"</span> value=<span class="string">"1"</span>/&gt;</span><br><span class="line">            &lt;!-- 节点2的IP，如果服务器只有一个网卡可用，将backIP1和sshIP1配置成同一个IP --&gt;</span><br><span class="line">            &lt;PARAM name=<span class="string">"backIp1"</span> value=<span class="string">"10.125.10.75"</span>/&gt;</span><br><span class="line">            &lt;PARAM name=<span class="string">"sshIp1"</span> value=<span class="string">"10.125.10.75"</span>/&gt;</span><br><span class="line">            &lt;!-- cm --&gt;</span><br><span class="line">            &lt;PARAM name=<span class="string">"cmServerPortStandby"</span> value=<span class="string">"15000"</span>/&gt;</span><br><span class="line">            &lt;PARAM name=<span class="string">"cmDir"</span> value=<span class="string">"/usr/bin/gaussdb/cmserver"</span>/&gt;</span><br><span class="line">        &lt;/DEVICE&gt;</span><br><span class="line">    &lt;/DEVICELIST&gt;</span><br><span class="line">&lt;/ROOT&gt;</span><br></pre></td></tr></tbody></table></figure>
+<h2 id="5-执行CM组件安装"><a href="#5-执行CM组件安装" class="headerlink" title="5.执行CM组件安装"></a>5.执行CM组件安装</h2><p>安装后查看集群状态已有CM组件</p>
+<figure class="highlight bash"><table><tbody><tr><td class="code"><pre><span class="line">[root@gauss1 ~]# su - omm -c <span class="string">"/usr/bin/gaussdb/app/tool/cm_tool/cm_install -X /home/omm/cm_config.xml --cmpkg=/opt/openGauss/openGauss-5.0.0-openEuler-64bit-cm.tar.gz"</span></span><br><span class="line">Start to install cm tool.</span><br><span class="line">Preparing CM path.</span><br><span class="line">Decompressing CM pacakage.</span><br><span class="line">Creating cluster_manual_start file.</span><br><span class="line">Initializing cm_server.</span><br><span class="line">Initializing cm_agent.</span><br><span class="line">Creating CM ca files.</span><br><span class="line">Refreshing static and dynamic file using xml file with cm.</span><br><span class="line">Setting om_monitor crontab.</span><br><span class="line">Starting cluster.</span><br><span class="line">[  CMServer State   ]</span><br><span class="line"></span><br><span class="line">node      instance state</span><br><span class="line">--------------------------</span><br><span class="line">1  gauss1 1        Primary</span><br><span class="line">2  gauss2 2        Standby</span><br><span class="line"></span><br><span class="line">[   Cluster State   ]</span><br><span class="line"></span><br><span class="line">cluster_state   : Normal</span><br><span class="line">redistributing  : No</span><br><span class="line">balanced        : Yes</span><br><span class="line">current_az      : AZ_ALL</span><br><span class="line"></span><br><span class="line">[  Datanode State   ]</span><br><span class="line"></span><br><span class="line">node      instance state            | node      instance state</span><br><span class="line">----------------------------------------------------------------------------</span><br><span class="line">1  gauss1 6001     P Primary Normal | 2  gauss2 6002     S Standby Normal</span><br><span class="line">Install CM tool success.</span><br><span class="line">[root@gauss1 ~]# su - omm -c <span class="string">"gs_om -t status --detail"</span></span><br><span class="line">[  CMServer State   ]</span><br><span class="line"></span><br><span class="line">node      node_ip         instance                                 state</span><br><span class="line">--------------------------------------------------------------------------</span><br><span class="line">1  gauss1 10.125.9.45     1    /usr/bin/gaussdb/cmserver/cm_server Primary</span><br><span class="line">2  gauss2 10.125.10.75    2    /usr/bin/gaussdb/cmserver/cm_server Standby</span><br><span class="line"></span><br><span class="line">[   Cluster State   ]</span><br><span class="line"></span><br><span class="line">cluster_state   : Normal</span><br><span class="line">redistributing  : No</span><br><span class="line">balanced        : Yes</span><br><span class="line">current_az      : AZ_ALL</span><br><span class="line"></span><br><span class="line">[  Datanode State   ]</span><br><span class="line"></span><br><span class="line">node      node_ip         instance                      state</span><br><span class="line">-------------------------------------------------------------------------</span><br><span class="line">1  gauss1 10.125.9.45     6001 /usr/bin/gaussdb/data/dn P Primary Normal</span><br><span class="line">2  gauss2 10.125.10.75    6002 /usr/bin/gaussdb/data/dn S Standby Normal</span><br></pre></td></tr></tbody></table></figure>
+<h2 id="6-设置故障自动切换"><a href="#6-设置故障自动切换" class="headerlink" title="6.设置故障自动切换"></a>6.设置故障自动切换</h2><p><strong>CM最低支持两节点安装，是5.0.0的新特性，CM的集群特性是依靠网络的仲裁机制，因此，必须设置一个仲裁IP来使两节点对自身状态做出判断，此外，还有两个必备参数需要设置；</strong></p>
+<figure class="highlight bash"><table><tbody><tr><td class="code"><pre><span class="line"><span class="comment">#是否允许CM集群自身故障自动切换</span></span><br><span class="line">su - omm -c <span class="string">"cm_ctl set --param --server -k \"cms_enable_failover_on2nodes=true\""</span></span><br><span class="line"><span class="comment">#是否允许数据库集群脑裂自动恢复故障</span></span><br><span class="line">su - omm -c <span class="string">"cm_ctl set --param --server -k \"cms_enable_db_crash_recovery=true\""</span></span><br><span class="line"><span class="comment">#当前AZ中第三方网关IP地址或任何其他独立于当前集群的可用IP地址，需要确保其与集群中节点间的网络相通。</span></span><br><span class="line">su - omm -c <span class="string">"cm_ctl set --param --server -k \"third_party_gateway_ip=10.125.10.95\""</span></span><br><span class="line">使用reload使参数生效</span><br><span class="line">[root@gauss1 ~]# su - omm -c <span class="string">"cm_ctl reload"</span></span><br><span class="line">.</span><br><span class="line">cm_ctl: cm_ctl reload success.</span><br><span class="line"></span><br></pre></td></tr></tbody></table></figure>
+<h2 id="7-设置虚IP"><a href="#7-设置虚IP" class="headerlink" title="7.设置虚IP"></a>7.设置虚IP</h2><p>分配一个当前网段未被使用的IP作为虚IP，最后使用res –check来校验自动生成的虚IP资源文件格式是否正确，会生成一个JSON文件在当前节点的CM Agent目录下；</p>
+<figure class="highlight bash"><table><tbody><tr><td class="code"><pre><span class="line">[root@gauss1 ~]# su - omm -c <span class="string">"cm_ctl res --add --res_name=\"VIP_AZ1\" --res_attr=\"resources_type=VIP,float_ip=10.125.9.46\""</span></span><br><span class="line">cm_ctl: add res(VIP_AZ1) success.</span><br><span class="line">[root@gauss1 ~]# su - omm -c <span class="string">"cm_ctl res --edit --res_name=\"VIP_AZ1\" --add_inst=\"node_id=1,res_instance_id=6001\" --inst_attr=\"base_ip=10.125.9.45\""</span></span><br><span class="line">cm_ctl: edit res(VIP_AZ1) success.</span><br><span class="line">[root@gauss1 ~]# su - omm -c <span class="string">"cm_ctl res --edit --res_name=\"VIP_AZ1\" --add_inst=\"node_id=2,res_instance_id=6002\" --inst_attr=\"base_ip=10.125.10.75\""</span></span><br><span class="line">cm_ctl: edit res(VIP_AZ1) success.</span><br><span class="line">[root@gauss1 ~]# su - omm -c <span class="string">"cm_ctl res --check"</span></span><br><span class="line">cm_ctl: resource config is valid.</span><br><span class="line"></span><br></pre></td></tr></tbody></table></figure>
+<p>此命令添加只会在当前节点生成虚IP文件信息，检查完成没有错误后，需要手动将该文件分发到其他节点，分发完成后需要重启集群才能生效。</p>
+<figure class="highlight bash"><table><tbody><tr><td class="code"><pre><span class="line">scp /usr/bin/gaussdb/cmserver/cm_agent/cm_resource.json root@10.125.10.75:/usr/bin/gaussdb/cmserver/cm_agent/cm_resource.json</span><br><span class="line">ssh root@<span class="variable">${ip_address[1]}</span> <span class="string">"chown omm:dbgrp /usr/bin/gaussdb/cmserver/cm_agent/cm_resource.json"</span></span><br></pre></td></tr></tbody></table></figure>
+<p>重启后查看数据库状态及虚IP</p>
+<figure class="highlight bash"><table><tbody><tr><td class="code"><pre><span class="line">[root@gauss1 ~]# su - omm -c <span class="string">"cm_ctl stop&amp;&amp;cm_ctl start -t 60"</span></span><br><span class="line">cm_ctl: stop cluster.</span><br><span class="line">cm_ctl: stop nodeid: 1</span><br><span class="line">cm_ctl: stop nodeid: 2</span><br><span class="line">...........</span><br><span class="line">cm_ctl: stop cluster successfully.</span><br><span class="line">cm_ctl: checking cluster status.</span><br><span class="line">cm_ctl: checking cluster status.</span><br><span class="line">cm_ctl: checking finished <span class="keyword">in</span> 830 ms.</span><br><span class="line">cm_ctl: start cluster.</span><br><span class="line">cm_ctl: start nodeid: 1</span><br><span class="line">cm_ctl: start nodeid: 2</span><br><span class="line">...........</span><br><span class="line">cm_ctl: start cluster successfully.</span><br><span class="line">[root@gauss1 ~]# su - omm -c <span class="string">"gs_om -t status --detail"</span></span><br><span class="line">[  CMServer State   ]</span><br><span class="line"></span><br><span class="line">node      node_ip         instance                                 state</span><br><span class="line">--------------------------------------------------------------------------</span><br><span class="line">1  gauss1 10.125.9.45     1    /usr/bin/gaussdb/cmserver/cm_server Primary</span><br><span class="line">2  gauss2 10.125.10.75    2    /usr/bin/gaussdb/cmserver/cm_server Standby</span><br><span class="line"></span><br><span class="line">[   Cluster State   ]</span><br><span class="line"></span><br><span class="line">cluster_state   : Normal</span><br><span class="line">redistributing  : No</span><br><span class="line">balanced        : Yes</span><br><span class="line">current_az      : AZ_ALL</span><br><span class="line"></span><br><span class="line">[  Datanode State   ]</span><br><span class="line"></span><br><span class="line">node      node_ip         instance                      state</span><br><span class="line">-------------------------------------------------------------------------</span><br><span class="line">1  gauss1 10.125.9.45     6001 /usr/bin/gaussdb/data/dn P Primary Normal</span><br><span class="line">2  gauss2 10.125.10.75    6002 /usr/bin/gaussdb/data/dn S Standby Normal</span><br><span class="line">[root@gauss1 ~]# su - omm -c <span class="string">"cm_ctl show"</span></span><br><span class="line"></span><br><span class="line">[  Network Connect State  ]</span><br><span class="line"></span><br><span class="line">Network <span class="built_in">timeout</span>:       6s</span><br><span class="line">Current CMServer <span class="keyword">time</span>: 2024-09-02 22:10:51</span><br><span class="line">Network <span class="built_in">stat</span>(<span class="string">'Y'</span> means connected, otherwise <span class="string">'N'</span>):</span><br><span class="line">|  \  |  Y  |</span><br><span class="line">|  Y  |  \  |</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">[  Node Disk HB State  ]</span><br><span class="line"></span><br><span class="line">Node disk hb <span class="built_in">timeout</span>:    200s</span><br><span class="line">Current CMServer <span class="keyword">time</span>: 2024-09-02 22:10:52</span><br><span class="line">Node disk hb <span class="built_in">stat</span>(<span class="string">'Y'</span> means connected, otherwise <span class="string">'N'</span>):</span><br><span class="line">|  N  |  N  |</span><br><span class="line"></span><br><span class="line">[  FloatIp Network State  ]</span><br><span class="line"></span><br><span class="line">node      instance base_ip     float_ip_name float_ip</span><br><span class="line">---------------------------------------------------------</span><br><span class="line">1  gauss1 6001     10.125.9.45 VIP_AZ1       10.125.9.46</span><br></pre></td></tr></tbody></table></figure>
+
+<p>最后，还需要在pg_hba.conf文件中以sha256方式添加虚IP，方便访问</p>
+<figure class="highlight bash"><table><tbody><tr><td class="code"><pre><span class="line">[root@gauss1 ~]# su - omm -c <span class="string">"gs_guc reload -N all -I all -h \"host all all 10.125.9.46/32  sha256\""</span></span><br><span class="line">The gs_guc run with the following arguments: [gs_guc -N all -I all -h host all all 10.125.9.46/32  sha256 reload ].</span><br><span class="line">Begin to perform the total nodes: 2.</span><br><span class="line">Popen count is 2, Popen success count is 2, Popen failure count is 0.</span><br><span class="line">Begin to perform gs_guc <span class="keyword">for</span> datanodes.</span><br><span class="line">Command count is 2, Command success count is 2, Command failure count is 0.</span><br><span class="line"></span><br><span class="line">Total instances: 2. Failed instances: 0.</span><br><span class="line">ALL: Success to perform gs_guc!</span><br><span class="line"></span><br></pre></td></tr></tbody></table></figure>
+<h2 id="8-创建omm用户保持免密定时任务-5"><a href="#8-创建omm用户保持免密定时任务-5" class="headerlink" title="8.创建omm用户保持免密定时任务[^5]"></a>8.创建omm用户保持免密定时任务[^5]</h2><figure class="highlight bash"><table><tbody><tr><td class="code"><pre><span class="line">crontab -u omm -l &gt; /usr/bin/gaussdb/tmp/gauss_cron_omm</span><br><span class="line">sed -i <span class="string">"/CheckSshAgent.py/d"</span> /usr/bin/gaussdb/tmp/gauss_cron_omm</span><br><span class="line"><span class="built_in">echo</span> <span class="string">"*/1 * * * * source ~/.bashrc;python3 /usr/bin/gaussdb/om/script/local/CheckSshAgent.py &gt;&gt;/dev/null 2&gt;&amp;1 &amp;"</span> &gt;&gt; /usr/bin/gaussdb/tmp/gauss_cron_omm</span><br><span class="line">crontab -u omm /usr/bin/gaussdb/tmp/gauss_cron_omm</span><br><span class="line"><span class="built_in">rm</span> -f /usr/bin/gaussdb/tmp/gauss_cron_omm</span><br></pre></td></tr></tbody></table></figure>
+<p>执行后，检查omm用户定时任务，有CheckSshAgent相关内容，这个问题就可以解决</p>
+<figure class="highlight bash"><table><tbody><tr><td class="code"><pre><span class="line">[root@gauss2 ~]# crontab -u omm -l</span><br><span class="line">*/1 * * * * <span class="built_in">source</span> /etc/profile;(<span class="keyword">if</span> [ -f ~/.profile ];<span class="keyword">then</span> <span class="built_in">source</span> ~/.profile;<span class="keyword">fi</span>);<span class="built_in">source</span> ~/.bashrc;<span class="built_in">source</span> /home/omm/.bashrc; <span class="built_in">nohup</span> om_monitor -L /var/log/vdi/gaussdb/omm/cm/om_monitor &gt;&gt;/dev/null 2&gt;&amp;1 &amp;</span><br><span class="line">*/1 * * * * <span class="built_in">source</span> ~/.bashrc;python3 /usr/bin/gaussdb/om/script/local/CheckSshAgent.py &gt;&gt;/dev/null 2&gt;&amp;1 &amp;</span><br></pre></td></tr></tbody></table></figure>
+
+<p><strong>至此，整个扩容操作全部完成。</strong></p>
+<p>[^1] : 本次演示所有操作均以root用户操作;</p>
+<p>[^2]: 两台单机环境必须安装目录与数据库版本均保持一致，当前使用的数据库版本是openGauss 5.0.0企业版，均使用OM进行安装；</p>
+<p>[^3]: 使用此工具，需要检查是否所有集群节点都支持expect命令，如果不支持请自行下载expect工具，建议使用expect version 5.45。本环境安装单机时已经安装，所以无需考虑。</p>
+<p>[^5]: <a target="_blank" rel="noopener" href="https://gitee.com/opengauss/openGauss-server/issues/I99YLU?from=project-issue">5.0.0 中gs_sshexkey工具存在一个BUG，在备机重启后，omm用户之间的免密会发生丢失，需要手动在主备机上将对应的定时任务创建，保证免密一致存在</a>。</p>
+</div>
+    </div>
+
+    <div class="post-meta">
+        <i>
+        
+            <span>2024-12-19</span>
+            
+                <span>该篇文章被 宥谦</span>
+            
+            
+                <span>打上标签:
+                    
+                    
+                        <a href='/tags/openGauss/'>
+                            openGauss
+                        </a>
+                    
+                        <a href='/tags/%E6%95%B0%E6%8D%AE%E5%BA%93/'>
+                            数据库
+                        </a>
+                    
+                </span>
+             
+             
+                <span>归为分类:
+                    
+                    
+                        <a href='/categories/openGauss/'>
+                            openGauss
+                        </a>
+                    
+                </span>
+            
+        
+        </i>
+    </div>
+    <br>
+    
+    
+        
+            
+    
+            <div class="post-footer-pre-next">
+                
+                    <span>上一篇：<a href='/2024/12/20/openEuler%E8%99%9A%E6%8B%9F%E6%9C%BA%E4%BF%AE%E6%94%B9%E7%BD%91%E5%8D%A1%E5%90%8D%E7%A7%B0/'>openEuler虚拟机修改网卡名称</a></span>
+                
+
+                
+            </div>
+    
+        
+    
+
+    
+        
+    <div class="comments-container">
+    <div id="comment-anchor"></div>
+    <div class="comment-area-title">
+         
+    </div>
+    
+        
+
+    <div id="waline"></div>
+    <script type="module"  >
+        import { init } from 'https://npm.elemecdn.com/hexo-theme-a4@latest/source/js/waline.mjs'; 
+        function loadWaline() {
+            init({
+                el: '#waline',
+                serverURL: 'https://comment.919497.xyz/',
+                lang: 'zh-CN',
+                dark: 'body[class~="dark-mode"]',
+                requiredMeta: ['nick','mail'], // cannot customize by theme config, change it yourself
+                search: false, // 禁止表情包搜索
+                reaction: false, // 对文章打分
+                pageview: false, // 浏览量统计
+                comment: false, // 评论数统计
+
+                locale: {
+                    placeholder: '请指正。', 
+                    sofa: ''
+                },
+            });
+            
+        }
+        window.addEventListener('DOMContentLoaded', loadWaline);
+    </script>
+
+
+
+    
+    
+    
+    </div>
+
+
+     
+</div>
+
+
+
+                                      
+                    
+                    
+                    <div class="footer">
+    
+        <span> 
+            © 1949-2025 China 
+
+            
+                
+
+            
+                
+                    / <a href="/friends/"> 友链 </a>
+                
+
+            
+                
+                    / <a href="/contact/"> 联系 </a>
+                
+
+            
+        </span>
+       
+    
+</div>
+
+
+
+<!--这是指一条线往下的内容-->
+<div class="footer-last">
+    
+            <span>🧠欲望源于懒惰的失衡🧠</span>
+            
+                <span class="footer-last-span-right"><i>本站由<a target="_blank" rel="noopener" href="https://hexo.io/zh-cn/index.html">Hexo</a>驱动｜使用<a target="_blank" rel="noopener" href="https://github.com/HiNinoJay/hexo-theme-A4">Hexo-theme-A4</a>主题</i></span>
+            
+    
+</div>
+
+
+    
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.0/jquery.min.js"></script>
+
+    <!--目录-->
+    
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.7.2/jquery.min.js" type="text/javascript" ></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js" type="text/javascript" ></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.tocify/1.9.0/javascripts/jquery.tocify.min.js" type="text/javascript" ></script>
+        
+<script src="/js/toc.js"></script>
+
+    
+
+    
+<script src="/js/randomHeaderContent.js"></script>
+
+    <!--回到顶部按钮-->
+    
+        
+<script src="/js/returnToTop.js"></script>
+
+    
+
+    
+        
+<script src="/js/returnToLastPage.js"></script>
+
+    
+
+
+
+
+
+<script src="/js/lightgallery/lightgallery.umd.min.js"></script>
+
+
+
+<script src="/js/lightgallery/plugins/lg-thumbnail.umd.min.js"></script>
+
+
+
+<script src="/js/lightgallery/plugins/lg-fullscreen.umd.min.js"></script>
+
+
+<script src="/js/lightgallery/plugins/lg-autoplay.umd.min.js"></script>
+
+
+<script src="/js/lightgallery/plugins/lg-zoom.umd.min.js"></script>
+
+
+<script src="/js/lightgallery/plugins/lg-rotate.umd.min.js"></script>
+
+
+<script src="/js/lightgallery/plugins/lg-paper.umd.min.js"></script>
+
+
+
+
+<script type="text/javascript">
+     
+    if (typeof lightGallery !== "undefined") {
+        var options1 = {
+            selector: '.gallery-item',
+            plugins: [lgThumbnail, lgFullscreen, lgAutoplay, lgZoom, lgRotate, lgPager], // 启用插件
+            thumbnail: true,          // 显示缩略图
+            zoom: true,               // 启用缩放功
+            rotate: true,             // 启用旋转功能能
+            autoplay: true,        // 启用自动播放功能
+            fullScreen: true,      // 启用全屏功能
+            pager: false, //页码,
+            zoomFromOrigin: true,   // 从原始位置缩放
+            actualSize: true,       // 启用查看实际大小的功能
+            enableZoomAfter: 300,    // 延迟缩放，确保图片加载完成后可缩放
+        };
+        lightGallery(document.getElementsByClassName('.article-gallery')[0], options1); // 修复选择器
+    }
+    
+</script>
+
+
+    <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script> 
+
+                </div>
+            
+            
+                <!-- 回到顶部的按钮-->  
+                <div class="progress-wrap shadow-drop-2-bottom">
+                    <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+                        <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98"/>
+                    </svg>
+                </div>
+            
+            
+                <!-- 返回的按钮-->  
+                <div class="return-to-last-progress-wrap shadow-drop-2-bottom">
+                    <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+                        <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98"/>
+                    </svg>
+                </div>
+            
+    </body>
+</html>
+<script src="/js/emojiHandler.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    wrapEmojis('.paper');
+  });
+</script>

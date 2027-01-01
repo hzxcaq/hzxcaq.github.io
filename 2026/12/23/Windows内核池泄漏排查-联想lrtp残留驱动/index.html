@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    
+    <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport" />
+    <meta name="description" content="一次 Windows 内核池泄漏排查：真凶是联想电脑管家残留驱动 lrtp.sys" />
+    <meta name="hexo-theme-A4" content="v2.0.0" />
+    <link rel="alternate icon" type="image/webp" href="https://5096b28.webp.li/favicon.jpeg">
+    <title>宥谦 | 欢迎来到我的博客，希望你在这里能有收获</title>
+
+    
+        
+<link rel="stylesheet" href="/css/highlight/style1.css">
+
+        
+<link rel="stylesheet" href="/css/reset.css">
+
+        
+<link rel="stylesheet" href="/css/markdown.css">
+
+        
+<link rel="stylesheet" href="/css/fonts.css">
+ 
+         <!--注意：首页既不是post也不是page-->
+        
+            
+<link rel="stylesheet" href="/css/waline.css">
+
+        
+        
+        
+<link rel="stylesheet" href="/css/ui.css">
+ 
+        
+<link rel="stylesheet" href="/css/style.css">
+
+
+        
+            <!--返回顶部css-->
+            
+<link rel="stylesheet" href="/css/returnToTop.css">
+
+            
+<link rel="stylesheet" href="/css/unicons.css">
+
+        
+        
+            <!--目录-->
+            
+<link rel="stylesheet" href="/css/toc.css">
+
+        
+    
+
+    
+        
+<link rel="stylesheet" href="/css/returnToLastPage.css">
+
+    
+    
+   
+<link rel="stylesheet" href="/css/lightgallery-bundle.min.css">
+
+
+   
+        
+<link rel="stylesheet" href="/css/custom.css">
+
+    
+
+<meta name="generator" content="Hexo 8.1.1">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/atom.xml" title="宥谦" type="application/atom+xml">
+</head>
+    
+    
+        <style>
+            .index-main{
+                max-width:  1200px;
+            }
+        </style>
+
+    
+    
+
+
+
+    
+        <style>
+            .paper-main{
+                max-width:  1200px;
+            }
+        </style>
+
+    
+    
+
+
+
+
+    <style>
+        .archive-main a:hover {
+            text-decoration: none; 
+        }
+    </style>
+
+    
+    
+    <style>
+        body {
+            background-image: url(https://5096b28.webp.li/未来城市1.png);
+            background-attachment: fixed;  /* 背景固定，不随页面滚动 */
+            background-repeat: no-repeat;  /* 防止背景图片重复 */
+            background-size: cover;       /* 背景自适应大小，覆盖整个背景 */
+            background-position: center;   /* 背景居中显示 */
+        }
+        .paper {
+            background-image: url(https://5096b28.webp.li/未来城市1.png);
+            background-attachment: fixed;  /* 背景固定，不随页面滚动 */
+            background-repeat: no-repeat;  /* 防止背景图片重复 */
+            background-size: cover;       /* 背景自适应大小，覆盖整个背景 */
+            background-position: center;   /* 背景居中显示 */
+        }  
+    </style>
+
+
+    
+    <body>
+        <script src="/js/darkmode-js.min.js"></script>
+        
+        <script>
+            const options = {
+                bottom: '40px', // default: '32px'
+                right: 'unset', // default: '32px'
+                left: '42px', // default: 'unset'
+                time: '0.3s', // default: '0.3s'
+                mixColor: '#fff', // default: '#fff'
+                backgroundColor: ' #e4e4e4 ',  // default: '#fff'
+                buttonColorDark: '#100f2c',  // default: '#100f2c'
+                buttonColorLight: '#fff', // default: '#fff'
+                saveInCookies: true, // default: true,
+                label: '🌓', // default: ''
+                autoMatchOsTheme: true // default: true
+            }
+            const darkmode = new Darkmode(options);
+            darkmode.showWidget();
+        </script>
+        
+        
+            <div class="left-toc-container">
+                <nav id="toc" class="bs-docs-sidebar"></nav>
+            </div>
+        
+        <div class="paper">
+            
+            
+            
+            
+                <div class="shadow-drop-2-bottom paper-main">
+                    
+
+
+<div class="header">
+    <div class="header-container">
+        <style>
+            .header-img {
+                width: 56px;
+                height: auto;
+                object-fit: cover; /* 保持图片比例 */
+                transition: transform 0.3s ease-in-out; 
+                border-radius: 0; 
+            }
+            
+        </style>
+        <img 
+            alt="^-^" 
+            cache-control="max-age=86400" 
+            class="header-img" 
+            src="https://5096b28.webp.li/favicon.jpeg" 
+        />
+        <div class="header-content">
+            <a class="logo" href="/">宥谦</a> 
+            <span class="description">记录数据库运维、Linux、家庭网络与开发实战的个人技术博客</span> 
+        </div>
+    </div>
+    
+   
+    <ul class="nav">
+        
+            
+                <li><a href="/">⛅首页</a></li>
+            
+        
+            
+                <li><a href="/list/">📃文章</a></li>
+            
+        
+            
+                <li><a href="/about/">ℹ️关于</a></li>
+            
+        
+            
+                <li><a href="/tags/">📌标签</a></li>
+            
+        
+            
+                <li><a href="/categories/">🔖分类</a></li>
+            
+        
+            
+                <li><a href="/note/">📔笔记</a></li>
+            
+        
+            
+                <li><a href="/navigation/">🗺导航</a></li>
+            
+        
+    </ul>
+</div> 
+        
+                    
+                    
+
+                    
+                    
+                    
+                    <!--说明是文章post页面-->
+                    
+                        <div class="post-main">
+    
+
+    
+        
+            
+                <div class="post-main-title" style="text-align: center;">
+                    一次 Windows 内核池泄漏排查：真凶是联想电脑管家残留驱动 lrtp.sys
+                </div>
+            
+        
+      
+    
+
+    
+
+        
+            <div class="post-head-meta-center">
+        
+                
+                    <span>最近更新：2026-12-23</span> 
+                
+                
+                    
+                        &nbsp; | &nbsp;
+                    
+                     <span>字数总计：2.8k</span>
+                
+                
+                    
+                        &nbsp; | &nbsp;
+                    
+                    <span>阅读估时：10分钟</span>
+                
+                
+                    
+                        &nbsp; | &nbsp;
+                    
+                    <span id="busuanzi_container_page_pv">
+                        阅读量：<span id="busuanzi_value_page_pv"></span>次
+                    </span>
+                
+            </div>
+    
+
+    <div class="post-md">
+        
+            
+                <ol class="post-toc"><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E5%89%8D%E8%A8%80"><span class="post-toc-text">前言</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E5%85%88%E7%9C%8B%E6%95%B0%E6%8D%AE%EF%BC%9A%E8%BF%99%E6%AC%A1%E4%B8%8D%E6%98%AF%E2%80%9C%E7%94%A8%E4%B9%85%E4%BA%86%E2%80%9D"><span class="post-toc-text">先看数据：这次不是“用久了”</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E7%94%A8-PoolMon-%E6%89%BE%E6%B1%A0%E6%A0%87%E7%AD%BE%EF%BC%8C%E7%AC%AC%E4%B8%80%E6%AC%A1%E5%B7%AE%E7%82%B9%E9%94%A4%E9%94%99%E4%BA%BA"><span class="post-toc-text">用 PoolMon 找池标签，第一次差点锤错人</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E7%9C%9F%E5%87%B6%EF%BC%9Alrtp-sys"><span class="post-toc-text">真凶：lrtp.sys</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E4%BF%AE%E5%A4%8D%E4%B8%8E%E9%AA%8C%E8%AF%81%EF%BC%9A%E7%A6%81%E7%94%A8-lrtp%EF%BC%8C%E9%87%8D%E5%90%AF%EF%BC%8C%E7%9C%8B-24-%E5%B0%8F%E6%97%B6"><span class="post-toc-text">修复与验证：禁用 lrtp，重启，看 24 小时</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E5%A6%82%E6%9E%9C%E6%83%B3%E5%A4%8D%E7%8E%B0%E6%88%96%E8%87%AA%E6%9F%A5"><span class="post-toc-text">如果想复现或自查</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E6%80%BB%E7%BB%93"><span class="post-toc-text">总结</span></a></li></ol>
+            
+        
+        <div class=".article-gallery"><h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><p>我的笔记本是 16GB 内存的联想，平时不太爱关机，经常一开就是很多天。12 月 17 日发现任务管理器里的“分页缓冲池”和“非分页缓冲池”都不小，两个加起来快 5GB，当时的第一反应是开机太久，内存没释放干净。那天晚上更新完系统重启，两池确实回到了几百 MB，我也就没再管。</p>
+<p>没想到才过 5 天，12 月 22 日晚上再看，两池又各自回到 1.5GB 左右，加起来约 3.07GB。重启能清零，但清零之后又从零一路涨回来，这就不像“用久了正常累积”了。这次我决定往下查一层：到底是哪个驱动在拿内存不还。</p>
+<h2 id="先看数据：这次不是“用久了”"><a href="#先看数据：这次不是“用久了”" class="headerlink" title="先看数据：这次不是“用久了”"></a>先看数据：这次不是“用久了”</h2><p>12 月 22 日 21:41，机器已经连续运行 5 天 1 小时 31 分，分页池 1,533MB，非分页池 1,542MB，物理内存 14.2GB 里已用约 9.25GB，可用还有 4.9GB 左右。当时并不卡，但趋势很眼熟。</p>
+<p>我的电脑上正好有 Argus 在记录系统历史，可以回看每 15 分钟的池大小均值。从 12 月 18 日 20:00 到 12 月 22 日 20:00，分页池从 816MB 涨到 1,506MB，非分页池从 909MB 涨到 1,584MB，几乎是单调往上走的，算下来每天各涨 165MB 左右。而重启之后两池起点只有 590MB 左右。</p>
+<p>重启后从 590MB 左右的起点、5 天涨到 1.5GB 的曲线，加上“上次重启后也是这样涨回来的”，基本可以确认这是一个持续分配、从不释放的内核池泄漏。剩下的问题是：找元凶。</p>
+<h2 id="用-PoolMon-找池标签，第一次差点锤错人"><a href="#用-PoolMon-找池标签，第一次差点锤错人" class="headerlink" title="用 PoolMon 找池标签，第一次差点锤错人"></a>用 PoolMon 找池标签，第一次差点锤错人</h2><p>排查内核池最常用的工具是 PoolMon，它能看每个池标签（pool tag）的分配次数、释放次数、当前占用字节数。这个工具包含在微软 WDK 里。我没有装完整 WDK，而是从它的 NuGet 包 <code>Microsoft.Windows.WDK.x64</code> 里只提取了 <code>poolmon.exe</code>，签名和版本都正常。</p>
+<p>用管理员权限进入 poolmon.exe 所在目录，跑一次快照：</p>
+<figure class="highlight powershell"><table><tbody><tr><td class="code"><pre><span class="line">.\poolmon.exe <span class="literal">-n</span> snap_t0.log</span><br></pre></td></tr></tbody></table></figure>
+
+<p>日志里每行的结构大致是 <code>Tag / Type / Allocs / Frees / Diff / Bytes / PerAlloc</code>，我主要看 <code>Diff</code>（净分配数）和 <code>Bytes</code>（当前占用）。21:51 的第一次快照，非分页池标签合计 1,364.7MB，占得最多的是：</p>
+<table>
+<thead>
+<tr>
+<th>标签</th>
+<th>类型</th>
+<th>当前占用</th>
+<th>未释放分配数(Diff)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>cckT</td>
+<td>Nonp</td>
+<td>337.15MB</td>
+<td>1,955,054</td>
+</tr>
+<tr>
+<td>File</td>
+<td>Nonp</td>
+<td>327.89MB</td>
+<td>931,611</td>
+</tr>
+<tr>
+<td>NVRM</td>
+<td>Nonp</td>
+<td>50.37MB</td>
+<td>22,626</td>
+</tr>
+<tr>
+<td>Proc</td>
+<td>Nonp</td>
+<td>20.32MB</td>
+<td>5,946</td>
+</tr>
+<tr>
+<td>MiP2</td>
+<td>Nonp</td>
+<td>8.71MB</td>
+<td>5,947</td>
+</tr>
+</tbody></table>
+<p>分页池标签合计 1,204.0MB，头部是 <code>FMfn</code> 445.78MB（Diff 1,224,893）、<code>Ntfc</code> 138.26MB、<code>IoNm</code> 135.28MB。</p>
+<p>看到 <code>cckT</code> 排第一，我马上去所有驱动文件里搜这个字符串，结果 <code>C:\Windows\System32\drivers\sysdiag.sys</code> 里有，而这是火绒的驱动。网上搜到的帖子也多多少少指向“cckT 是火绒的泄漏标签”。说实话，那一刻我差点就去卸载火绒了。</p>
+<p>但两个细节让我停了下来。</p>
+<p>第一，<code>File</code>、<code>FMfn</code>、<code>Ntfc</code>、<code>IoNm</code> 这些并不是火绒的标签，而是 Windows 内核文件对象和 Filter Manager 的文件名/名称缓存，<code>Proc</code>、<code>MiP2</code> 则是进程对象。一个安全软件就算自己漏内存，也很难解释这些系统对象同时以百万级的数量滞留。</p>
+<p>第二，我查了更直观的 <code>\Objects\Processes</code> 计数器，它显示当时有 5,948 个进程对象，但 <code>Get-Process</code> 只能看到 318 个存活进程，两者差了大约 5,630 个。也就是说，系统里留着五千多个已经退出、对象却没释放的“僵尸进程”。这更像是某个更底层的驱动扣着文件/进程对象的引用不放，导致挂在它下游的过滤驱动上下文也一起释放不掉。火绒可能只是其中一环，不是源头。</p>
+<h2 id="真凶：lrtp-sys"><a href="#真凶：lrtp-sys" class="headerlink" title="真凶：lrtp.sys"></a>真凶：lrtp.sys</h2><p>我把当时正在运行的第三方文件过滤驱动和内核驱动过了一遍，一个名字叫 <code>lrtp</code> 的驱动很可疑：</p>
+<ul>
+<li>文件：<code>C:\Windows\System32\drivers\lrtp.sys</code></li>
+<li>版本信息：LENOVO / LenovoPcManager，文件版本 4.0.40.12151，日期 2022 年 3 月 24 日，数字签名有效</li>
+<li>服务类型：文件系统驱动，属于 <code>FSFilter Activity Monitor</code> 组，Altitude 389170，以 System 方式随开机启动</li>
+<li>运行状态：<code>fltmc filters</code> 能看到 <code>lrtp</code> 已经挂了 6 个实例</li>
+<li>但机器里并没有联想电脑管家的进程，热键和功能键由另外的 Lenovo 服务负责</li>
+</ul>
+<p>也就是说，这更像是早年装联想电脑管家时留下的一个旧文件过滤驱动，软件早没了，驱动还在开机加载。在网上也能搜到其他用户排查 <code>lrtp.sys</code> 导致内核池泄漏的记录，思路和我遇到的情况很像。</p>
+<p>我的推测是：<code>lrtp.sys</code> 在文件过滤链上持有了文件或进程对象的引用没有释放，结果 <code>File</code>、<code>FMfn</code>、<code>Ntfc</code>、<code>IoNm</code> 这些系统标签越来越庞大，火绒的 <code>cckT</code> 等上层回调上下文也跟着释放不了。当然，这是根据现象做的推断，真要证明到代码级还得反汇编，但至少可以用对照实验验证它是不是根因。</p>
+<h2 id="修复与验证：禁用-lrtp，重启，看-24-小时"><a href="#修复与验证：禁用-lrtp，重启，看-24-小时" class="headerlink" title="修复与验证：禁用 lrtp，重启，看 24 小时"></a>修复与验证：禁用 lrtp，重启，看 24 小时</h2><p>既然是残留驱动，处理方式就尽量小：只禁用它，不删文件，火绒和其他设置都不动，万一有问题可以马上回退。</p>
+<p>先备份服务注册表：</p>
+<figure class="highlight powershell"><table><tbody><tr><td class="code"><pre><span class="line">reg export <span class="string">"HKLM\SYSTEM\CurrentControlSet\Services\lrtp"</span> .\lrtp<span class="literal">-service-backup</span>.reg</span><br></pre></td></tr></tbody></table></figure>
+
+<p>再把 <code>Start</code> 从 1（System）改成 4（Disabled）：</p>
+<figure class="highlight powershell"><table><tbody><tr><td class="code"><pre><span class="line">reg add <span class="string">"HKLM\SYSTEM\CurrentControlSet\Services\lrtp"</span> /v <span class="built_in">Start</span> /t REG_DWORD /d <span class="number">4</span> /f</span><br></pre></td></tr></tbody></table></figure>
+
+<p>12 月 22 日 22:31:56 重启。之后用之前的方法，分别在开机约 5 分钟、12 小时 43 分、24 小时 8 分取了三次快照，同时拿 Argus 的历史曲线做对照：</p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>修复前（5天1h31m）</th>
+<th>开机约5分钟</th>
+<th>12h43m</th>
+<th>24h08m</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>分页池</td>
+<td>1,533MB</td>
+<td>392.8MB</td>
+<td>555.1MB</td>
+<td>590.8MB</td>
+</tr>
+<tr>
+<td>非分页池</td>
+<td>1,542MB</td>
+<td>476.2MB</td>
+<td>615.5MB</td>
+<td>728.2MB</td>
+</tr>
+<tr>
+<td><code>\Objects\Processes</code></td>
+<td>5,948</td>
+<td>291–292</td>
+<td>299</td>
+<td>375</td>
+</tr>
+<tr>
+<td>存活进程</td>
+<td>318</td>
+<td>284–285</td>
+<td>285</td>
+<td>346</td>
+</tr>
+<tr>
+<td>对象差值</td>
+<td>约 5,630</td>
+<td>7–8</td>
+<td>14</td>
+<td>29</td>
+</tr>
+<tr>
+<td>Proc / MiP2</td>
+<td>5,946 / 5,947</td>
+<td>293 / 294</td>
+<td>300 / 301</td>
+<td>376 / 377</td>
+</tr>
+<tr>
+<td>cckT</td>
+<td>337.15MB / 1,955,054</td>
+<td>17.65MB / 86,100</td>
+<td>17.69MB / 82,045</td>
+<td>17.18MB / 76,568</td>
+</tr>
+<tr>
+<td>File</td>
+<td>327.89MB / 931,611</td>
+<td>10.01MB / 26,323</td>
+<td>9.54MB / 25,123</td>
+<td>8.62MB / 22,704</td>
+</tr>
+<tr>
+<td>FMfn</td>
+<td>445.78MB / 1,224,893</td>
+<td>16.27MB / 36,594</td>
+<td>17.90MB / 40,560</td>
+<td>15.19MB / 34,002</td>
+</tr>
+</tbody></table>
+<p>说明一下：表格里的 <code>MB / 数字</code>，前面是当前占用，后面是 <code>Diff</code> 未释放分配数。存活进程从 285 涨到 346 是晚上多开了几个程序，所以 <code>Objects\Processes</code> 和 <code>Proc</code> 也相应小幅增加；差值和修复前的 5,630 不是一个量级。</p>
+<p>分页池的 <code>FMfn</code>、<code>Ntfc</code>、<code>IoNm</code> 也继续保持在低位；<code>Ntfc</code> 从 6,137 到 7,054，<code>IoNm</code> 从 13,463 到 14,058，基本是正常波动，而修复前分别是 138MB / 90 万和 135MB / 91 万。</p>
+<p>再看 Argus 的 24 小时曲线。分页池在重启后 22:32 平均约 486MB，23:32 到过一次约 688MB 的峰值，凌晨 1 点到早上 7 点基本横在 625–641MB，7 点多以后反而回落到 570–585MB；白天大多在 580–590MB 附近窄幅波动；晚上同时开抖音、微信和一些工具后，回到 600–700MB 波动，22:32 的区间均值约 651MB，22:40 的原始读数 590.8MB。非分页池凌晨到清晨横在约 665–672MB，早上回落到约 638–645MB，下午多在 650MB 附近，晚上因为使用强度上来升到 720–800MB，22:02 左右见顶后回落，22:32 区间均值约 769MB，22:40 原始读数 728.2MB。</p>
+<p>晚上池子抬升会不会是又漏了？看标签增量更能说明问题：从 12.7 小时到 24 小时，非分页池里增加最多的是 <code>smNp</code>、<code>smCB</code>、<code>smBt</code>、<code>Thre</code>、<code>rfbr</code>、<code>Pool</code>、<code>NVRM</code> 等，这些都是会随进程、线程、网络连接、GPU 使用量变化的常规分配；而代表泄漏特征的 <code>cckT</code>、<code>File</code>、<code>FMfn</code> 反而在下降。分页池的标签合计还从 357.5MB 微降到 354.9MB。再看看修复前同样是开机约 24 小时（12 月 18 日 20:00 的 15 分钟均值）：当时分页池已经 816MB、非分页池 909MB，而且没有回头路地继续往上爬；现在是 590.8 / 728.2MB，晚上负载还更重。</p>
+<p>到 24 小时，我的判断是：<code>lrtp.sys</code> 就是根因，禁用有效。之后我也没再把它开回来，旧驱动文件仍留在原处，回退脚本也保留着。</p>
+<h2 id="如果想复现或自查"><a href="#如果想复现或自查" class="headerlink" title="如果想复现或自查"></a>如果想复现或自查</h2><p>下面几条命令可以在管理员 PowerShell 里直接看当前状态：</p>
+<figure class="highlight powershell"><table><tbody><tr><td class="code"><pre><span class="line"><span class="comment"># 当前分页池 / 非分页池（MB）</span></span><br><span class="line"><span class="variable">$m</span> = <span class="built_in">Get-CimInstance</span> Win32_PerfRawData_PerfOS_Memory</span><br><span class="line"><span class="variable">$m</span>.PoolPagedBytes / <span class="number">1</span>MB</span><br><span class="line"><span class="variable">$m</span>.PoolNonpagedBytes / <span class="number">1</span>MB</span><br><span class="line"></span><br><span class="line"><span class="comment"># 内核进程对象数 vs 存活进程数</span></span><br><span class="line">(<span class="built_in">Get-Counter</span> <span class="string">'\Objects\Processes'</span>).CounterSamples[<span class="number">0</span>].CookedValue</span><br><span class="line">(<span class="built_in">Get-Process</span>).Count</span><br><span class="line"></span><br><span class="line"><span class="comment"># 已经加载的文件过滤驱动</span></span><br><span class="line">fltmc filters</span><br><span class="line"></span><br><span class="line"><span class="comment"># lrtp 服务是否还在自启（1=System, 4=Disabled）</span></span><br><span class="line">reg query <span class="string">"HKLM\SYSTEM\CurrentControlSet\Services\lrtp"</span> /v <span class="built_in">Start</span></span><br></pre></td></tr></tbody></table></figure>
+
+<p>如果有 PoolMon，可以在管理员命令行里 <code>poolmon -n snap.log</code> 取快照，然后对比多次快照里每个标签的 <code>Bytes</code> 和 <code>Diff</code>。如果怀疑是 lrtp 且确认自己不需要联想电脑管家，先 <code>reg export</code> 备份，再把 <code>Start</code> 改成 4 并重启观察；要恢复只需运行备份的 <code>.reg</code> 或把 <code>Start</code> 改回 1，再重启。<strong>不要直接删 <code>lrtp.sys</code> 文件</strong>。如果还在使用联想电脑管家，优先考虑升级或正常卸载它，让官方流程处理驱动，而不是手工禁用。</p>
+<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>这次折腾下来，有几个教训值得记一下：</p>
+<ol>
+<li><strong>“重启后就好了”不等于“只是开机太久”。</strong> 上次重启后两池回到 590MB 左右，5 天后又涨到每个 1.5GB，说明从开机开始就一直有东西在漏。看重启后的曲线，比看单次数值有用得多。</li>
+<li><strong>PoolMon 里最大的标签只是线索，不是判决。</strong> <code>cckT</code> 一度被我当成火绒泄漏的铁证，但它更像是文件/进程对象引用被扣押后的下游受害者。要结合 <code>File</code>、<code>FMfn</code>、<code>Proc</code>、<code>\Objects\Processes</code> 这些跨标签、跨计数器证据一起看。</li>
+<li><strong>对照实验最有用。</strong> 只改 <code>lrtp</code> 一个变量，火绒和其他软件都没动，重启后 <code>cckT</code> 从 337MB 掉到 17MB、<code>Proc</code> 从 5,946 掉到 376，之后 24 小时都没再按原来的斜率爬升，因果关系就比较清楚了。</li>
+<li><strong>卸载软件不等于卸载内核驱动。</strong> 联想的旧文件过滤驱动在软件没了之后仍在开机加载，定期用 <code>fltmc filters</code> 或 Autoruns 看一眼残留驱动，可能会少踩一些坑。</li>
+</ol>
+<p>最后声明一下：以上只是我这一台 16GB 联想笔记本（Windows 11 Insider Preview 26340，lrtp.sys 4.0.40.12151）上的单机排查和对照，不代表所有装了联想电脑管家或同版本驱动的机器都会复现。同类案例可以参考<a target="_blank" rel="noopener" href="https://bbs.huorong.cn/forum.php?mod=viewthread&amp;tid=166284">火绒论坛的这个帖子</a>和 <a target="_blank" rel="noopener" href="https://www.ibmnb.com/thread-2081573-1-17.html">ibmnb 上的讨论</a>。排查内核池问题，建议先抓数据、看趋势、保留回退，再动手。</p>
+</div>
+    </div>
+
+    <div class="post-meta">
+        <i>
+        
+            <span>2026-12-23</span>
+            
+                <span>该篇文章被 宥谦</span>
+            
+            
+                <span>打上标签:
+                    
+                    
+                        <a href='/tags/Windows/'>
+                            Windows
+                        </a>
+                    
+                        <a href='/tags/%E5%86%85%E5%AD%98%E6%B3%84%E6%BC%8F/'>
+                            内存泄漏
+                        </a>
+                    
+                        <a href='/tags/PoolMon/'>
+                            PoolMon
+                        </a>
+                    
+                        <a href='/tags/%E9%A9%B1%E5%8A%A8%E6%8E%92%E6%9F%A5/'>
+                            驱动排查
+                        </a>
+                    
+                </span>
+             
+             
+                <span>归为分类:
+                    
+                    
+                        <a href='/categories/%E6%8E%92%E9%9A%9C%E5%AE%9E%E5%BD%95/'>
+                            排障实录
+                        </a>
+                    
+                </span>
+            
+        
+        </i>
+    </div>
+    <br>
+    
+    
+        
+            
+    
+            <div class="post-footer-pre-next">
+                
+                    <span>上一篇：<a href='/2027/01/01/MuMu%E6%A8%A1%E6%8B%9F%E5%99%A812-Android15%E5%8E%BB%E5%B9%BF%E5%91%8A%E4%B8%8E%E6%A1%8C%E9%9D%A2%E5%87%80%E5%8C%96/'>MuMu 模拟器 12（Android 15）无损去广告与桌面净化实战</a></span>
+                
+
+                
+                    <span class="post-footer-pre-next-last-span-right">下一篇：<a href="/2026/07/17/%E4%BB%8E%E9%9B%B6%E6%90%AD%E5%BB%BA%E4%B8%AA%E4%BA%BA%E7%9F%A5%E8%AF%86%E5%BA%93-Obsidian-Git-AI/">从零搭建个人知识库：Obsidian + Git + AI 的一次完整折腾</a>
+                    </span>
+                
+            </div>
+    
+        
+    
+
+    
+        
+    <div class="comments-container">
+    <div id="comment-anchor"></div>
+    <div class="comment-area-title">
+         
+    </div>
+    
+        
+
+    <div id="waline"></div>
+    <script type="module"  >
+        import { init } from 'https://npm.elemecdn.com/hexo-theme-a4@latest/source/js/waline.mjs'; 
+        function loadWaline() {
+            init({
+                el: '#waline',
+                serverURL: 'https://comment.919497.xyz/',
+                lang: 'zh-CN',
+                dark: 'body[class~="dark-mode"]',
+                requiredMeta: ['nick','mail'], // cannot customize by theme config, change it yourself
+                search: false, // 禁止表情包搜索
+                reaction: false, // 对文章打分
+                pageview: false, // 浏览量统计
+                comment: false, // 评论数统计
+
+                locale: {
+                    placeholder: '请指正。', 
+                    sofa: ''
+                },
+            });
+            
+        }
+        window.addEventListener('DOMContentLoaded', loadWaline);
+    </script>
+
+
+
+    
+    
+    
+    </div>
+
+
+     
+</div>
+
+
+
+                                      
+                    
+                    
+                    <div class="footer">
+    
+        <span> 
+            © 1949-2025 China 
+
+            
+                
+
+            
+                
+                    / <a href="/friends/"> 友链 </a>
+                
+
+            
+                
+                    / <a href="/contact/"> 联系 </a>
+                
+
+            
+        </span>
+       
+    
+</div>
+
+
+
+<!--这是指一条线往下的内容-->
+<div class="footer-last">
+    
+            <span>🧠欲望源于懒惰的失衡🧠</span>
+            
+                <span class="footer-last-span-right"><i>本站由<a target="_blank" rel="noopener" href="https://hexo.io/zh-cn/index.html">Hexo</a>驱动｜使用<a target="_blank" rel="noopener" href="https://github.com/HiNinoJay/hexo-theme-A4">Hexo-theme-A4</a>主题</i></span>
+            
+    
+</div>
+
+
+    
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.0/jquery.min.js"></script>
+
+    <!--目录-->
+    
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.7.2/jquery.min.js" type="text/javascript" ></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js" type="text/javascript" ></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.tocify/1.9.0/javascripts/jquery.tocify.min.js" type="text/javascript" ></script>
+        
+<script src="/js/toc.js"></script>
+
+    
+
+    
+<script src="/js/randomHeaderContent.js"></script>
+
+    <!--回到顶部按钮-->
+    
+        
+<script src="/js/returnToTop.js"></script>
+
+    
+
+    
+        
+<script src="/js/returnToLastPage.js"></script>
+
+    
+
+
+
+
+
+<script src="/js/lightgallery/lightgallery.umd.min.js"></script>
+
+
+
+<script src="/js/lightgallery/plugins/lg-thumbnail.umd.min.js"></script>
+
+
+
+<script src="/js/lightgallery/plugins/lg-fullscreen.umd.min.js"></script>
+
+
+<script src="/js/lightgallery/plugins/lg-autoplay.umd.min.js"></script>
+
+
+<script src="/js/lightgallery/plugins/lg-zoom.umd.min.js"></script>
+
+
+<script src="/js/lightgallery/plugins/lg-rotate.umd.min.js"></script>
+
+
+<script src="/js/lightgallery/plugins/lg-paper.umd.min.js"></script>
+
+
+
+
+<script type="text/javascript">
+     
+    if (typeof lightGallery !== "undefined") {
+        var options1 = {
+            selector: '.gallery-item',
+            plugins: [lgThumbnail, lgFullscreen, lgAutoplay, lgZoom, lgRotate, lgPager], // 启用插件
+            thumbnail: true,          // 显示缩略图
+            zoom: true,               // 启用缩放功
+            rotate: true,             // 启用旋转功能能
+            autoplay: true,        // 启用自动播放功能
+            fullScreen: true,      // 启用全屏功能
+            pager: false, //页码,
+            zoomFromOrigin: true,   // 从原始位置缩放
+            actualSize: true,       // 启用查看实际大小的功能
+            enableZoomAfter: 300,    // 延迟缩放，确保图片加载完成后可缩放
+        };
+        lightGallery(document.getElementsByClassName('.article-gallery')[0], options1); // 修复选择器
+    }
+    
+</script>
+
+
+    <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script> 
+
+                </div>
+            
+            
+                <!-- 回到顶部的按钮-->  
+                <div class="progress-wrap shadow-drop-2-bottom">
+                    <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+                        <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98"/>
+                    </svg>
+                </div>
+            
+            
+                <!-- 返回的按钮-->  
+                <div class="return-to-last-progress-wrap shadow-drop-2-bottom">
+                    <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+                        <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98"/>
+                    </svg>
+                </div>
+            
+    </body>
+</html>
+<script src="/js/emojiHandler.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    wrapEmojis('.paper');
+  });
+</script>
